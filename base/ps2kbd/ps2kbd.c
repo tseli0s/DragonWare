@@ -235,6 +235,7 @@ int main(void) {
                                         } else
                                                 req.result = STATUS_BAD;
 
+                                        memcpy(reply.payload.raw, &req, sizeof(req));
                                         SendMessage(m.header.reply_handle, &reply,
                                                     SIZE_OF_MESSAGE(reply));
                                         break;
