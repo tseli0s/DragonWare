@@ -52,6 +52,7 @@
 - Fix a blank screen on real hardware when trying to start `dcp`: `libc` attempted to print but the connection to the console wasn't done before and never established thereafter.
 - Fix a bug in `strncmp()` where a matching substring would assume both strings matched.
 - Add the `abs()` function and friends in the `freestanding` library.
+- Upgraded the keyboard protocol to use proper structs for event messages and have a cleaner API.
 
 ## Changelog: v0.0.1
 (nothing to show here)
