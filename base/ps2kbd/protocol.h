@@ -23,23 +23,21 @@
  */
 #define KBD_KEY_DISPATCH      (0x01)
 
-/*
- * Message type: Modifier dispatch (The server received a keyboard event, but that key is
- * unprintable (Modifier or extended key))
- *
- * Payload contents:
- * - Byte 0: Modifier specifier. Currently unused.
- * - Byte 1: 1 if key release, 0 otherwise.
- * - Bytes 2-3: Set to 0 automatically.
+/**
+ * @brief @b Special key dispatch event sent to the client application.
+ * @details Whenever a client is connected to a driver and the driver receives a keyboard event of
+ * which the character is nonprintable or a control character, a message of this type will be
+ * dispatched to the client application registered as the listener.
+ * @warning This interface is not fully stabilized and may change in the future.
+ * @todo Unimplemented in the @b ps2kbd driver as of now. Implement it (easy beginner task).
+ * @since v0.0.1
  */
 #define KBD_MODIFIER_DISPATCH (0x02)
 
-/*
- * Message type: Request to listen to the keyboard server's events. (The server will dispatch
- * keyboard events to this process, if it is accepted).
- *
- * Reply expected: STATUS_OK if the calling process is selected by the server as keyboard.
- * STATUS_BAD if there is already an active listener or the server does not trust the calling
- * process. The reply is stored in the first byte of the payload.
+/**
+ * @brief Requests from a driver to listen to all future keyboard events and dispatch them to the
+ * caller. Returns the resulting status code in a @ref KbdRequestListener payload as a reply to this
+ * message.
+ * @since v0.0.1
  */
 #define KBD_LISTENER_REQUEST  (0x03)
