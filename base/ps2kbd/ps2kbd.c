@@ -236,7 +236,7 @@ int main(void) {
                                                 req.result = STATUS_BAD;
 
                                         SendMessage(m.header.reply_handle, &reply,
-                                                    sizeof(reply.header) + 4);
+                                                    SIZE_OF_MESSAGE(reply));
                                         break;
                                 }
                                 default:
