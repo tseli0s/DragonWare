@@ -77,7 +77,6 @@ static const char ascii_table[128] = {
 };
 
 /* If zero, there's no listener. Kernel processes start from PID 1. */
-static ProcessID listener        = 0;
 static Handle    listener_handle = -1;
 
 /** @brief Disables the 8042 controller from sending any events while any
@@ -196,7 +195,7 @@ int main(void) {
                                 scancode = inb(PS2_PORT_DATA);
                                 c        = ScancodeToCharacter(ascii_table, scancode);
                                 if (!c) continue;
-                                if (!listener || listener_handle < 0) continue;
+                                if (listener_handle < 0) continue;
 
                                 Message keymsg;
                                 KbdKeyDispatchEvent ev = {
@@ -233,7 +232,6 @@ int main(void) {
                                         if (listener_handle < 0) {
                                                 req.result = STATUS_OK;
                                                 listener_handle             = m.header.reply_handle;
-                                                listener                    = m.header.sender;
                                         } else
                                                 req.result = STATUS_BAD;
 
