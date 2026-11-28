@@ -66,10 +66,9 @@ int main(void) {
 
         Message claim_msg;
         memset(&claim_msg, 0, sizeof(Message));
-        claim_msg.header.protocol       = KBD_PROTOCOL_V0;
-        claim_msg.header.type           = KBD_LISTENER_REQUEST;
-        claim_msg.header.payload_length = 0;
-        claim_msg.header.reply_handle   = replyport;
+        claim_msg.header.protocol     = KBD_PROTOCOL_V1;
+        claim_msg.header.type         = KBD_LISTENER_REQUEST;
+        claim_msg.header.reply_handle = replyport;
 
         SendMessage(kbdport, &claim_msg, sizeof(claim_msg.header));
 
@@ -83,16 +82,19 @@ int main(void) {
                 if (ReceiveMessage(replyport, &m) != STATUS_OK) continue;
 
                 switch (m.header.protocol) {
-                        case KBD_PROTOCOL_V0: {
-                                char c = (char)m.payload.raw[0];
+                        case KBD_PROTOCOL_V1: {
+                                KbdKeyDispatchEvent ev;
+                                memcpy(&ev, m.payload.raw, sizeof(ev));
 
                                 /* hackish way to avoid deleting stuff from the screen we shouldnt
                                  * when there's a program running beneath
                                  */
-                                if (c != '\b' || (c == '\b' && console_controller < 0)) {
+                                if (ev.ascii_key != '\b' ||
+                                    (ev.ascii_key == '\b' && console_controller < 0)) {
                                         VGAPrintCharacter(
-                                                c, VGAGetColorAttribute(VGATEXT_COLOR_LIGHT_GREY,
-                                                                        VGATEXT_COLOR_BLACK));
+                                                ev.ascii_key,
+                                                VGAGetColorAttribute(VGATEXT_COLOR_LIGHT_GREY,
+                                                                     VGATEXT_COLOR_BLACK));
                                 }
 
                                 if (console_controller >= 0)

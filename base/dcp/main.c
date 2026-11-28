@@ -96,15 +96,16 @@ int main(void) {
                 ReceiveMessage(commport, &m);
                 switch (m.header.protocol) {
                         /* This is forwarded by the console, not sent directly from the keyboard */
-                        case KBD_PROTOCOL_V0:
-                                char c = (char)m.payload.raw[0];
-                                if (isprint(c)) {
-                                        if (isspace(c) && cmdend == 0) break;
+                        case KBD_PROTOCOL_V1:
+                                KbdKeyDispatchEvent ev;
+                                memcpy(&ev, m.payload.raw, sizeof(ev));
+                                if (isprint(ev.ascii_key)) {
+                                        if (isspace(ev.ascii_key) && cmdend == 0) break;
 
-                                        command[cmdend]     = c;
+                                        command[cmdend]     = ev.ascii_key;
                                         command[cmdend + 1] = '\0';
                                         cmdend++;
-                                } else if (c == '\n') {
+                                } else if (ev.ascii_key == '\n') {
                                         /* not empty buffer, the command must be handled */
                                         if (cmdend != 0) {
                                                 HandleCommandBuffer(command);
@@ -112,7 +113,7 @@ int main(void) {
                                                 cmdend = 0;
                                         }
                                         printf("DragonWare >> ");
-                                } else if (c == '\b') {
+                                } else if (ev.ascii_key == '\b') {
                                         if (cmdend > 0) {
                                                 cmdend--;
                                                 command[cmdend] = '\0';

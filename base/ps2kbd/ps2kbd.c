@@ -199,23 +199,25 @@ int main(void) {
                                 if (!listener || listener_handle < 0) continue;
 
                                 Message keymsg;
-                                /* Bytes 2-3 should be zeroed out according to protocol, see
-                                 * protocol.h */
-                                memset(keymsg.payload.raw + 2, 0, 2);
+                                KbdKeyDispatchEvent ev = {
+                                        .ascii_key = c,
+                                        .released = false, /* FIXME */
+                                };
 
-                                keymsg.header.protocol       = KBD_PROTOCOL_V0;
+                                keymsg.header.protocol       = KBD_PROTOCOL_V1;
                                 keymsg.header.reply_handle   = -1;
                                 keymsg.header.type           = KBD_KEY_DISPATCH;
-                                keymsg.header.payload_length = 4;
-                                keymsg.payload.raw[0]        = (Byte)c & 0xFF;
-                                keymsg.payload.raw[1]        = (Byte)0;
+                                keymsg.header.payload_length = sizeof(ev);
+                                memset(keymsg.payload.raw, 0, sizeof(keymsg.payload.raw));
+                                memcpy(keymsg.payload.raw, &ev, sizeof(ev));
 
                                 SendMessage(listener_handle, &keymsg,
                                             sizeof(keymsg.header) + keymsg.header.payload_length);
                         }
                         AcknowledgeIRQ(irqline, 1);
                 } else {
-                        if (m.header.protocol != KBD_PROTOCOL_V0) continue;
+                        /* future me, should i also support the older version here? (28/11/2026) */
+                        if (m.header.protocol != KBD_PROTOCOL_V1) continue;
                         switch (m.header.type) {
                                 case KBD_LISTENER_REQUEST: {
                                         /* Processes must specify a reply handle to receive
@@ -223,21 +225,17 @@ int main(void) {
                                          * future events. */
                                         if (m.header.reply_handle < 0) break;
 
-                                        /* Check if the protocol is supported or not for
-                                         * backwards compatibility in the future. */
-                                        if (m.header.protocol != KBD_PROTOCOL_V0) break;
+                                        Message reply = { 0 };
+                                        reply.header.protocol = KBD_PROTOCOL_V1;
+                                        KbdRequestListener req = { 0 };
+                                        reply.header.payload_length = sizeof(req);
 
-                                        Message reply;
-                                        memset(&reply, 0, sizeof(Message));
-                                        reply.header.protocol = KBD_PROTOCOL_V0;
-
-                                        if (!listener) {
-                                                reply.payload.raw[0]        = STATUS_OK;
-                                                reply.header.payload_length = 1;
+                                        if (listener_handle < 0) {
+                                                req.result = STATUS_OK;
                                                 listener_handle             = m.header.reply_handle;
                                                 listener                    = m.header.sender;
                                         } else
-                                                reply.payload.raw[0] = (Byte)STATUS_BAD;
+                                                req.result = STATUS_BAD;
 
                                         SendMessage(m.header.reply_handle, &reply,
                                                     sizeof(reply.header) + 4);
