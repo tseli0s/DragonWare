@@ -83,23 +83,26 @@ int main(void) {
 
                 switch (m.header.protocol) {
                         case KBD_PROTOCOL_V1: {
-                                KbdKeyDispatchEvent ev;
-                                memcpy(&ev, m.payload.raw, sizeof(ev));
+                                if (m.header.type == KBD_KEY_DISPATCH) {
+                                        KbdKeyDispatchEvent ev;
+                                        memcpy(&ev, m.payload.raw, sizeof(ev));
 
-                                /* hackish way to avoid deleting stuff from the screen we shouldnt
-                                 * when there's a program running beneath
-                                 */
-                                if (ev.ascii_key != '\b' ||
-                                    (ev.ascii_key == '\b' && console_controller < 0)) {
-                                        VGAPrintCharacter(
-                                                ev.ascii_key,
-                                                VGAGetColorAttribute(VGATEXT_COLOR_LIGHT_GREY,
-                                                                     VGATEXT_COLOR_BLACK));
+                                        /* hackish way to avoid deleting stuff from the screen we
+                                         * shouldnt when there's a program running beneath
+                                         */
+                                        if (ev.ascii_key != '\b' ||
+                                            (ev.ascii_key == '\b' && console_controller < 0)) {
+                                                VGAPrintCharacter(ev.ascii_key,
+                                                                  VGAGetColorAttribute(
+                                                                          VGATEXT_COLOR_LIGHT_GREY,
+                                                                          VGATEXT_COLOR_BLACK));
+                                        }
+
+                                        if (console_controller >= 0)
+                                                SendMessage(
+                                                        console_controller, &m,
+                                                        sizeof(m.header) + m.header.payload_length);
                                 }
-
-                                if (console_controller >= 0)
-                                        SendMessage(console_controller, &m,
-                                                    sizeof(m.header) + m.header.payload_length);
                                 break;
                         }
                         case VGACONS_PROTOCOL_V0:
