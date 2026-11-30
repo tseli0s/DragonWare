@@ -101,9 +101,9 @@ typedef struct _DriverFileData {
 } DriverFileData;
 
 [[gnu::nonnull(1)]]
-static Bool IsPrimaryVolumeDescriptor(const Byte *data) {
+static bool IsPrimaryVolumeDescriptor(const Byte *data) {
         const PrimaryVolumeDescriptor *pvd           = (PrimaryVolumeDescriptor *)data;
-        Bool                           cd001_matches = memcmp(pvd->id, "CD001", 5) == 0;
+        bool                           cd001_matches = memcmp(pvd->id, "CD001", 5) == 0;
         if (pvd->type == 0x1 && pvd->version == 0x1 && cd001_matches)
                 return true;
         else
@@ -125,7 +125,7 @@ static Status FindDirectoryEntry(const Partition p, const char *path, File *outp
         Byte buf[CD_SECTOR_SIZE];
         ZeroMemory(buf);
 
-        Bool read_success = false;
+        bool read_success = false;
         for (int retry = 0; retry < MAX_READ_RETRIES && !read_success; retry++) {
                 if (ReadFromDisk(p.drive_index, lba, 1, buf) == STATUS_OK) {
                         read_success = true;
@@ -196,11 +196,11 @@ Status OpenFile_ISO9660(const Partition p, const char *path, File *output) {
         Byte       current_descriptor[CD_SECTOR_SIZE];
         const int  max_search   = 32;
         const Size read_retries = 3;
-        Bool       pvd_found    = false;
+        bool       pvd_found    = false;
         ZeroMemory(current_descriptor);
 
         for (int i = 0; i < max_search && !pvd_found; i++) {
-                Bool read_success = false;
+                bool read_success = false;
                 for (unsigned int j = 0; j < read_retries && !read_success; j++) {
                         if (ReadFromDisk(p.drive_index, DESCRIPTOR_ADDR_LBA + i, 1,
                                          current_descriptor) == STATUS_OK)

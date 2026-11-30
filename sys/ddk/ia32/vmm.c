@@ -200,7 +200,7 @@ void UnmapSinglePage(uintptr_t virt) {
         invlpg(virt);
 }
 
-Bool IsVirtualPageMapped(uintptr_t addr) {
+bool IsVirtualPageMapped(uintptr_t addr) {
         kassert(isaligned(addr, PAGE_SIZE));
         Size pdindex = PD_INDEX(addr);
         Size ptindex = PT_INDEX(addr);
@@ -243,7 +243,7 @@ Size MapMemoryRange(uintptr_t phys, uintptr_t virt, u32 flags, Size n_pages) {
 Status UnmapMemoryRange(uintptr_t virt, Size n_pages) {
         if (!isaligned(virt, PAGE_SIZE)) return STATUS_BAD_ARGUMENT;
 
-        Bool any_unmapped_pages = false;
+        bool any_unmapped_pages = false;
         for (Size i = 0; i < n_pages; i++) {
                 uintptr_t target = virt + (i * PAGE_SIZE);
                 if (unlikely(!IsVirtualPageMapped(target))) {

@@ -21,7 +21,7 @@
 
 #define NUMBUF_REG (32)
 
-static Bool panicking = 0;
+static bool panicking = 0;
 
 enum Base { BASE8 = 8, BASE10 = 10, BASE16 = 16 };
 

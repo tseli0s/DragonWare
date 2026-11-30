@@ -181,4 +181,4 @@ static inline int toupper(int c) {
  * @returns true if @p str begins with the same characters as @p prefix, false otherwise.
  * @sa strncmp
  */
-Bool StringHasPrefix(const char *str, const char *prefix, Size maxcmp);
+bool StringHasPrefix(const char *str, const char *prefix, Size maxcmp);

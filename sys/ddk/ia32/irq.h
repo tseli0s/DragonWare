@@ -32,7 +32,7 @@
 typedef struct _IRQRelayHandler {
         Thread* handler;     /* Which thread to wake up for the IRQ */
         int     port_handle; /* To which port should we send the message to */
-        Bool    is_active;   /* If true, this IRQ is claimed by a userspace server */
+        bool    is_active;   /* If true, this IRQ is claimed by a userspace server */
 } IRQRelayHandler;
 
 /**

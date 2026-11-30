@@ -29,7 +29,7 @@ Status InitializePortTree(void) {
 }
 
 Status CreatePort(const char *name, Thread *owner, Port **portsave) {
-        Bool is_global_port = true;
+        bool is_global_port = true;
         if (!name) is_global_port = false;
 
         /* Quick and dirty way to avoid duplicates, but because a linked list traversal takes time,

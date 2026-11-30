@@ -13,7 +13,7 @@
 #include <macros.h>
 
 typedef struct _Spinlock {
-        volatile Bool locked;
+        volatile bool locked;
 } Spinlock;
 
 static inline void AcquireSpinlock(Spinlock *s) {

@@ -39,7 +39,7 @@ Section *AllocateSection(Size needed_pages, SectionPermissions permissions) {
         return scn;
 }
 
-uintptr_t MapSection(Section *section, Bool copy_on_write) {
+uintptr_t MapSection(Section *section, bool copy_on_write) {
         UnusedParameter(copy_on_write);
         if (!section) return 0;
 
@@ -58,7 +58,7 @@ uintptr_t MapSection(Section *section, Bool copy_on_write) {
         Size pages_mapped     = 0;
 
         for (Size i = 0; i < section->n_pages; i++) {
-                Bool      previously_allocated = section->physframes[i] > 0;
+                bool      previously_allocated = section->physframes[i] > 0;
                 uintptr_t pageaddr             = start + (i * PAGE_SIZE);
 
                 if (!previously_allocated) {

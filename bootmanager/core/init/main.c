@@ -108,7 +108,7 @@ oom:
                 "contents)");
 }
 
-static void LoadAndBootKernel(const char *volume, Bool fbmode) {
+static void LoadAndBootKernel(const char *volume, bool fbmode) {
         bootinfo->flags    = MULTIBOOT_MMAP | MULTIBOOT_INFO_BOOTDEV | MULTIBOOT_FRAMEBUFFER_INFO;
         bootinfo->fbtype   = 2; /* Text mode */
         bootinfo->fbwidth  = VGA_WIDTH;

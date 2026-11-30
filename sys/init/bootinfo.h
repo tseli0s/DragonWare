@@ -50,4 +50,4 @@ Status GetBootModuleAt(unsigned int index, MultibootModule *dest);
  * @param opt The option to check for.
  * @return Whether the option was provided in the command line or not.
  */
-Bool BootOptionProvided(const char *opt);
+bool BootOptionProvided(const char *opt);

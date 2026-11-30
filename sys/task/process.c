@@ -161,7 +161,7 @@ static uintptr_t GetNextKernelStackAddress(void) {
         /* the kernel stack pages must be continuous, hence why we are checking all pages that we
          * are planning to map as the kernel stack */
         while (current_addr + (KERNEL_STACK_SIZE_PAGES * PAGE_SIZE) <= KERNEL_STACK_END) {
-                Bool conflict = false;
+                bool conflict = false;
                 for (unsigned int i = 0; i < KERNEL_STACK_SIZE_PAGES && !conflict; i++) {
                         VirtualAddress this = current_addr + (i * PAGE_SIZE);
                         if (IsVirtualPageMapped(this)) conflict = true;

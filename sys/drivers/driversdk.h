@@ -41,7 +41,7 @@ typedef Status (*InitCall)(void);
  */
 typedef struct [[gnu::packed]] _DriverDescriptor {
         char name[MAX_DRIVER_NAME]; /**< Driver name. */
-        Bool init_earlier; /**< If true, the kernel will try to initialize this driver before others
+        bool init_earlier; /**< If true, the kernel will try to initialize this driver before others
                             */
         InitCall __init;   /**< Initialization callback. */
 } DriverDescriptor;

@@ -56,7 +56,7 @@ void RegisterBootModules(void) {
                            (char *)boot_modules[i].cmdline);
         }
 }
-Bool BootOptionProvided(const char *opt) {
+bool BootOptionProvided(const char *opt) {
         if (!(_bootinfo.flags & MULTIBOOT_CMDLINE)) return false;
 
         const char *iter      = boot_cmdline;

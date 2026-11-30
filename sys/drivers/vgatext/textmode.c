@@ -63,7 +63,7 @@ typedef enum _VGAColor {
 } VGAColor;
 
 typedef struct _VGATextModeState {
-        Bool         init;
+        bool         init;
         unsigned int row, column;
         u16         *buffer_ptr;
         Byte         colorattr;

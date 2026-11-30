@@ -60,9 +60,9 @@ static void LoadCache(int bus, int master, LBA lba, Byte *data) {
 }
 
 [[gnu::nonnull]]
-static Bool CheckCacheForSector(int bus, int master, LBA sector, int *pos) {
+static bool CheckCacheForSector(int bus, int master, LBA sector, int *pos) {
         *pos       = -1;
-        Bool found = false;
+        bool found = false;
         CACHE_ACCESSING_CODE(cache_spinlock, {
                 for (int i = 0; i < (int)arraysize(cache); i++)
                         if (cache[i].lba == sector && cache[i].bus == bus &&
@@ -92,7 +92,7 @@ static inline void InvalidateCache(int bus, int master, LBA sector) {
         });
 }
 
-static inline Bool CheckForError(int bus) {
+static inline bool CheckForError(int bus) {
         u16  port   = (bus == 0) ? ATA_STATUS_PRIMARY : ATA_STATUS_SECONDARY;
         Byte status = inb(port);
         return status & (ATA_STATUS_ERROR | ATA_STATUS_DF);
@@ -174,7 +174,7 @@ BlockDriverStatusReply ReadFromDisk(Handle irq_handle, int bus, int master, u32 
         PrepareDriveForRW(bus, master, lba);
         RequestRead(bus);
 
-        Bool    anything_our_way = false;
+        bool    anything_our_way = false;
         Message m;
         while (!anything_our_way) {
                 if (ReceiveMessage(irq_handle, &m) != STATUS_OK) continue;

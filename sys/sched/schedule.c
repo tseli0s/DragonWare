@@ -125,7 +125,7 @@ void ScheduleNext(void) {
         if (unlikely(!thread_list)) return;
         Thread *prev                  = current_thread;
         Thread *next                  = SelectNextThread();
-        Bool    should_switch_process = true;
+        bool    should_switch_process = true;
 
         NeedsResched = 0;
 

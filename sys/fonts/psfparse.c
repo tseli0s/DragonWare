@@ -27,7 +27,7 @@ Status ParsePSFData(const u8 *data) {
         return STATUS_OK;
 }
 
-Bool FontISPSF(const u8 *data) {
+bool FontISPSF(const u8 *data) {
         const PSFFont *f = (const PSFFont *)data;
         if (f->magic != PSF_FONT_MAGIC || f->char_size != 16) return false;
 

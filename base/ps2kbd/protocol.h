@@ -30,7 +30,7 @@
  */
 typedef struct [[gnu::packed]] _KbdKeyDispatchEvent {
         char ascii_key;   /** << Key pressed, as an ASCII character. */
-        Bool released;    /** << If true, this was a key release, otherwise it was a key press. */
+        bool released;    /** << If true, this was a key release, otherwise it was a key press. */
         Byte reserved[2]; /** << Unused, only present for alignment. */
 } KbdKeyDispatchEvent;
 

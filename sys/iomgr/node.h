@@ -35,7 +35,7 @@ typedef struct _DeviceInterfaceTable {
 
 typedef struct _DeviceManagerNodeAttributes {
         char name[MAX_DEVICE_NODE_NAME];
-        Bool claimed;
+        bool claimed;
         u64  mmio_addr;
         u32  mmio_len;
         u32  kernel_mapped_addr;

@@ -77,7 +77,7 @@ typedef struct [[gnu::packed]] _ELFProgramSegment {
 } ELFProgramSegment;
 
 /* Maybe add some sort of extra logging here? */
-static Bool IsValidELFFile(ELFHeader header) {
+static bool IsValidELFFile(ELFHeader header) {
         if (header.magic_0x7f != MAGIC_ELF_BYTE) return false;
         if (memcmp(header.magic_ascii, "ELF", 3) != 0) return false;
         if (header.abi != ELF_ABI_TARGET_SYSV) return false;

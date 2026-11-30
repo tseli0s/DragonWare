@@ -26,7 +26,7 @@ static Partition system_partitions[MAX_SYSTEM_DRIVES][MAX_MBR_ENTRIES] = {0};
 /* Welcome to the BIOS world. Everybody does their own shitfuckery I have to work around somehow.
  * After trying all sorts of random things, probing for INT 13H extensions was the most standardized
  * solution I could come up with. Can't wait to port DragonWare to UEFI. */
-static Bool DriveIsPresent(int drive_num) {
+static bool DriveIsPresent(int drive_num) {
         BIOSRegisters r = {
                 .eax = 0x4100,
                 .ebx = 0x55AA,
@@ -43,7 +43,7 @@ static Bool DriveIsPresent(int drive_num) {
         return true;
 }
 
-static Bool DriveIsCDROM(int drive_num) {
+static bool DriveIsCDROM(int drive_num) {
         /* Workaround for some weird BIOSes */
         if (drive_num >= 0xE0) return true;
 

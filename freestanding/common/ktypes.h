@@ -51,7 +51,6 @@ typedef u16 Word;
 typedef u32 DoubleWord;
 
 /* I like PascalCase. */
-typedef bool   Bool;
 typedef size_t Size;
 
 #define BITS_BYTE  8

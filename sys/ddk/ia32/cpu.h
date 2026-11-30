@@ -25,4 +25,4 @@ Status ArchInit(void);
  * @note Requires CPUID support to be present; If missing, manual probing may be required.
  * @returns true if the feature is supported, false otherwise.
  */
-Bool x86FeatureSupported(x86Features feat);
+bool x86FeatureSupported(x86Features feat);

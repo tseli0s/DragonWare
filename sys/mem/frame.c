@@ -70,7 +70,7 @@ static inline void MarkFrameReserved(uintptr_t frameaddr) {
         bitmap[index] |= (1U << bit);
 }
 
-static inline Bool IsFrameAllocated(uintptr_t frameaddr) {
+static inline bool IsFrameAllocated(uintptr_t frameaddr) {
         u32 index = (frameaddr / FRAME_SIZE) / 32;
         u32 bit   = (frameaddr / FRAME_SIZE) % 32;
         return (bitmap[index] & (1U << bit));

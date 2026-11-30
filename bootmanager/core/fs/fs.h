@@ -22,9 +22,9 @@ typedef struct _File {
         Size  cursor;   /** < Where did the reading last stop. Next call to @ref ReadFromFile
                          *   will return data starting from this offset inside the file */
         Size  filesize; /** < Size of the file in bytes.  */
-        Bool loaded; /** < If true, the file has been succesfully loaded into memory and may be read
+        bool loaded; /** < If true, the file has been succesfully loaded into memory and may be read
                       */
-        Bool ended;  /** < If true, cursor can't advance and therefore we've reached EOF */
+        bool ended;  /** < If true, cursor can't advance and therefore we've reached EOF */
         PartitionType t; /** < Used to figure out which filesystem driver will perform the read */
 } File;
 

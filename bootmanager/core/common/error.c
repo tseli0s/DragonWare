@@ -43,7 +43,7 @@ void FatalError(const char *msg, ...) {
 
 void RecoverableError(const char *msg, ...) {
         DebugPrint("XXX Raising recoverable error to the user!");
-        Bool    exit     = false;
+        bool    exit     = false;
         char    buf[256] = {0};
         va_list ap;
         va_start(ap, msg);

@@ -108,7 +108,7 @@ static const u32 slab_sizes[SLAB_TYPES_MAX] = {
         8, 16, 32, 64, 128, 256, 512, 1024,
 };
 
-static Bool allocator_initialized = false;
+static bool allocator_initialized = false;
 
 typedef struct _Slab {
         void         *free_list;

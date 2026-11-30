@@ -73,7 +73,7 @@ static SMBIOSSystemInfo *GetSMBIOSSystemInfo(SMBIOSData *entry_point, u16 count)
  * The sum of all bytes in the structure must equal 0.
  */
 [[gnu::nonnull(1)]]
-static Bool IsSMBIOSChecksumValid(SMBIOSData *data) {
+static bool IsSMBIOSChecksumValid(SMBIOSData *data) {
         u8 *bytes = (u8 *)data;
         u8  sum   = 0;
 

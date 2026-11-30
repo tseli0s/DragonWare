@@ -32,7 +32,7 @@
 #define MAX_RESEND_RETRIES   (5)
 #define PORT_TIMEOUT         (1900000)
 
-static Bool extended_key = false;
+static bool extended_key = false;
 static Size curr_row     = 0;
 
 static const char scancodemap[128] = {

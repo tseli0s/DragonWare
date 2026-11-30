@@ -75,7 +75,7 @@ Section *AllocateSection(Size needed_pages, SectionPermissions permissions);
  * @returns The starting address of the section in the address space, or 0 if it cannot be mapped
  * (eg. Not enough physical memory)
  */
-uintptr_t MapSection(Section *section, Bool copy_on_write);
+uintptr_t MapSection(Section *section, bool copy_on_write);
 
 /**
  * @brief Deletes a single section and unmaps it from memory, also freeing any data it may contain.

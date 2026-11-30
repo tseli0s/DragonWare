@@ -55,7 +55,7 @@ typedef enum _x86Features {
 } x86Features;
 
 typedef struct _CPUData {
-        Bool supported;
+        bool supported;
         char vendor[CPUID_MAX_VENDOR];
         u32  features;
 } CPUData;
