@@ -21,13 +21,10 @@
 #include "textmode/dbgprint.h"
 
 File OpenFile(const char *partition, const char *path) {
-        Partition p     = {.lba_start = 0, .n_sectors = 0, .identifier = {0}, .type = 0};
-        File      f     = {.internal = nullptr,
-                           .cursor   = 0,
-                           .ended    = false,
-                           .loaded   = false,
-                           .t        = PART_EMPTY};
-        bool      found = false;
+        Partition p = {.lba_start = 0, .n_sectors = 0, .identifier = {0}, .type = 0};
+        File      f = {
+                .internal = nullptr, .cursor = 0, .ended = false, .loaded = false, .t = PART_EMPTY};
+        bool found = false;
         for (int i = 0; i < MAX_SYSTEM_DRIVES && !found; i++) {
                 for (int j = 0; j < MAX_MBR_ENTRIES && !found; j++) {
                         p = GetPartitionEntryFromDisk(i, j);

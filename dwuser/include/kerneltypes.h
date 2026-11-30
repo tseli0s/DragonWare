@@ -56,7 +56,7 @@ typedef u32 DoubleWord;
 typedef u64 Quad;
 
 /* I like PascalCase. */
-typedef u32  Size;
+typedef u32 Size;
 
 /* Process ID. Only available since v0.0.2 */
 typedef u32 ProcessID;

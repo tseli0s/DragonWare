@@ -19,14 +19,14 @@ typedef struct _OutputNode {
         struct _OutputNode *next;
 } OutputNode;
 
-#define ForEachConsoleDevice(__LAMBDA__)                                           \
-        do {                                                                       \
+#define ForEachConsoleDevice(__LAMBDA__)                                       \
+        do {                                                                   \
                 for (OutputNode *curr = GetAllOutputsKnown(); curr != nullptr; \
-                     curr             = curr->next) {                              \
-                        if (SupportsClass(curr->node, DEVCLASS_CONSOLE)) {         \
-                                __LAMBDA__                                         \
-                        }                                                          \
-                }                                                                  \
+                     curr             = curr->next) {                          \
+                        if (SupportsClass(curr->node, DEVCLASS_CONSOLE)) {     \
+                                __LAMBDA__                                     \
+                        }                                                      \
+                }                                                              \
         } while (0);
 
 /**

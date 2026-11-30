@@ -62,8 +62,8 @@ typedef struct _Thread {
         ThreadPriorityLevel  priority;
         ThreadID             id;
         int                  waiting_on; /* To which port handle is this thread waiting on */
-        Process        *owner; /* Owner of the thread. If nullptr, this is a kernel thread. */
-        struct _Thread *next;  /* Round-robin scheduler */
+        Process             *owner; /* Owner of the thread. If nullptr, this is a kernel thread. */
+        struct _Thread      *next;  /* Round-robin scheduler */
 } Thread;
 
 /**

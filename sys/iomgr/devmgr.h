@@ -20,12 +20,12 @@
  * @note The current device in the walk operation is named curr and may be accessed using that
  * identifier
  */
-#define ForEachSiblingDevice(_root, __LAMBDA__)                                                 \
-        do {                                                                                    \
+#define ForEachSiblingDevice(_root, __LAMBDA__)                                             \
+        do {                                                                                \
                 for (DeviceManagerNode *curr = _root; curr != nullptr; curr = curr->next) { \
-                        __LAMBDA__                                                              \
-                }                                                                               \
-                                                                                                \
+                        __LAMBDA__                                                          \
+                }                                                                           \
+                                                                                            \
         } while (0);
 
 /**
@@ -34,13 +34,12 @@
  * @note The current device in the walk operation is named curr and may be accessed using that
  * identifier
  */
-#define ForEachChildDevice(_root, __LAMBDA__)                                     \
-        do {                                                                      \
-                for (DeviceManagerNode *curr = _root->child; curr != nullptr; \
-                     curr                    = curr->next) {                      \
-                        __LAMBDA__                                                \
-                }                                                                 \
-                                                                                  \
+#define ForEachChildDevice(_root, __LAMBDA__)                                                      \
+        do {                                                                                       \
+                for (DeviceManagerNode *curr = _root->child; curr != nullptr; curr = curr->next) { \
+                        __LAMBDA__                                                                 \
+                }                                                                                  \
+                                                                                                   \
         } while (0);
 
 /** @brief Initializes the device manager subsystem for use. */

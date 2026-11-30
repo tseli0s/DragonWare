@@ -23,8 +23,8 @@
 #endif
 
 static alignas(4) LogMessage logbuffer[LOG_BUFSIZE] = {0};
-static Size logbuf_idx                               = 0;
-static bool logs_flushed                             = false;
+static Size logbuf_idx                              = 0;
+static bool logs_flushed                            = false;
 
 static void PrintToOutputs(const char *msg) {
         Size len = strlen(msg);

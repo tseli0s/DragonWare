@@ -29,8 +29,7 @@ void DrawUserInterface(void) {
         Size       visible_i = 0;
 
         for (Size i = 0; i < n_entries; i++) {
-                if (entries[i].name != nullptr && entries[i].name[0] &&
-                    entries[i].SelectCallback) {
+                if (entries[i].name != nullptr && entries[i].name[0] && entries[i].SelectCallback) {
                         Size y = DRAW_SELECT_CHAR_OFFSET_Y + visible_i;
 
                         Byte colorattr = (current == i)
