@@ -9,37 +9,65 @@
 
 #pragma once
 
-/* Protocol version 0 (Other protocols may be invented in the future) */
-#define KBD_PROTOCOL_V0       ((u16)(0x5E74))
+#if (DRAGONWARE_VERSION_MAJOR == 0) && (DRAGONWARE_VERSION_MINOR == 0) && \
+        (DRAGONWARE_VERSION_PATCH < 2)
+/* Protocol version 0 (Deprecated) */
+#define KBD_PROTOCOL_V0 ((u16)(0x5E74))
+#endif
 
-/*
- * Message type: Key dispatch (The server received a keyboard event and dispatches it to the active
- * listener).
- *
- * Payload contents:
- * - Byte 0 = Key pressed (As ASCII character)
- * - Byte 1 = 1 if key release, 0 otherwise.
- * - Bytes 2-3 = Set to 0 automatically.
+/**
+ * @brief Keyboard server protocol version 1
+ * @details As part of the v0.0.2 release, the keyboard protocol was upgraded to have a cleaner ABI
+ * and interface. It is only partially compatible with the previous protocol version 0.
+ * @since v0.0.2
+ * @note The older protocol (version 0) was removed as part of the v0.0.2 release.
+ */
+#define KBD_PROTOCOL_V1 ((u16)(0xCEB0))
+
+/**
+ * @brief Payload contents of a @ref KBD_KEY_DISPATCH message coming from the keyboard server.
+ * @since v0.0.2
+ */
+typedef struct [[gnu::packed]] _KbdKeyDispatchEvent {
+        char ascii_key;   /** << Key pressed, as an ASCII character. */
+        Bool released;    /** << If true, this was a key release, otherwise it was a key press. */
+        Byte reserved[2]; /** << Unused, only present for alignment. */
+} KbdKeyDispatchEvent;
+
+/**
+ * @brief Payload contents of a reply to a @ref KBD_LISTENER_REQUEST operation.
+ * @since v0.0.2
+ */
+typedef struct [[gnu::packed]] _KbdRequestListener {
+        Status result;      /** << Result of the claim request (See description of @ref
+                               KBD_LISTENER_REQUEST) */
+        Byte   reserved[4]; /** << Unused, may be used in a future version without breaking ABI. */
+} KbdRequestListener;
+
+/**
+ * @brief Key dispatch event sent to the client application.
+ * @details Whenever a client is connected to a driver and the driver receives a keyboard event, a
+ * message of this type will be dispatched to the client application registered as the listener.
+ * More details about it are specified in the returned payload of @ref KbdKeyDispatchEvent.
+ * @since v0.0.1
  */
 #define KBD_KEY_DISPATCH      (0x01)
 
-/*
- * Message type: Modifier dispatch (The server received a keyboard event, but that key is
- * unprintable (Modifier or extended key))
- *
- * Payload contents:
- * - Byte 0: Modifier specifier. Currently unused.
- * - Byte 1: 1 if key release, 0 otherwise.
- * - Bytes 2-3: Set to 0 automatically.
+/**
+ * @brief @b Special key dispatch event sent to the client application.
+ * @details Whenever a client is connected to a driver and the driver receives a keyboard event of
+ * which the character is nonprintable or a control character, a message of this type will be
+ * dispatched to the client application registered as the listener.
+ * @warning This interface is not fully stabilized and may change in the future.
+ * @todo Unimplemented in the @b ps2kbd driver as of now. Implement it (easy beginner task).
+ * @since v0.0.1
  */
 #define KBD_MODIFIER_DISPATCH (0x02)
 
-/*
- * Message type: Request to listen to the keyboard server's events. (The server will dispatch
- * keyboard events to this process, if it is accepted).
- *
- * Reply expected: STATUS_OK if the calling process is selected by the server as keyboard.
- * STATUS_BAD if there is already an active listener or the server does not trust the calling
- * process. The reply is stored in the first byte of the payload.
+/**
+ * @brief Requests from a driver to listen to all future keyboard events and dispatch them to the
+ * caller. Returns the resulting status code in a @ref KbdRequestListener payload as a reply to this
+ * message.
+ * @since v0.0.1
  */
 #define KBD_LISTENER_REQUEST  (0x03)
