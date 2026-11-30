@@ -23,11 +23,11 @@
 #include "sched/schedule.h"
 
 Section *AllocateSection(Size needed_pages, SectionPermissions permissions) {
-        if (!needed_pages) return NullPointer;
-        if (needed_pages >= MAX_SECTION_FRAMES) return NullPointer;
+        if (!needed_pages) return nullptr;
+        if (needed_pages >= MAX_SECTION_FRAMES) return nullptr;
 
         Section *scn = kmalloc(sizeof(Section));
-        if (!scn) return NullPointer;
+        if (!scn) return nullptr;
 
         scn->address_space = 0; /* Set by the system calls later. */
         scn->permissions   = permissions;

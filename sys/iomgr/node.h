@@ -56,7 +56,7 @@ typedef struct _DeviceManagerNode {
  * fields to the parameters given.
  * @param name The name of the node. Can be a duplicate.
  * @param class Bitmap of the capabilities of this device, see @ref DeviceClass for more
- * @returns The newly allocated and initialized node on success, and a NullPointer on failure.
+ * @returns The newly allocated and initialized node on success, and a nullptr on failure.
  */
 DeviceManagerNode *MakeDeviceNode(const char *name, DeviceClass class);
 

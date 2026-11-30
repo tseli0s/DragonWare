@@ -54,7 +54,7 @@ char *strncpy(char *dest, const char *src, Size n) {
 }
 
 char *strupr(char *str) {
-        if (!str) return NullPointer;
+        if (!str) return nullptr;
         for (char *p = str; *p; ++p) *p = (char)toupper((unsigned char)*p);
 
         return str;
@@ -75,15 +75,15 @@ const char *strstr(const char *haystack, const char *needle) {
                 if (!*n) return haystack;
         }
 
-        return NullPointer;
+        return nullptr;
 }
 
 char *strchr(const char *str, int c) {
-        if (!str) return NullPointer;
+        if (!str) return nullptr;
         Size maxcmp = strlen(str) + 1;
         while (maxcmp--)
                 if (str[maxcmp] == c) return (char *)&str[maxcmp];
-        return NullPointer;
+        return nullptr;
 }
 
 /*

@@ -22,8 +22,8 @@ int main(void) {
          * far future, but until then, this driver has two responsibilities (And even more under the
          * hood)*/
         Handle              consoleport        = CreateObject("CONSOLE", OBJ_PORT, 0);
-        Handle              fbdev              = CreateObject(NullPointer, OBJ_DEVICE, 0);
-        Handle              kbdport            = CreateObject(NullPointer, OBJ_PORT, 0);
+        Handle              fbdev              = CreateObject(nullptr, OBJ_DEVICE, 0);
+        Handle              kbdport            = CreateObject(nullptr, OBJ_PORT, 0);
         Handle              console_controller = -1;
         DeviceMapDescriptor dev;
 
@@ -39,7 +39,7 @@ int main(void) {
          * it */
         RegisterDeviceInfo(&dev);
 
-        Handle kbdreply = CreateObject(NullPointer, OBJ_PORT, 0);
+        Handle kbdreply = CreateObject(nullptr, OBJ_PORT, 0);
         if (!kbdreply) goto cleanup;
 
         /* Need to know if the request was accepted or not */
@@ -47,7 +47,7 @@ int main(void) {
         ReceiveMessage(kbdreply, &kbdack);
         if (kbdack.payload.raw[0] != STATUS_OK) goto cleanup;
 
-        if (InvokeObject(consoleport, PORT_CREATE, NullPointer) != STATUS_OK) goto cleanup;
+        if (InvokeObject(consoleport, PORT_CREATE, nullptr) != STATUS_OK) goto cleanup;
 
         Message claim_msg;
         memset(&claim_msg, 0, sizeof(Message));

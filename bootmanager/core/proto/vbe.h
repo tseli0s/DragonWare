@@ -95,14 +95,14 @@ Status GetVESAInformationBlock(VBEInfo *info);
  * @brief Finds the best matching VESA mode compared to the width, height and depth requested.
  * @todo I should probably have a better algorithm to decide the best mode and prune the rest if no
  * modes match perfectly... Anyways
- * @param[in] info VESA BIOS information block, must not be a @ref NullPointer. See @ref
+ * @param[in] info VESA BIOS information block, must not be a nullptr. See @ref
  * GetVESAInformationBlock
  * @param[out] modeinfo VESA video mode information. When the mode is selected, information about
  * the mode will be written in that pointer.
  * @param w Desired width
  * @param h Desired height
  * @param d Desired depth (Bits per pixel)
- * @param[out] mode Where to return the mode number. Must not be a @ref NullPointer.
+ * @param[out] mode Where to return the mode number. Must not be a nullptr.
  * @returns STATUS_OK if the modes match. STATUS_NOT_FOUND if another similar mode was found but not
  * an exact match. STATUS_BAD if an error occured.
  */

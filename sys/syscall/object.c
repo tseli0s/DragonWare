@@ -250,7 +250,7 @@ static Status HandleThreadObjectRequest(int handle, Object *obj, ThreadObjectOp 
 int _DWCreateObject(const char *name, ObjectType type, u32 permissions) {
         UnusedParameter(permissions);
 
-        char *name_real = NullPointer;
+        char *name_real = nullptr;
         if (name && ADDRESS_IS_MAPPED(name)) {
                 Size strsize = strnlen(name, MAX_PORT_NAME) + 1;
                 name_real    = kmalloc(strsize);

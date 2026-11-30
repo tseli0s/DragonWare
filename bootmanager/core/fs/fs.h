@@ -45,7 +45,7 @@ File OpenFile(const char *volume, const char *path);
 /**
  * @brief Reads @p n_bytes from @ref File @p f into @p output.
  * @param[in] f Pointer to the file that was opened before. See @ref OpenFile.
- * @param[out] output Where to copy the file's data. Must not be NullPointer.
+ * @param[out] output Where to copy the file's data. Must not be nullptr.
  * @param[in] n_bytes Amount of bytes to read. The bytes that will be actually read may be less.
  * @returns The amount of bytes read. There's no guarantee that n_bytes will match this number.
  */

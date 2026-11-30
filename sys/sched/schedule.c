@@ -44,8 +44,8 @@ typedef struct _ReadyQueue {
         Thread *tail;
 } ReadyQueue;
 
-static Thread *thread_list    = NullPointer;
-static Thread *current_thread = NullPointer;
+static Thread *thread_list    = nullptr;
+static Thread *current_thread = nullptr;
 
 /* WARNING: Global state variable. This will only be accessed when interrupts are disabled. */
 [[gnu::visibility("default")]]
@@ -78,12 +78,12 @@ static inline u32 CPUTimeFromThreadPriority(ThreadPriorityLevel level) {
 
 [[gnu::hot]]
 static Thread *SelectNextThread(void) {
-        if (!thread_list) return NullPointer;
+        if (!thread_list) return nullptr;
         if (!current_thread) current_thread = thread_list;
 
         Thread *start = (current_thread->next) ? current_thread->next : thread_list;
         Thread *t     = start;
-        Thread *idle  = NullPointer;
+        Thread *idle  = nullptr;
 
         do {
                 if (t->state != THREAD_BLOCKED && t->state != THREAD_TERMINATED &&
@@ -105,7 +105,7 @@ static Thread *SelectNextThread(void) {
                 return idle;
         }
 
-        return NullPointer;
+        return nullptr;
 }
 
 Status InitSchedulerState(void) {
@@ -157,7 +157,7 @@ void ScheduleNext(void) {
 
 void AddThreadToScheduler(Thread *thread) {
         thread->state = THREAD_READY;
-        thread->next  = NullPointer;
+        thread->next  = nullptr;
         if (!thread_list) {
                 thread_list    = thread;
                 current_thread = thread;
@@ -202,14 +202,14 @@ void _ThreadExitProc() {
 Thread *GetCurrentExecutionThread(void) { return current_thread; }
 
 Thread *GetThreadByID(ThreadID id) {
-        if (!thread_list) return NullPointer;
+        if (!thread_list) return nullptr;
         Thread *walk = thread_list;
         while (walk) {
                 if (walk->id == id) return walk;
                 walk = walk->next;
         }
 
-        return NullPointer;
+        return nullptr;
 }
 
 Thread *GetSchedulerThreadList(void) { return thread_list; }

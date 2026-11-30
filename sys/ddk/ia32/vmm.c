@@ -47,7 +47,7 @@ static inline void EnablePGEControlBit(void) {
 
 [[gnu::hot, gnu::const]]
 static inline PageTableEntry *GetPageTableAt(u32 index) {
-        if (unlikely(index >= MAX_PT_ENTRIES)) return NullPointer;
+        if (unlikely(index >= MAX_PT_ENTRIES)) return nullptr;
         return (PageTableEntry *)(((uintptr_t)PAGE_TABLE_BASE) + (index * PAGE_SIZE));
 }
 

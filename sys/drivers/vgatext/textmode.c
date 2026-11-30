@@ -206,7 +206,7 @@ Status VGATextInit(void) {
          * make sure we reenable it. */
         VGAEnableCursor(14, 15);
         VGAClearAllText(state);
-        AddDevice(NullPointer, vganode);
+        AddDevice(nullptr, vganode);
         return STATUS_OK;
 }
 

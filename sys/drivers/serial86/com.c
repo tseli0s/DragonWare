@@ -82,7 +82,7 @@ Status Serial86Init(void) {
 
         node->devtable.ddo->console = console_ops;
 
-        AddDevice(NullPointer, node);
+        AddDevice(nullptr, node);
         return STATUS_OK;
 }
 

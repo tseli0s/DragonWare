@@ -20,7 +20,7 @@
  * @param lba LBA to start reading from.
  * @param n_sectors Amount of sectors to read. Each drive has a different sector size, be wary of
  * buffer overflows!
- * @param[out] dest Where to store the read content. Must not be @ref NullPointer.
+ * @param[out] dest Where to store the read content. Must not be nullptr.
  * @return STATUS_OK if the read was successful, other error codes in case of failure.
  */
 [[gnu::nonnull]]

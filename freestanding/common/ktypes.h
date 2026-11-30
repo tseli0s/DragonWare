@@ -20,7 +20,6 @@
 #ifndef NULL
 #define NULL nullptr
 #endif
-#define NullPointer NULL /* I like the lowercase version better */
 
 #ifdef __i386__
 #include "../arch/ia32/inttypes.h"

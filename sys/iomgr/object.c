@@ -22,11 +22,11 @@ Object *AllocateObject(const char *name, ObjectType type, u32 permissions) {
         UnusedParameter(permissions); /* TODO */
 
         Object *obj = kmalloc(sizeof(Object));
-        if (!obj) return NullPointer;
+        if (!obj) return nullptr;
 
         obj->name        = name;
         obj->type        = type;
-        obj->data        = NullPointer;
+        obj->data        = nullptr;
         obj->permissions = 0;
         obj->refcnt      = 0; /* Only referred after being added to a handle table, see
                                  AppendToHandleTable() */
@@ -35,7 +35,7 @@ Object *AllocateObject(const char *name, ObjectType type, u32 permissions) {
 }
 
 void DeleteObject(Object *obj) {
-        kassert(obj != NullPointer);
+        kassert(obj != nullptr);
         /* trying to avoid integer underflows by accident */
         if (obj->refcnt > 1) {
                 obj->refcnt--;
@@ -79,7 +79,7 @@ int AppendToHandleTable(HandleTable *table, Object *obj) {
 Object *DeleteFromHandleTable(HandleTable *table, int index) {
         Object *target = table->objlist[index];
         CLEAR_BIT(table->valid_bitmap, index);
-        table->objlist[index] = NullPointer;
+        table->objlist[index] = nullptr;
 
         return target;
 }

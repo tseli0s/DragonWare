@@ -40,9 +40,9 @@ Status InitializePortTree(void);
 /**
  * @brief Create a single port and add it to the global list of ports.
  * @sa Port
- * @param[in] name Name of the port. If NullPointer, this cannot be shared globally.
+ * @param[in] name Name of the port. If nullptr, this cannot be shared globally.
  * @param[in] owner Thread that will receive messages from this port.
- * @param[out] save_port Where to place the allocated @ref Port, must not be a NullPointer.
+ * @param[out] save_port Where to place the allocated @ref Port, must not be a nullptr.
  * @return STATUS_OK if the port was allocated succesfully, STATUS_OUT_OF_MEMORY if @ref kmalloc
  * failed.
  */
@@ -52,14 +52,14 @@ Status CreatePort(const char *name, Thread *owner, Port **save_port);
 /**
  * @brief Find a port in the port list inside the kernel and return a pointer to its object.
  * @param[in] name The name of the port.
- * @return The port if found, or NullPointer if the port does not exist in the tree.
+ * @return The port if found, or nullptr if the port does not exist in the tree.
  */
 [[gnu::nonnull]]
 Port *FindPortByName(const char *name);
 
 /**
  * @brief Deletes a port and frees up all the memory used by it.
- * @param[in] p The port to delete, must not be NullPointer.
+ * @param[in] p The port to delete, must not be nullptr.
  */
 [[gnu::nonnull]]
 void DeletePort(Port *p);

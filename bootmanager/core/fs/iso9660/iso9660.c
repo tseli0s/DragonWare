@@ -112,7 +112,7 @@ static bool IsPrimaryVolumeDescriptor(const Byte *data) {
 
 static Status FindDirectoryEntry(const Partition p, const char *path, File *output,
                                  PrimaryVolumeDescriptor *pvd) {
-        if (strchr(path, '/') != NullPointer) {
+        if (strchr(path, '/') != nullptr) {
                 /* We currently only support files inside the root directory (That's just me getting
                  * slowly used to the ideas of filesystems :P)*/
                 return STATUS_UNSUPPORTED;

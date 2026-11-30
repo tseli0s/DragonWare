@@ -31,7 +31,7 @@ extern void SwapThreadStack(u32 *old, u32 new);
 /**
  * @brief Switches the process-specific structures inside the processor to the ones needed by @p
  * nmew
- * @param[in] new The new process to be switched to, must not be NullPointer.
+ * @param[in] new The new process to be switched to, must not be nullptr.
  * @note This doesn't perform a total context switch. It replaces the kernel stack in the TSS and
  * switches address spaces only.
  */

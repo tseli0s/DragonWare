@@ -19,8 +19,8 @@
 #include "iomgr/node.h"
 #include "macros.h"
 
-static OutputNode *list    = NullPointer;
-static OutputNode *current = NullPointer;
+static OutputNode *list    = nullptr;
+static OutputNode *current = nullptr;
 
 OutputNode *GetAllOutputsKnown(void) { return list; }
 
@@ -32,7 +32,7 @@ void AddNewOutputDevice(DeviceManagerNode *dev) {
                 if (!list) return;
 
                 list->node = dev;
-                list->next = NullPointer;
+                list->next = nullptr;
         } else {
                 OutputNode *iter = list;
                 while (iter->next) iter = iter->next;
@@ -40,7 +40,7 @@ void AddNewOutputDevice(DeviceManagerNode *dev) {
                 if (!iter->next) return;
 
                 iter->next->node = dev;
-                iter->next->next = NullPointer;
+                iter->next->next = nullptr;
         }
         if (!current) current = list;
 }

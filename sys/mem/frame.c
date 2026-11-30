@@ -17,7 +17,7 @@
  * stuff. This avoids bugs where pointers pointing to 0 are writeable and
  * allocatable. (Of course they're not supposed to be writeable or allocatable!). This also means
  * any physical address below 0x2000 cannot be considered a valid address (That also includes
- * NullPointer). It's something that holds from the earliest days of DragonWare (actually, it didn't
+ * nullptr). It's something that holds from the earliest days of DragonWare (actually, it didn't
  * even have a name at that point), and much of the codebase assumes this to be the case.
  */
 

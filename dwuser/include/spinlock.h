@@ -26,7 +26,7 @@ typedef struct _Spinlock {
 /**
  * @brief Attempt to acquire (lock) the spinlock @p s given or yield if it is currently used by
  * another procedure.
- * @param[in] s The spinlock to acquire, must not be a @ref NullPointer
+ * @param[in] s The spinlock to acquire, must not be a nullptr
  * @since v0.0.2
  * @sa AcquireSpinlockBusy
  */
@@ -42,7 +42,7 @@ static inline void AcquireSpinlock(Spinlock *s) {
 /**
  * @brief Attempt to acquire (lock) the spinlock @p s given and busywait until it becomes available
  * (ie. No longer held by any other procedure)
- * @param[in] s The spinlock to acquire, must not be a @ref NullPointer
+ * @param[in] s The spinlock to acquire, must not be a nullptr
  * @since v0.0.2
  * @sa AcquireSpinlock
  */
@@ -57,7 +57,7 @@ static inline void AcquireSpinlockBusy(Spinlock *s) {
 
 /**
  * @brief Release a held spinlock @p s and allow another procedure to access it.
- * @param[in] s The spinlock to release, must not be a @ref NullPointer
+ * @param[in] s The spinlock to release, must not be a nullptr
  * @since v0.0.2
  * @sa AcquireSpinlock
  */

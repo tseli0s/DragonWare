@@ -16,7 +16,7 @@
 Handle CreatePort(const char *name) {
         Handle port = CreateObject(name, OBJ_PORT, 0);
         if (port >= 0) {
-                if (InvokeObject(port, PORT_CREATE, NullPointer) != STATUS_OK)
+                if (InvokeObject(port, PORT_CREATE, nullptr) != STATUS_OK)
                         goto bad;
                 else
                         return port;
@@ -28,7 +28,7 @@ bad:
 }
 
 Handle OpenPort(const char *name) {
-        Handle port = CreateObject(NullPointer, OBJ_PORT, 0);
+        Handle port = CreateObject(nullptr, OBJ_PORT, 0);
         if (port < 0) goto bad;
 
         if (InvokeObject(port, PORT_OPEN, (void *)name) != STATUS_OK) goto bad;

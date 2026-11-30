@@ -16,7 +16,7 @@
 /**
  * @brief Copy the multiboot information struct, given to the kernel upon handing off from the
  * bootloader, into kernel-reserved memory.
- * @param bootinfo The Multiboot structure to copy. Cannot be a NullPointer.
+ * @param bootinfo The Multiboot structure to copy. Cannot be a nullptr.
  */
 [[gnu::nonnull(1)]]
 void RegisterBootInformation(Multiboot *bootinfo);
@@ -37,7 +37,7 @@ Multiboot *GetBootInformationStructure(void);
  * @brief Fetch the boot module information (Based on the multiboot protocol) and place it at @p
  * dest.
  * @param index Index on the array of modules provided by the bootloader.
- * @param dest Where to write the data. Must not be a NullPointer.
+ * @param dest Where to write the data. Must not be a nullptr.
  * @return STATUS_OK if the module was found and registered, STATUS_OUT_OF_BOUNDS if @p index is
  * larger than the amount of modules loaded.
  */

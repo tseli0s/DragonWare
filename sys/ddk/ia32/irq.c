@@ -96,7 +96,7 @@ void IRQHandlerCallback(InterruptStackFrame* r) {
                 IRQHandler      handler      = IRQHandlerCallbacks[irq];
                 IRQRelayHandler user_handler = IRQRelayCallback[irq];
 
-                if (likely(handler != NullPointer)) {
+                if (likely(handler != nullptr)) {
                         handler(r);
                         EnableIRQ(irq);
                         return;
@@ -134,7 +134,7 @@ void IRQHandlerCallback(InterruptStackFrame* r) {
 
 void IRQInit(void) {
         ZeroMemory(IRQRelayCallback);
-        for (int i = 0; i < MAX_IRQ; i++) IRQHandlerCallbacks[i] = NullPointer;
+        for (int i = 0; i < MAX_IRQ; i++) IRQHandlerCallbacks[i] = nullptr;
         InitializePIC();
 }
 

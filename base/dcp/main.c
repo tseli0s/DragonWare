@@ -63,7 +63,7 @@ int main(void) {
                         }
                 }
         }
-        Handle commport            = CreatePort(NullPointer);
+        Handle commport            = CreatePort(nullptr);
         char   command[MAXCOMMAND] = {0};
         Size   cmdend              = 0;
 

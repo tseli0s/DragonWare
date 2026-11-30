@@ -99,13 +99,13 @@ static_assert(sizeof(HandleTable) <= 256);
 
 /**
  * @brief Allocates a single object and returns it.
- * @param[in] name Name of the object. If NullPointer, the object is anonymous and may not be
+ * @param[in] name Name of the object. If nullptr, the object is anonymous and may not be
  * shared.
  * @param[in] type Type of the object allocated. See @ref ObjectType
  * @param[in] permissions Permissions of this object.
  * @note The actual Object::data field is NOT set. The caller is responsible for assigning
  * the object.
- * @return The object allocated on success or NullPointer if the allocation failed.
+ * @return The object allocated on success or nullptr if the allocation failed.
  */
 Object *AllocateObject(const char *name, ObjectType type, u32 permissions);
 
@@ -130,7 +130,7 @@ int AppendToHandleTable(HandleTable *table, Object *obj);
  * @brief Removes a single object to the @p table given.
  * @param[in,out] table The table to remove from.
  * @param[in] index Index to remove
- * @returns The object that was stored in that index or NullPointer if that @p index slot was not
+ * @returns The object that was stored in that index or nullptr if that @p index slot was not
  * occupied by an object.
  */
 [[gnu::nonnull]]

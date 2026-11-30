@@ -46,7 +46,7 @@ static void DumpBacktraceFromFramePointer(void) {
         BacktraceStackFrame *frame;
         __asm__ volatile("mov %%ebp, %0" : "=r"(frame));
         const unsigned int max_frames_bt = 32;
-        for (unsigned int i = 0; i < max_frames_bt && frame != NullPointer; i++) {
+        for (unsigned int i = 0; i < max_frames_bt && frame != nullptr; i++) {
                 char buf[128];
                 snprintf(buf, sizeof(buf), "\t%d: 0x%x\n", i, frame->eip);
                 PrintStringToAllOutputs(buf);

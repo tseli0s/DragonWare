@@ -79,7 +79,7 @@ Thread *AllocateThread(ThreadEntryPoint entry, void *_unused) {
         UnusedParameter(_unused);
 
         Thread *t = kmalloc(sizeof(Thread));
-        if (!t) return NullPointer;
+        if (!t) return nullptr;
 
         /* Pointer arithmetic rules in C advance the address by the size of the type of the pointer,
          * not by a single byte, which is why the division below is a thing */
@@ -101,7 +101,7 @@ Thread *AllocateThread(ThreadEntryPoint entry, void *_unused) {
         t->esp = t->stack_top = (u32)esp;
         t->state              = THREAD_READY;
         t->owner              = _unused;
-        t->next               = NullPointer;
+        t->next               = nullptr;
         t->pl                 = THREAD_KERNEL;
         t->priority           = PRIORITY_LOW; /* Kernel threads don't need a lot of time */
         t->quantum            = 6;
@@ -112,7 +112,7 @@ Thread *AllocateThread(ThreadEntryPoint entry, void *_unused) {
 Thread *AllocateUserThread(ThreadEntryPoint entry, uintptr_t useresp, uintptr_t kernel_stack,
                            void *extra_data) {
         Thread *t = kmalloc(sizeof(Thread));
-        if (!t) return NullPointer;
+        if (!t) return nullptr;
 
         u32 *esp = (u32 *)kernel_stack;
 
@@ -141,8 +141,8 @@ Thread *AllocateUserThread(ThreadEntryPoint entry, uintptr_t useresp, uintptr_t 
         t->esp = t->stack_top = (u32)esp;
         t->state              = THREAD_READY;
         t->kernel_stack       = kernel_stack;
-        t->owner              = NullPointer; /* Set by CreateProcess */
-        t->next               = NullPointer;
+        t->owner              = nullptr; /* Set by CreateProcess */
+        t->next               = nullptr;
         t->pl                 = THREAD_USER;
         t->priority           = PRIORITY_MEDIUM;
         t->quantum            = 12; /* The scheduler will update it later */

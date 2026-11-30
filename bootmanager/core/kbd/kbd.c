@@ -119,9 +119,9 @@ static void KeyboardIRQHandler(IRQRegisters *r) {
                                 if (curr_row > 0) {
                                         Size prev_row = curr_row - 1;
                                         while (prev_row > 0 &&
-                                               entries_list[prev_row].name == NullPointer)
+                                               entries_list[prev_row].name == nullptr)
                                                 prev_row--;
-                                        if (entries_list[prev_row].name != NullPointer)
+                                        if (entries_list[prev_row].name != nullptr)
                                                 curr_row = prev_row;
                                 }
                                 break;
@@ -133,7 +133,7 @@ static void KeyboardIRQHandler(IRQRegisters *r) {
                                 /* Skip any intermediate empty entries */
                                 Size next_row = curr_row + 1;
                                 while (next_row < n_entries) {
-                                        if (entries_list[next_row].name != NullPointer) {
+                                        if (entries_list[next_row].name != nullptr) {
                                                 curr_row = next_row;
                                                 break;
                                         }

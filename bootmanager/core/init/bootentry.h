@@ -24,7 +24,7 @@ typedef struct _BootEntry {
  * @param[in] index
  * @param[in] SelectCallback
  * @returns @ref STATUS_OK if the boot entry was registered succesfully. @ref STATUS_BAD_ARGUMENT if
- * an argument is @ref NullPointer or invalid. @ref STATUS_OUT_OF_BOUNDS if the index is larger than
+ * an argument is nullptr or invalid. @ref STATUS_OUT_OF_BOUNDS if the index is larger than
  * the maximum amount of entries allowed.
  */
 Status AddEntry(const char *name, unsigned int index, void (*SelectCallback)(void));

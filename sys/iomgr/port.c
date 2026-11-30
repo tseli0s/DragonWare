@@ -21,10 +21,10 @@ typedef struct _PortNode {
         struct _PortNode *next;
 } PortNode;
 
-static PortNode *port_list_head = NullPointer;
+static PortNode *port_list_head = nullptr;
 
 Status InitializePortTree(void) {
-        port_list_head = NullPointer;
+        port_list_head = nullptr;
         return STATUS_OK;
 }
 
@@ -35,7 +35,7 @@ Status CreatePort(const char *name, Thread *owner, Port **portsave) {
         /* Quick and dirty way to avoid duplicates, but because a linked list traversal takes time,
          * this has the disadvantage of slowing down the system a little bit more every time a new
          * global port is added. */
-        if (is_global_port && FindPortByName(name) != NullPointer) return STATUS_UNSUPPORTED;
+        if (is_global_port && FindPortByName(name) != nullptr) return STATUS_UNSUPPORTED;
 
         Port *port = kmalloc(sizeof(Port));
         if (!port) return STATUS_OUT_OF_MEMORY;
@@ -74,12 +74,12 @@ Port *FindPortByName(const char *name) {
                 if (strncmp(current->port->name, name, MAX_PORT_NAME) == 0) return current->port;
                 current = current->next;
         }
-        return NullPointer;
+        return nullptr;
 }
 
 void DeletePort(Port *p) {
         PortNode *iter = port_list_head;
-        PortNode *prev = NullPointer;
+        PortNode *prev = nullptr;
 
         while (iter) {
                 if (iter->port == p) {

@@ -22,7 +22,7 @@
 
 File OpenFile(const char *partition, const char *path) {
         Partition p     = {.lba_start = 0, .n_sectors = 0, .identifier = {0}, .type = 0};
-        File      f     = {.internal = NullPointer,
+        File      f     = {.internal = nullptr,
                            .cursor   = 0,
                            .ended    = false,
                            .loaded   = false,
@@ -111,6 +111,6 @@ Size ReadFromFile(File *f, Byte *output, Size n_bytes) {
 void CloseFile(File *f) {
         f->cursor   = 0;
         f->ended    = true;
-        f->internal = NullPointer;
+        f->internal = nullptr;
         f->loaded   = false;
 }

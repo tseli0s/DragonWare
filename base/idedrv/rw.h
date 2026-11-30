@@ -22,7 +22,7 @@
  * @param bus 0 for primary bus, 1 for secondary bus.
  * @param master 0 for master drive, 1 for slave drive.
  * @param lba LBA to read from. Must be a 28-bit integer. High four bits are ignored.
- * @param[out] buf Where to write the data. Must not be a @ref NullPointer.
+ * @param[out] buf Where to write the data. Must not be a nullptr.
  * @returns An appropriate @ref BlockDriverStatusReply code for the operation.
  */
 [[gnu::nonnull]]

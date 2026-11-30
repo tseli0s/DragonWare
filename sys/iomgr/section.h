@@ -68,7 +68,7 @@ Section *AllocateSection(Size needed_pages, SectionPermissions permissions);
  * @note Since sections are meant exclusively for user programs (The kernel has its own heap and
  * data structures), the return value will never exceed @ref KERNEL_VM_BASE and the mapped pages
  * will always be user-readable.
- * @param[in] section The section to map. Must not be NullPointer.
+ * @param[in] section The section to map. Must not be nullptr.
  * @param copy_on_write Unused, for future expansion only.
  * @warning This function will run in the CURRENT address space, ie. Whatever process is running
  * when the function is called.

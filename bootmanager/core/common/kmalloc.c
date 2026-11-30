@@ -60,14 +60,14 @@ static SlabCache caches[SLAB_TYPES_MAX];
 static inline void init_slab_caches(void) {
         for (int i = 0; i < SLAB_TYPES_MAX; i++) {
                 caches[i].objsize = slab_sizes[i];
-                caches[i].slabs   = NullPointer;
+                caches[i].slabs   = nullptr;
         }
 }
 
 static inline SlabCache *GetSlabCacheForSize(Size size) {
         for (int i = 0; i < SLAB_TYPES_MAX; i++)
                 if (size <= slab_sizes[i]) return &caches[i];
-        return NullPointer; /* Too big, we have to allocate a page instead and skip the
+        return nullptr; /* Too big, we have to allocate a page instead and skip the
                         slabs. */
 }
 
@@ -76,10 +76,10 @@ static Slab *CreateSlab(Size objsize) {
 
         void *frame = (void *)AllocateFrame();
         Slab *slab  = (Slab *)frame;
-        if (!slab) return NullPointer;
+        if (!slab) return nullptr;
 
         slab->objsize = objsize;
-        slab->next    = NullPointer;
+        slab->next    = nullptr;
 
         uintptr_t base    = (uintptr_t)slab + sizeof(Slab);
         uintptr_t aligned = (base + 0x7) & ~((uintptr_t)0x7);
@@ -90,7 +90,7 @@ static Slab *CreateSlab(Size objsize) {
 
         if (slab->n_objects == 0) {
                 FreeFrame((uintptr_t)frame);
-                return NullPointer;
+                return nullptr;
         }
 
         char *ptr       = (char *)slab->objstart;
@@ -100,12 +100,12 @@ static Slab *CreateSlab(Size objsize) {
                 *(void **)ptr = ptr + objsize;
                 ptr += objsize;
         }
-        *(void **)ptr = NullPointer;
+        *(void **)ptr = nullptr;
         return slab;
 }
 
 void *kmalloc(Size size) {
-        if (size == 0) return NullPointer;
+        if (size == 0) return nullptr;
         if (size > slab_sizes[SLAB_TYPES_MAX - 1] && size <= FRAME_SIZE)
                 return (void *)AllocateFrame();
 
@@ -120,7 +120,7 @@ void *kmalloc(Size size) {
 
         if (!s) {
                 s = CreateSlab(cache->objsize);
-                if (!s) return NullPointer;
+                if (!s) return nullptr;
 
                 s->next      = cache->slabs;
                 cache->slabs = s;
@@ -133,7 +133,7 @@ void *kmalloc(Size size) {
 
 void *kzalloc(Size size) {
         void *ptr = kmalloc(size);
-        if (!ptr) return NullPointer;
+        if (!ptr) return nullptr;
         if (size > 1024) {
                 memset(ptr, 0, PAGE_SIZE);
                 return ptr;

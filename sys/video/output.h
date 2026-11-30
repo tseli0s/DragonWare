@@ -21,7 +21,7 @@ typedef struct _OutputNode {
 
 #define ForEachConsoleDevice(__LAMBDA__)                                           \
         do {                                                                       \
-                for (OutputNode *curr = GetAllOutputsKnown(); curr != NullPointer; \
+                for (OutputNode *curr = GetAllOutputsKnown(); curr != nullptr; \
                      curr             = curr->next) {                              \
                         if (SupportsClass(curr->node, DEVCLASS_CONSOLE)) {         \
                                 __LAMBDA__                                         \
@@ -32,14 +32,14 @@ typedef struct _OutputNode {
 /**
  * @brief Fetches a list of all outputs that the kernel currently knows of.
  * @note An output is anything that the kernel can produce a visible change on.
- * @returns The list of all outputs (May be a @ref NullPointer)
+ * @returns The list of all outputs (May be a nullptr)
  */
 OutputNode *GetAllOutputsKnown(void);
 
 /**
  * @brief Adds a new output device
  * @warning Don't use this directly. Instead let the device manager call it when appropriate.
- * @param dev The device to register. Must not be a NullPointer.
+ * @param dev The device to register. Must not be a nullptr.
  */
 [[gnu::nonnull(1)]]
 void AddNewOutputDevice(DeviceManagerNode *dev);
@@ -47,7 +47,7 @@ void AddNewOutputDevice(DeviceManagerNode *dev);
 /**
  * @brief Selects a given @p node as the primary output device
  * @param node The node to use for primary kernel output
- * @note @p node is allowed to be a @ref NullPointer, when the kernel does not need to output
+ * @note @p node is allowed to be a nullptr, when the kernel does not need to output
  * anymore.
  */
 [[gnu::nonnull(1)]]
