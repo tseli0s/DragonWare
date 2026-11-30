@@ -47,9 +47,8 @@ static bool DriveIsCDROM(int drive_num) {
         /* Workaround for some weird BIOSes */
         if (drive_num >= 0xE0) return true;
 
-        [[gnu::aligned(sizeof(u32))]]
-        Byte packet[13] = {0};
-        packet[0]       = sizeof(packet);
+        Byte alignas(sizeof(u32)) packet[13] = {0};
+        packet[0]                            = sizeof(packet);
 
         BIOSRegisters r = {
                 .eax = 0x4B01,

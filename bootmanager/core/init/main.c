@@ -38,9 +38,8 @@
 static Multiboot          *bootinfo = nullptr;
 static MultibootMMapEntry *mmapaddr = nullptr;
 
-[[gnu::aligned(16)]]
-static VBEInfo     *vbe_info      = nullptr;
-static VBEModeInfo *vbe_mode_info = nullptr;
+static alignas(16) VBEInfo *vbe_info = nullptr;
+static VBEModeInfo *vbe_mode_info    = nullptr;
 
 [[noreturn]]
 extern void _JumpToKernel(void *mbaddr, void *addr);

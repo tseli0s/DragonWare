@@ -41,8 +41,7 @@
  * limit of 64GBs and using another allocator if somebody has more RAM than that.
  *
  */
-[[gnu::aligned(sizeof(DoubleWord))]]
-static u32 bitmap[32768] = {0};
+static alignas(sizeof(DoubleWord)) u32 bitmap[32768] = {0};
 
 /*
  * This tracks the highest available page aligned address reported available by the

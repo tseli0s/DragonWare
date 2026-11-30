@@ -48,13 +48,12 @@ static Status __read_from_disk_lomem(int drive, u64 lba, int n_sectors, void *de
         /* The standard requires 2 byte alignment:
          * https://wiki.osdev.org/Disk_access_using_the_BIOS_(INT_13h)#LBA_in_Extended_Mode
          */
-        [[gnu::aligned(2)]]
-        BIOSDiskAccessPacket dap = {.size      = sizeof(BIOSDiskAccessPacket),
-                                    .__zero    = 0,
-                                    .n_sectors = n_sectors,
-                                    .offset    = (u16)((uintptr_t)dest & 0x000F),
-                                    .segment   = (u16)(((uintptr_t)dest >> 4) & 0xFFFF),
-                                    .lba       = lba};
+        alignas(2) BIOSDiskAccessPacket dap = {.size      = sizeof(BIOSDiskAccessPacket),
+                                               .__zero    = 0,
+                                               .n_sectors = n_sectors,
+                                               .offset    = (u16)((uintptr_t)dest & 0x000F),
+                                               .segment   = (u16)(((uintptr_t)dest >> 4) & 0xFFFF),
+                                               .lba       = lba};
 
         BIOSRegisters r = {
                 .eax = 0x4200,
