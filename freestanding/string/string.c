@@ -54,7 +54,7 @@ char *strncpy(char *dest, const char *src, Size n) {
 }
 
 char *strupr(char *str) {
-        if (!str) return NullPointer;
+        if (!str) return nullptr;
         for (char *p = str; *p; ++p) *p = (char)toupper((unsigned char)*p);
 
         return str;
@@ -75,15 +75,15 @@ const char *strstr(const char *haystack, const char *needle) {
                 if (!*n) return haystack;
         }
 
-        return NullPointer;
+        return nullptr;
 }
 
 char *strchr(const char *str, int c) {
-        if (!str) return NullPointer;
+        if (!str) return nullptr;
         Size maxcmp = strlen(str) + 1;
         while (maxcmp--)
                 if (str[maxcmp] == c) return (char *)&str[maxcmp];
-        return NullPointer;
+        return nullptr;
 }
 
 /*
@@ -235,7 +235,7 @@ static inline void bputs(char *buf, size_t size, size_t *idx, const char *s) {
         while (*s) bputc(buf, size, idx, *s++);
 }
 
-static void bputud(char *buf, size_t size, size_t *idx, u64 v, unsigned int base, Bool upper) {
+static void bputud(char *buf, size_t size, size_t *idx, u64 v, unsigned int base, bool upper) {
         char tmp[66];
         int  n = 0;
         if (base < 2 || base > 16) return;
@@ -357,8 +357,8 @@ int snprintf(char *restrict str, Size maxsize, const char *fmt, ...) {
         return n;
 }
 
-Bool StringHasPrefix(const char *str, const char *prefix, Size maxcmp) {
-        Bool cmp = true;
+bool StringHasPrefix(const char *str, const char *prefix, Size maxcmp) {
+        bool cmp = true;
         if (!maxcmp) {
                 Size len = min(strlen(str), strlen(prefix));
                 for (Size i = 0; i < len; i++) {

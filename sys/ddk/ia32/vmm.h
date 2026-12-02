@@ -168,7 +168,7 @@ void UnmapSinglePage(uintptr_t virt);
  * @param[in] addr The address to check whether it's mapped or not
  * @return true if the address is mapped, false if the address is not mapped
  */
-Bool IsVirtualPageMapped(uintptr_t addr);
+bool IsVirtualPageMapped(uintptr_t addr);
 
 /**
  * @brief Scans the current address space for an available region of virtual memory of at least

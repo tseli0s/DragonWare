@@ -108,7 +108,7 @@ static const u32 slab_sizes[SLAB_TYPES_MAX] = {
         8, 16, 32, 64, 128, 256, 512, 1024,
 };
 
-static Bool allocator_initialized = false;
+static bool allocator_initialized = false;
 
 typedef struct _Slab {
         void         *free_list;
@@ -128,14 +128,14 @@ static SlabCache caches[SLAB_TYPES_MAX];
 static inline void InitSlabCaches(void) {
         for (int i = 0; i < SLAB_TYPES_MAX; i++) {
                 caches[i].objsize = slab_sizes[i];
-                caches[i].slabs   = NullPointer;
+                caches[i].slabs   = nullptr;
         }
 }
 
 static inline SlabCache *GetSlabCacheForSize(Size size) {
         for (int i = 0; i < SLAB_TYPES_MAX; i++)
                 if (size <= slab_sizes[i]) return &caches[i];
-        return NullPointer; /* Too big, we have to allocate a page instead and skip the
+        return nullptr; /* Too big, we have to allocate a page instead and skip the
                         slabs. */
 }
 
@@ -144,10 +144,10 @@ static Slab *CreateSlab(Size objsize) {
 
         void *frame = AllocateVirtualPage();
         Slab *slab  = (Slab *)frame;
-        if (!slab) return NullPointer;
+        if (!slab) return nullptr;
 
         slab->objsize = objsize;
-        slab->next    = NullPointer;
+        slab->next    = nullptr;
 
         uintptr_t base    = (uintptr_t)slab + sizeof(Slab);
         uintptr_t aligned = alignup(base, DEFAULT_OBJ_ALIGN);
@@ -158,7 +158,7 @@ static Slab *CreateSlab(Size objsize) {
 
         if (slab->n_objects == 0) {
                 FreeVirtualPage(frame);
-                return NullPointer;
+                return nullptr;
         }
 
         char *ptr       = (char *)slab->objstart;
@@ -168,7 +168,7 @@ static Slab *CreateSlab(Size objsize) {
                 *(void **)ptr = ptr + objsize;
                 ptr += objsize;
         }
-        *(void **)ptr = NullPointer;
+        *(void **)ptr = nullptr;
         return slab;
 }
 
@@ -180,11 +180,11 @@ typedef struct [[gnu::packed]] _HugeAllocationMetadata {
 static_assert(sizeof(HugeAllocationMetadata) <= PAGE_SIZE);
 
 static void *HugeAllocation(Size n_pages) {
-        if (n_pages > arraysize(((HugeAllocationMetadata *)0)->physframes)) return NullPointer;
+        if (n_pages > arraysize(((HugeAllocationMetadata *)0)->physframes)) return nullptr;
 
         /* The first page allocated stores metadata about this huge allocation. */
         void *base = (void *)FindFreePageRange(KERNEL_VM_BASE, KERNEL_STACK_BASE, n_pages + 1);
-        if (!base) return NullPointer;
+        if (!base) return nullptr;
 
         uintptr_t frame     = AllocateFrame();
         int       allocated = 0;
@@ -221,11 +221,11 @@ bad:
                         FreeFrame(mtdt->physframes[i]);
                 }
         }
-        return NullPointer;
+        return nullptr;
 }
 
 void *kmalloc(Size size) {
-        if (size == 0) return NullPointer;
+        if (size == 0) return nullptr;
         /* inrange() is inclusive, so we must add 1 to the lower boundary or it may take a normal
          * slab allocation and think we are trying to allocate a virtual page instead */
         else if (inrange(size, slab_sizes[SLAB_TYPES_MAX - 1] + 1, PAGE_SIZE))
@@ -259,12 +259,12 @@ void *kmalloc(Size size) {
         return obj;
 
 nomem:
-        return NullPointer;
+        return nullptr;
 }
 
 void *kzalloc(Size size) {
         void *ptr = kmalloc(size);
-        if (!ptr) return NullPointer;
+        if (!ptr) return nullptr;
 
         /* We need to zero out the entire slab, not just the size requested. Otherwise previous
          * (larger) allocations will leak data. */
@@ -319,7 +319,7 @@ void *AllocateVirtualPage(void) {
                 LogMessage(LOG_WARNING,
                            "Unable to allocate frame for the virtual page, bailing out");
 #endif /* DRAGONWARE_DEBUG_MODE */
-                return NullPointer;
+                return nullptr;
         }
 
         void     *virtaddr = GetHeapPageAddress();
@@ -336,7 +336,7 @@ void *AllocateVirtualPage(void) {
                            StatusCodeToString(mapstatus));
                 MarkHeapPageAsFree(addr);
                 FreeFrame(frameaddr);
-                return NullPointer;
+                return nullptr;
         }
         return virtaddr;
 }

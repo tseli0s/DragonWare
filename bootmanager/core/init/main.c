@@ -35,12 +35,11 @@
 #define DEFAULT_KERNEL_PATH "KRNLIA32.SYS"
 #define BOOTLOADER_ID       "DragonWare Boot Manager"
 
-static Multiboot          *bootinfo = NullPointer;
-static MultibootMMapEntry *mmapaddr = NullPointer;
+static Multiboot          *bootinfo = nullptr;
+static MultibootMMapEntry *mmapaddr = nullptr;
 
-[[gnu::aligned(16)]]
-static VBEInfo     *vbe_info      = NullPointer;
-static VBEModeInfo *vbe_mode_info = NullPointer;
+static alignas(16) VBEInfo *vbe_info = nullptr;
+static VBEModeInfo *vbe_mode_info    = nullptr;
 
 [[noreturn]]
 extern void _JumpToKernel(void *mbaddr, void *addr);
@@ -108,7 +107,7 @@ oom:
                 "contents)");
 }
 
-static void LoadAndBootKernel(const char *volume, Bool fbmode) {
+static void LoadAndBootKernel(const char *volume, bool fbmode) {
         bootinfo->flags    = MULTIBOOT_MMAP | MULTIBOOT_INFO_BOOTDEV | MULTIBOOT_FRAMEBUFFER_INFO;
         bootinfo->fbtype   = 2; /* Text mode */
         bootinfo->fbwidth  = VGA_WIDTH;
@@ -299,7 +298,7 @@ void bootmain(void) {
         InitPartitionTable();
         VGATextInit();
         InitPS2Keyboard();
-        FetchMemoryRegions(NullPointer);
+        FetchMemoryRegions(nullptr);
         InitFrameManager();
         AllocHighInit();
 
@@ -317,7 +316,7 @@ void bootmain(void) {
                 /* TODO */
                 AddEntry("Boot DragonWare (Default hard drive, text mode)", 0,
                          BootDragonWareVGATextMode);
-                AddEntry("Boot from non-primary drive... (TODO)", 1, NullPointer);
+                AddEntry("Boot from non-primary drive... (TODO)", 1, nullptr);
                 AddEntry("Boot DragonWare (Default hard drive, video mode)", 2,
                          BootDragonWareDefaultOptions);
         }

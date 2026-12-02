@@ -17,7 +17,7 @@
  * immediately schedule it for execution. The entry point will be set to @p __fn and the extra
  * argument @p data will be passed to @p __fn.
  * @param[in] __fn Entry point of the thread (Where will execution start on the new thread). Should
- * not be @ref NullPointer.
+ * not be nullptr.
  * @param[in] data Extra data to be given to @p __fn upon call. Ignored entirely by this function
  * otherwise.
  * @returns STATUS_OK if the thread was spawned and scheduled for execution successfully.

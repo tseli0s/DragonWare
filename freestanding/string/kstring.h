@@ -96,7 +96,7 @@ int strncasecmp(const char *s1, const char *s2, size_t n_chars);
  * @brief Find the first occurrence of a substring.
  * @param[in] haystack String to search within.
  * @param[in] needle Substring to search for.
- * @returns Pointer to the first occurrence of @p needle in @p haystack, or NullPointer if not
+ * @returns Pointer to the first occurrence of @p needle in @p haystack, or nullptr if not
  * found.
  */
 const char *strstr(const char *haystack, const char *needle);
@@ -107,7 +107,7 @@ const char *strstr(const char *haystack, const char *needle);
  * @param[in] c The character to look for, automatically converted into a char
  * @note The terminating \0 NULL byte is considered part of the string, so if c is \0 this will
  * return a pointer to the final byte of the string.
- * @returns A pointer within @p str containing this character, or NullPointer if it couldn't be
+ * @returns A pointer within @p str containing this character, or nullptr if it couldn't be
  * found.
  */
 char *strchr(const char *str, int c);
@@ -181,4 +181,4 @@ static inline int toupper(int c) {
  * @returns true if @p str begins with the same characters as @p prefix, false otherwise.
  * @sa strncmp
  */
-Bool StringHasPrefix(const char *str, const char *prefix, Size maxcmp);
+bool StringHasPrefix(const char *str, const char *prefix, Size maxcmp);

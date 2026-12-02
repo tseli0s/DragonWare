@@ -86,8 +86,8 @@ void AllocHighBreakAt(uintptr_t start, uintptr_t end) {
 }
 
 void *AllocateHighMemory(Size n_pages) {
-        if (!n_pages) return NullPointer;
-        if (n_pages_high < n_pages) return NullPointer;
+        if (!n_pages) return nullptr;
+        if (n_pages_high < n_pages) return nullptr;
 
         void *allocated_ptr = (void *)himem_start;
         himem_start += n_pages * FRAME_SIZE;

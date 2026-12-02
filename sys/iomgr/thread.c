@@ -43,12 +43,12 @@ static uintptr_t GetNextKernelStackAddress(void) {
 void *CreateThread(void (*entryaddr)(void *), void *stack, void *extra_data) {
         /* Declaring it on top otherwise the bitch called clangd says "Variable
          * 't' is used uninitialized whenever 'if' condition is true" in the checks below */
-        Thread *t = NullPointer;
+        Thread *t = nullptr;
 
         uintptr_t phys_stack_1 = AllocateFrame();
         uintptr_t phys_stack_2 = AllocateFrame();
         uintptr_t stackaddr    = GetNextKernelStackAddress();
-        if (!stackaddr) return NullPointer;
+        if (!stackaddr) return nullptr;
 
         stackaddr += +(2 * PAGE_SIZE);
         if (!phys_stack_1 || !phys_stack_2) goto bad;
@@ -71,7 +71,7 @@ bad:
         UnmapSinglePage(stackaddr - (2 * PAGE_SIZE));
         if (t) DeleteThread(t);
 
-        return NullPointer;
+        return nullptr;
 }
 
 [[gnu::nonnull]]

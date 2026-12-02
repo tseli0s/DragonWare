@@ -65,7 +65,7 @@ static SMBIOSSystemInfo *GetSMBIOSSystemInfo(SMBIOSData *entry_point, u16 count)
                 while (!(scan[0] == 0 && scan[1] == 0)) scan++;
                 ptr = scan + 2;
         }
-        return NullPointer;
+        return nullptr;
 }
 
 /**
@@ -73,7 +73,7 @@ static SMBIOSSystemInfo *GetSMBIOSSystemInfo(SMBIOSData *entry_point, u16 count)
  * The sum of all bytes in the structure must equal 0.
  */
 [[gnu::nonnull(1)]]
-static Bool IsSMBIOSChecksumValid(SMBIOSData *data) {
+static bool IsSMBIOSChecksumValid(SMBIOSData *data) {
         u8 *bytes = (u8 *)data;
         u8  sum   = 0;
 
@@ -109,12 +109,12 @@ uintptr_t FindSMBIOSDataArea(void) {
 }
 
 SMBIOSData *SMBIOSDataFromPointer(uintptr_t pointer) {
-        if (pointer == 0) return NullPointer;
+        if (pointer == 0) return nullptr;
 
         Size        eps_structure = sizeof(SMBIOSData);
         SMBIOSData *data          = kmalloc(eps_structure);
 
-        if (!data) return NullPointer;
+        if (!data) return nullptr;
 
         uintptr_t mapaddr = aligndown(pointer, PAGE_SIZE);
         MapSinglePage(mapaddr, mapaddr, PAGE_PRESENT);

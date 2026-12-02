@@ -37,7 +37,7 @@ typedef enum _MemoryRegionType {
  * starting physical address, length in Bytes, and the region type.
  */
 typedef struct _MemoryRegion {
-        Bool             available; /**< True if the region is available for allocation. */
+        bool             available; /**< True if the region is available for allocation. */
         Size             start;     /**< Starting physical address of the region. */
         Size             len;       /**< Length of the region in Bytes. */
         MemoryRegionType type;      /**< Region type (one of @ref MemoryRegionType). */

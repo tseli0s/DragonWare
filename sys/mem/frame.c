@@ -17,7 +17,7 @@
  * stuff. This avoids bugs where pointers pointing to 0 are writeable and
  * allocatable. (Of course they're not supposed to be writeable or allocatable!). This also means
  * any physical address below 0x2000 cannot be considered a valid address (That also includes
- * NullPointer). It's something that holds from the earliest days of DragonWare (actually, it didn't
+ * nullptr). It's something that holds from the earliest days of DragonWare (actually, it didn't
  * even have a name at that point), and much of the codebase assumes this to be the case.
  */
 
@@ -41,8 +41,7 @@
  * limit of 64GBs and using another allocator if somebody has more RAM than that.
  *
  */
-[[gnu::aligned(sizeof(DoubleWord))]]
-static u32 bitmap[32768] = {0};
+static alignas(sizeof(DoubleWord)) u32 bitmap[32768] = {0};
 
 /*
  * This tracks the highest available page aligned address reported available by the
@@ -70,7 +69,7 @@ static inline void MarkFrameReserved(uintptr_t frameaddr) {
         bitmap[index] |= (1U << bit);
 }
 
-static inline Bool IsFrameAllocated(uintptr_t frameaddr) {
+static inline bool IsFrameAllocated(uintptr_t frameaddr) {
         u32 index = (frameaddr / FRAME_SIZE) / 32;
         u32 bit   = (frameaddr / FRAME_SIZE) % 32;
         return (bitmap[index] & (1U << bit));

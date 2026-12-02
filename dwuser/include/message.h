@@ -28,7 +28,7 @@
  * handle it. It is explicitly asynchronous and does not guarantee that the message will be
  * received.
  * @param[in] handle The handle to submit the message to. See @ref _DWCreateObject
- * @param[in] m The message to copy. Cannot be a @ref NullPointer.
+ * @param[in] m The message to copy. Cannot be a nullptr.
  * @param[in] message_size Message size to copy. Must be at least the size of the header.
  * @returns @ref STATUS_OK if the message was succesfully sent, @ref STATUS_NO_ENDPOINT if the
  * target @p pid is not present, other @ref Status codes for other kinds of failures.
@@ -43,7 +43,7 @@ Status SendMessage(Handle handle, Message *m, Size message_size);
  * if there are no messages to wait a busy loop.
  * @param handle The handle to receive messages from. Must be between 0 and MAX_OBJ_PER_PROCESS-1
  * (Kernel define, usually 32)
- * @param[out] msave A pointer to save the message to. Must not be a NullPointer.
+ * @param[out] msave A pointer to save the message to. Must not be a nullptr.
  * @return STATUS_RETRY if there are no messages queued. STATUS_OK if a message was found to be
  * returned. STATUS_BAD if copying the message failed.
  */

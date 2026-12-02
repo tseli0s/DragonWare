@@ -77,7 +77,7 @@ static const char ascii_table[128] = {
 };
 
 /* If zero, there's no listener. Kernel processes start from PID 1. */
-static Handle    listener_handle = -1;
+static Handle listener_handle = -1;
 
 /** @brief Disables the 8042 controller from sending any events while any
  * critical operations are taking place.
@@ -197,10 +197,10 @@ int main(void) {
                                 if (!c) continue;
                                 if (listener_handle < 0) continue;
 
-                                Message keymsg;
+                                Message             keymsg;
                                 KbdKeyDispatchEvent ev = {
                                         .ascii_key = c,
-                                        .released = false, /* FIXME */
+                                        .released  = false, /* FIXME */
                                 };
 
                                 keymsg.header.protocol       = KBD_PROTOCOL_V1;
@@ -224,14 +224,14 @@ int main(void) {
                                          * future events. */
                                         if (m.header.reply_handle < 0) break;
 
-                                        Message reply = { 0 };
-                                        reply.header.protocol = KBD_PROTOCOL_V1;
-                                        KbdRequestListener req = { 0 };
+                                        Message reply               = {0};
+                                        reply.header.protocol       = KBD_PROTOCOL_V1;
+                                        KbdRequestListener req      = {0};
                                         reply.header.payload_length = sizeof(req);
 
                                         if (listener_handle < 0) {
-                                                req.result = STATUS_OK;
-                                                listener_handle             = m.header.reply_handle;
+                                                req.result      = STATUS_OK;
+                                                listener_handle = m.header.reply_handle;
                                         } else
                                                 req.result = STATUS_BAD;
 

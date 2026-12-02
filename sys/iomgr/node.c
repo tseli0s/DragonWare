@@ -18,24 +18,24 @@
 #include "log.h"
 
 DeviceManagerNode *MakeDeviceNode(const char *name, DeviceClass class) {
-        if (!name || name[0] == '\0') return NullPointer;
-        if (strlen(name) > MAX_DEVICE_NODE_NAME) return NullPointer;
+        if (!name || name[0] == '\0') return nullptr;
+        if (strlen(name) > MAX_DEVICE_NODE_NAME) return nullptr;
         DeviceManagerNode *node = kzalloc(sizeof(DeviceManagerNode));
-        if (!node) return NullPointer;
+        if (!node) return nullptr;
 
         strncpy(node->attr.name, name, MAX_DEVICE_NODE_NAME);
         node->attr.name[MAX_DEVICE_NODE_NAME - 1] = '\0'; /* Just to be sure */
 
         node->attr.claimed = false;
-        node->next         = NullPointer;
-        node->child        = NullPointer;
+        node->next         = nullptr;
+        node->child        = nullptr;
 
         /* devtable->ddo will be set by the driver manually */
         node->devtable = (DeviceInterfaceTable){
                 .class = class,
-                .ddo   = NullPointer,
+                .ddo   = nullptr,
         };
-        node->private_state = NullPointer;
+        node->private_state = nullptr;
 
         return node;
 }

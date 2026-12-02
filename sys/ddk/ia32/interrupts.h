@@ -14,7 +14,7 @@
 
 /* Must always be inline otherwise the compiler complains at -O3 */
 [[gnu::always_inline]]
-static inline Bool InterruptsEnabled(void) {
+static inline bool InterruptsEnabled(void) {
         unsigned long flags;
         __asm__ volatile(
                 "pushf\n\t"

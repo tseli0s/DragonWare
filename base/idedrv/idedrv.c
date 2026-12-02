@@ -44,7 +44,7 @@ static void listener(void *data) {
         snprintf(fmtbuf, sizeof(fmtbuf), "HD%d", whoami);
 
         Handle h    = CreatePort(fmtbuf);
-        Handle irq  = CreatePort(NullPointer);
+        Handle irq  = CreatePort(nullptr);
         u32    irqn = (whoami == 0) ? 14 : 15;
 
         if (h < 0) {
@@ -126,7 +126,7 @@ static void listener(void *data) {
                                         goto sendmsg2;
                                 }
 
-                                void *base = NullPointer;
+                                void *base = nullptr;
                                 if (MapMemorySection(shmem, &base) != STATUS_OK) {
                                         reply_data.reply = BLOCKDRV_OUT_OF_MEMORY;
                                         goto sendmsg2;

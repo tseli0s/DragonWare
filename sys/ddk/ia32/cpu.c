@@ -144,7 +144,7 @@ static void LogCPUInfo(void) {
         LogMessage(LOG_INFO, "Processor detected features: %s", feature_str);
 }
 
-Bool x86FeatureSupported(x86Features feat) {
+bool x86FeatureSupported(x86Features feat) {
         u32 eax, ebx, ecx, edx;
         __cpuid(CPUID_LEAF_GETFEAT, eax, ebx, ecx, edx);
         u32 features = edx;

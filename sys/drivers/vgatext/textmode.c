@@ -63,7 +63,7 @@ typedef enum _VGAColor {
 } VGAColor;
 
 typedef struct _VGATextModeState {
-        Bool         init;
+        bool         init;
         unsigned int row, column;
         u16         *buffer_ptr;
         Byte         colorattr;
@@ -206,7 +206,7 @@ Status VGATextInit(void) {
          * make sure we reenable it. */
         VGAEnableCursor(14, 15);
         VGAClearAllText(state);
-        AddDevice(NullPointer, vganode);
+        AddDevice(nullptr, vganode);
         return STATUS_OK;
 }
 

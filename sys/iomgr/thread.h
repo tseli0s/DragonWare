@@ -29,18 +29,18 @@ typedef struct [[gnu::packed]] _UserThreadData {
  *
  * @param[in] entryaddr Thread entry point. Must be a pointer to a function where execution will
  * begin.
- * @param[in] stack Address of the stack to load for the thread. Cannot be a @ref NullPointer
+ * @param[in] stack Address of the stack to load for the thread. Cannot be a nullptr
  * @param[in] extra_data Pointer to be passed to the new thread's entry point. Not checked by the
  * kernel.
  * @note The resulting constructed thread is NOT put in the scheduler list.
- * @returns A thread object as internal data for a @ref Object, or @ref NullPointer on failure.
+ * @returns A thread object as internal data for a @ref Object, or nullptr on failure.
  */
 [[gnu::nonnull]]
 void *CreateThread(void (*entryaddr)(void *), void *stack, void *extra_data);
 
 /**
  * @brief Appends @p thread to the scheduler list, preparing it for execution.
- * @param[in] thread The thread to use. Must not be a @ref NullPointer
+ * @param[in] thread The thread to use. Must not be a nullptr
  */
 [[gnu::nonnull]]
 void RunThread(Object *thread);

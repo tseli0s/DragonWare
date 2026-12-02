@@ -22,10 +22,9 @@
 #define LOG_BUFSIZE (64)
 #endif
 
-[[gnu::aligned(4)]]
-static LogMessage logbuffer[LOG_BUFSIZE] = {0};
-static Size       logbuf_idx             = 0;
-static Bool       logs_flushed           = false;
+static alignas(4) LogMessage logbuffer[LOG_BUFSIZE] = {0};
+static Size logbuf_idx                              = 0;
+static bool logs_flushed                            = false;
 
 static void PrintToOutputs(const char *msg) {
         Size len = strlen(msg);

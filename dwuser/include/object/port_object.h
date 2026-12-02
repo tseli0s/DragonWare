@@ -13,7 +13,7 @@
 
 /**
  * @brief Create a new port for sending and receiving IPC messages.
- * @param[in] name Name of the port. If @ref NullPointer, this port is local to the process. If it's
+ * @param[in] name Name of the port. If nullptr, this port is local to the process. If it's
  * a string, the kernel will make this a global port, and allow other processes to discover it and
  * send messages to it.
  * @returns Handle to the newly created port, or -1 on failure.
@@ -24,7 +24,7 @@ Handle CreatePort(const char *name);
 
 /**
  * @brief Open a global port and return a handle to it for sending messages.
- * @param[in] name Name of the port. Must not be @ref NullPointer.
+ * @param[in] name Name of the port. Must not be nullptr.
  * @returns Handle to the port, or -1 on failure (eg. Port not found).
  */
 [[gnu::nonnull, nodiscard("Returned handle is a handle that references the port object and must "
@@ -42,7 +42,7 @@ Handle OpenPort(const char *name);
  * @note This function only works if there are no messages already in @p recv. Draining the port
  * pointed to by @p recv is important.
  * @param[in,out] msgbuf Pointer to copy the message from and store the incoming message to. Must
- * not be a @ref NullPointer
+ * not be a nullptr
  * @param send Handle to the port to send the message to.
  * @param recv Handle to the port to receive the reply from.
  * @returns STATUS_OK on success, otherwise the result of @ref SendMessage if sending failed or @ref

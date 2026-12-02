@@ -43,20 +43,15 @@
 extern void FlushGDT(u32 ptr);
 
 /* Not necessary, just saw a kernel doing it. */
-[[gnu::aligned(DEFAULT_GDT_ALIGN)]]
-static GDTEntry gdt[GDT_ENTRIES];
+static alignas(DEFAULT_GDT_ALIGN) GDTEntry gdt[GDT_ENTRIES];
 
-[[gnu::aligned(DEFAULT_GDT_ALIGN)]]
-static GDTPointer gdtptr;
+static alignas(DEFAULT_GDT_ALIGN) GDTPointer gdtptr;
 
-[[gnu::aligned(16)]]
-static TSSEntry tss0;
+static alignas(16) TSSEntry tss0;
 
-[[gnu::aligned(16)]]
-static u32 tmp_tss_stack[1024] = {0};
+static alignas(16) u32 tmp_tss_stack[1024] = {0};
 
-[[gnu::aligned(16)]]
-static u32 *tss_stack = tmp_tss_stack;
+static alignas(16) u32 *tss_stack = tmp_tss_stack;
 
 static void GDTSetGate(int n, u32 base, u32 limit, u8 access, u8 gran) {
         gdt[n].base_low    = (base & U16_MAX);

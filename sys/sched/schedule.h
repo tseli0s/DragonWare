@@ -34,14 +34,14 @@ void ScheduleNext(void);
 /**
  * @brief Adds a new thread to the list of threads that will be selected for CPU time by the
  * scheduler
- * @param[in] thread The thread to add, must not be @ref NullPointer
+ * @param[in] thread The thread to add, must not be nullptr
  */
 [[gnu::nonnull(1)]]
 void AddThreadToScheduler(Thread* thread);
 
 /**
  * @brief Remove a thread from the scheduler, effectively making it unable to run ever again
- * @param[in] t The thread to remove, must not be a @ref NullPointer
+ * @param[in] t The thread to remove, must not be a nullptr
  * @returns STATUS_OK on success, or another @ref Status code on failure
  */
 [[gnu::nonnull(1)]]
@@ -69,7 +69,7 @@ Thread* GetCurrentExecutionThread(void);
  * @note This only works with threads already added for scheduling. Newly created threads must be
  * added first.
  * @param id The ID to look for.
- * @returns The thread with the given ID on success, or NullPointer if the thread couldn't be found.
+ * @returns The thread with the given ID on success, or nullptr if the thread couldn't be found.
  */
 Thread* GetThreadByID(ThreadID id);
 
@@ -83,7 +83,7 @@ Thread* GetSchedulerThreadList(void);
 /**
  * @brief Switches from the current thread to thread @p new (And process, if the current thread is
  * part of a different process), and updates the scheduler to know the new thread that is running.
- * @param[in] new The new thread to switch to, must not be NullPointer.
+ * @param[in] new The new thread to switch to, must not be nullptr.
  * @note This also changes the @p new thread's quantum depending on its priority.
  */
 [[gnu::nonnull]]

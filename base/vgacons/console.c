@@ -38,7 +38,7 @@ int main(void) {
         if (_DWRequestPorts(ports_needed, 2) == STATUS_OK) VGAEnableCursor(0, 15);
 
         /* Device object, to claim the VGA text mode driver from the kernel */
-        Handle consoledev = CreateObject(NullPointer, OBJ_DEVICE, 0);
+        Handle consoledev = CreateObject(nullptr, OBJ_DEVICE, 0);
         Handle kbdport    = OpenPort("KEYBOARD");
         Handle replyport  = CreateObject("CONSOLE", OBJ_PORT, 0);
 
@@ -50,7 +50,7 @@ int main(void) {
         if (ClaimDevice(consoledev, &dev) != STATUS_OK) goto cleanup;
         if (MapDeviceMMIO(consoledev, VGA_CONSOLE_VIRTUAL_ADDR) != STATUS_OK) goto cleanup;
 
-        Handle kbdreply = CreateObject(NullPointer, OBJ_PORT, 0);
+        Handle kbdreply = CreateObject(nullptr, OBJ_PORT, 0);
         if (!kbdreply) goto cleanup;
 
         /* Need to know if the request was accepted or not */
@@ -61,7 +61,7 @@ int main(void) {
         /* Clear the screen now that the server owns it. */
         VGAClearAllText(VGAGetColorAttribute(VGATEXT_COLOR_LIGHT_GREY, VGATEXT_COLOR_BLACK));
 
-        if (InvokeObject(replyport, PORT_CREATE, NullPointer) != STATUS_OK) goto cleanup;
+        if (InvokeObject(replyport, PORT_CREATE, nullptr) != STATUS_OK) goto cleanup;
         LogStatus("CONSOLE port online.");
 
         Message claim_msg;

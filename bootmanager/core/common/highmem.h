@@ -39,7 +39,7 @@ void AllocHighBreakAt(uintptr_t start, uintptr_t end);
  * @brief Allocates a contiguous memory block of exactly @p n_pages amount of pages wide and returns
  * a pointer to the start of the allocated block.
  * @param[in] n_pages Amount of pages to allocate. Must be >0.
- * @return A pointer to the start of the memory allocated, or NullPointer if there's not enough
+ * @return A pointer to the start of the memory allocated, or nullptr if there's not enough
  * memory or @p n_pages is 0.
  */
 void *AllocateHighMemory(Size n_pages);
@@ -48,6 +48,6 @@ void *AllocateHighMemory(Size n_pages);
  * @brief Frees up a memory block allocated by @ref AllocateHighMemory
  * @warning Currently no-op. This is just a placeholder for the future.
  * @param[in] addr Starting address of the allocation returned by @ref AllocateHighMemory
- * @note If addr is NullPointer, this function does not do anything.
+ * @note If addr is nullptr, this function does not do anything.
  */
 void FreeHighMemory(void *addr);

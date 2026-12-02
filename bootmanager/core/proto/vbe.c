@@ -19,8 +19,7 @@
 #include "textmode/dbgprint.h"
 
 static Status GetVESAModeInformation(u16 mode, VBEModeInfo *info) {
-        [[gnu::aligned(16)]]
-        static VBEModeInfo local = {0};
+        static alignas(16) VBEModeInfo local = {0};
         kzeromem(&local, sizeof(VBEModeInfo));
 
         uintptr_t     logicaladdr = (uintptr_t)&local;

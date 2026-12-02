@@ -22,11 +22,11 @@
 
 #define ROOT_DEVICE_NAME "Devices"
 
-static DeviceManagerNode *root = NullPointer;
+static DeviceManagerNode *root = nullptr;
 
 /* Recursive version for the function after */
 static DeviceManagerNode *_FindDeviceParent(DeviceManagerNode *dev, DeviceManagerNode *node) {
-        if (!node || !dev) return NullPointer;
+        if (!node || !dev) return nullptr;
 
         ForEachChildDevice(node, {
                 if (curr->child == dev) return node;
@@ -35,13 +35,13 @@ static DeviceManagerNode *_FindDeviceParent(DeviceManagerNode *dev, DeviceManage
                 if (p) return p;
         });
 
-        return NullPointer;
+        return nullptr;
 }
 
 /**
  * @brief Starting at root, traverse the entire tree and look for a device node with that name.
  * @p dev The device node to search the parent for
- * @returns The parent node on success, or @ref NullPointer if it could not be found.
+ * @returns The parent node on success, or nullptr if it could not be found.
  */
 static DeviceManagerNode *FindDeviceParentOf(DeviceManagerNode *dev) {
         return _FindDeviceParent(dev, root);
@@ -58,8 +58,8 @@ Status InitDeviceManager(void) {
         strncpy(root->attr.name, ROOT_DEVICE_NAME, MAX_DEVICE_NODE_NAME);
         root->attr.name[MAX_DEVICE_NODE_NAME - 1] = '\0';
         root->attr.claimed                        = false;
-        root->next                                = NullPointer;
-        root->child                               = NullPointer;
+        root->next                                = nullptr;
+        root->child                               = nullptr;
 
         LogMessage(LOG_INFO, "Device Manager brought online.");
         return STATUS_OK;
@@ -70,7 +70,7 @@ DeviceManagerNode *GetDeviceFromPath(const char *path) {
          * And obviously a zero-length string makes no sense, we assume bad memory was passed as a
          * string.
          */
-        if (*path == '\0' || path[0] != '/') return NullPointer;
+        if (*path == '\0' || path[0] != '/') return nullptr;
 
         DeviceManagerNode *node  = root;
         const char        *start = path + 1;
@@ -93,7 +93,7 @@ DeviceManagerNode *GetDeviceFromPath(const char *path) {
 
                 size_t len = (uintptr_t)end - (uintptr_t)start;
                 /* Huge token, don't even try to compare it */
-                if (len >= sizeof(token)) return NullPointer;
+                if (len >= sizeof(token)) return nullptr;
 
                 memcpy(token, start, len);
                 token[len] = '\0';
@@ -105,7 +105,7 @@ DeviceManagerNode *GetDeviceFromPath(const char *path) {
                 }
 
                 /* No more children and we didn't find anything */
-                if (!child) return NullPointer;
+                if (!child) return nullptr;
 
                 node  = child;
                 start = end;
@@ -118,7 +118,7 @@ void AddDevice(DeviceManagerNode *parent, DeviceManagerNode *new_node) {
         DeviceManagerNode *actual_parent = parent ? parent : GetRootDeviceManagerNode();
         if (!actual_parent) return;
 
-        new_node->next = NullPointer;
+        new_node->next = nullptr;
 
         LogMessage(LOG_DEBUG, "Adding device node %p (name: %s) to %p (%s)", new_node,
                    new_node->attr.name, actual_parent, actual_parent->attr.name);

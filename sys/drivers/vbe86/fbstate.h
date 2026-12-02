@@ -15,6 +15,6 @@ typedef struct _FramebufferState {
         Size  column, row, pixels_per_char;
         Size  width, height, pitch;
         Byte  bpp;
-        Bool  text_mode;
+        bool  text_mode;
         void *addr;
 } FramebufferState;

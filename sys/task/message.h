@@ -70,8 +70,8 @@ typedef struct _MessageQueue MessageQueue;
 /**
  * @brief Enqueues a new message to be handled by the given @p port owner.
  * @note @p new_message must have the message copied first inside MessageQueue::m!
- * @param[in] port The port to enqueue the message to. Must not be NullPointer.
- * @param[in] new The message to copy into the port queue. Must not be NullPointer.
+ * @param[in] port The port to enqueue the message to. Must not be nullptr.
+ * @param[in] new The message to copy into the port queue. Must not be nullptr.
  * @returns STATUS_OK on success, STATUS_MSGQUEUE_FULL on failure.
  */
 [[nodiscard, gnu::nonnull]]
@@ -81,7 +81,7 @@ Status EnqueueMessage(Port *port, Message *new);
  * @brief Sends a message from the kernel to the thread @p thread
  * @param[in] process The process to send the message to.
  * @param[in] handle Handle to the object to enqueue the message to. Must be >=0.
- * @param[in] msg The message to send. Must not be NullPointer.
+ * @param[in] msg The message to send. Must not be nullptr.
  * @returns STATUS_OK if the message was sent, STATUS_BAD if the sender is not valid.
  */
 [[gnu::nonnull, gnu::hot]]

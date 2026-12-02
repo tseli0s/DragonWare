@@ -166,7 +166,7 @@ void IDTInit(void) {
 }
 
 static int  critical_counter        = 0;
-static Bool interrupts_were_enabled = false;
+static bool interrupts_were_enabled = false;
 
 void PushCritical(void) {
         if (critical_counter == 0) interrupts_were_enabled = InterruptsEnabled();

@@ -46,7 +46,7 @@ typedef struct _Partition {
         u32  n_sectors;
         char identifier[IDENTIFIER_LIMIT]; /* Set by the bootloader */
         Byte type;
-        Bool present;
+        bool present;
 } Partition;
 
 /* Returns the amount of disks in the system that have a valid partition table */

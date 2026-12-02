@@ -14,7 +14,7 @@
 /**
  * @brief Raise a fatal error to the user, indicating that the error that occurred cannot be
  * recovered from.
- * @param[in] msg The error message to show. Must not be @ref NullPointer
+ * @param[in] msg The error message to show. Must not be nullptr
  * @returns Never.
  */
 [[noreturn, gnu::nonnull(1)]]

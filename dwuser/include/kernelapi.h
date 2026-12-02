@@ -233,7 +233,7 @@ Status _cdecl _DWRequestPorts(const u16 *port_list, Size port_list_size);
  * handle it. It is explicitly asynchronous and does not guarantee that the message will be
  * received.
  * @param[in] handle The handle to submit the message to. See @ref _DWCreateObject
- * @param[in] m The message to copy. Cannot be a @ref NullPointer.
+ * @param[in] m The message to copy. Cannot be a nullptr.
  * @param[in] message_size Message size to copy. Currently ignored.
  * @returns @ref STATUS_OK if the message was succesfully sent, @ref STATUS_NO_ENDPOINT if the
  * target @p pid is not present, other @ref Status codes for other kinds of failures.
@@ -247,7 +247,7 @@ Status _cdecl _DWIPCSend(int handle, Message *m, Size message_size);
  * and only if the message was sent in the matching @p handle.
  * @param handle The handle to receive messages from. Must be between 0 and MAX_OBJ_PER_PROCESS-1
  * (Kernel define, usually 32)
- * @param[out] msave A pointer to save the message to. Must not be a NullPointer.
+ * @param[out] msave A pointer to save the message to. Must not be a nullptr.
  * @return STATUS_RETRY if there are no messages queued. STATUS_OK if a message was found to be
  * returned. STATUS_BAD if copying the message failed.
  */
@@ -271,7 +271,7 @@ void _cdecl _DWGetTicksSinceBoot(u64 *store);
 /**
  * @brief Create a new object and return a handle to it, under which handle further functionality
  * may be invoked. (System call #8)
- * @param[in] name The name of the object. If NullPointer, the object is considered private and may
+ * @param[in] name The name of the object. If nullptr, the object is considered private and may
  * not be shared (eg. A port may not become public)
  * @param type Type of the object. For more details, see the definitions documentation of @ref
  * ObjectType
@@ -288,7 +288,7 @@ int _DWCreateObject(const char *name, ObjectType type, u32 permissions);
  * @param[in] handle Handle to the object. See return value of @ref _DWCreateObject
  * @param[in] op Operation code. See @ref DeviceObjectOp and @ref PortObjectOp for two examples.
  * @param[in,out] argptr Pointer argument for operations that may require reading/writing from a
- * pointer. Can be NullPointer, if
+ * pointer. Can be nullptr, if
  * @return A status code that describes the success or failure point of the invocation.
  */
 [[nodiscard]]

@@ -62,15 +62,15 @@ typedef struct _Thread {
         ThreadPriorityLevel  priority;
         ThreadID             id;
         int                  waiting_on; /* To which port handle is this thread waiting on */
-        Process        *owner; /* Owner of the thread. If NullPointer, this is a kernel thread. */
-        struct _Thread *next;  /* Round-robin scheduler */
+        Process             *owner; /* Owner of the thread. If nullptr, this is a kernel thread. */
+        struct _Thread      *next;  /* Round-robin scheduler */
 } Thread;
 
 /**
  * @brief Allocates a new kernel thread, initializes it to a known state and returns it for use by
  * the scheduler.
  * @param[in] entry The routine to run in the new thread, see @ref ThreadEntryPoint
- * @param[in] _unused Reserved for future expansion. Must be a @ref NullPointer
+ * @param[in] _unused Reserved for future expansion. Must be a nullptr
  * @return The newly allocated thread, ready to be executed
  */
 Thread *AllocateThread(ThreadEntryPoint entry, void *_unused);

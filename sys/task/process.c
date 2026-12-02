@@ -62,7 +62,7 @@ typedef struct _VirtualMap {
 } VirtualMap;
 
 static ProcessID process_id_counter = 1;
-static Process  *process_list       = NullPointer;
+static Process  *process_list       = nullptr;
 
 [[gnu::pure]]
 static int FindFreeTmpMapSlot(void) {
@@ -106,12 +106,12 @@ static inline uintptr_t TmpMapAddrFromIndex(Size idx) {
  */
 static VirtualMap *CreateTempVirtualMap(void) {
         VirtualMap *m = kmalloc(sizeof(VirtualMap));
-        if (!m) return NullPointer;
+        if (!m) return nullptr;
 
         int slot = FindFreeTmpMapSlot();
         if (slot < 0) {
                 kfree(m);
-                return NullPointer;
+                return nullptr;
         }
 
         uintptr_t virt = TmpMapAddrFromIndex((Size)slot);
@@ -119,13 +119,13 @@ static VirtualMap *CreateTempVirtualMap(void) {
         u32 phys = AllocateFrame();
         if (!phys) {
                 kfree(m);
-                return NullPointer;
+                return nullptr;
         }
 
         if (MapSinglePage(phys, virt, PAGE_PRESENT | PAGE_RW) != STATUS_OK) {
                 FreeFrame(phys);
                 kfree(m);
-                return NullPointer;
+                return nullptr;
         }
 
         MarkTmpMapUsed((Size)slot);
@@ -161,7 +161,7 @@ static uintptr_t GetNextKernelStackAddress(void) {
         /* the kernel stack pages must be continuous, hence why we are checking all pages that we
          * are planning to map as the kernel stack */
         while (current_addr + (KERNEL_STACK_SIZE_PAGES * PAGE_SIZE) <= KERNEL_STACK_END) {
-                Bool conflict = false;
+                bool conflict = false;
                 for (unsigned int i = 0; i < KERNEL_STACK_SIZE_PAGES && !conflict; i++) {
                         VirtualAddress this = current_addr + (i * PAGE_SIZE);
                         if (IsVirtualPageMapped(this)) conflict = true;
@@ -179,7 +179,7 @@ Process *CreateProcess(ProcessID pid, void *code, Size code_size) {
         UnusedParameter(pid);
         if (code_size == 0) {
                 LogMessage(LOG_ERROR, "Attempted to copy a 0-byte executable!");
-                return NullPointer;
+                return nullptr;
         }
         /* Allocate a kernel stack for the process. Each kernel stack is two frames large. We need a
          * separate stack per process, both in physical and virtual memory.
@@ -190,7 +190,7 @@ Process *CreateProcess(ProcessID pid, void *code, Size code_size) {
         uintptr_t kernel_stack_addr = GetNextKernelStackAddress();
         VMAddress kstacks[KERNEL_STACK_SIZE_PAGES];
         Process  *p = kzalloc(sizeof(Process));
-        if (!p) return NullPointer;
+        if (!p) return nullptr;
 
         for (unsigned int i = 0; i < KERNEL_STACK_SIZE_PAGES; i++) {
                 kstacks[i] = (VMAddress){
@@ -203,14 +203,14 @@ Process *CreateProcess(ProcessID pid, void *code, Size code_size) {
         }
 
         Thread *main_thread = AllocateUserThread(FLAT_BINARY_DEFAULT_ENTRY, DEFAULT_USER_STACK_ADDR,
-                                                 kernel_stack_addr + (2 * FRAME_SIZE), NullPointer);
-        if (!main_thread) return NullPointer;
+                                                 kernel_stack_addr + (2 * FRAME_SIZE), nullptr);
+        if (!main_thread) return nullptr;
 
         /* First, allocate the process' page directory. */
         VirtualMap *pdmap = CreateTempVirtualMap();
         if (!pdmap) {
                 kfree(p);
-                return NullPointer;
+                return nullptr;
         }
 
         /* It's very important that we shallow copy the kernel space otherwise any change in any
@@ -267,7 +267,7 @@ Process *CreateProcess(ProcessID pid, void *code, Size code_size) {
         p->cr3         = pdmap->addr.phys;
         p->main_thread = main_thread;
         p->pid         = process_id_counter++;
-        p->next        = NullPointer;
+        p->next        = nullptr;
         p->ports_used  = 0;
         ZeroMemory(p->ioports);
         kzeromem(&p->handles, sizeof(HandleTable));
@@ -285,7 +285,7 @@ Process *CreateProcess(ProcessID pid, void *code, Size code_size) {
                 iter->next = p;
         } else {
                 process_list = p;
-                p->prev      = NullPointer;
+                p->prev      = nullptr;
         }
         return p;
 }
@@ -300,8 +300,8 @@ Status DeleteProcess(Process *p) {
 
         if (p->next) p->next->prev = p->prev;
 
-        p->next = NullPointer;
-        p->prev = NullPointer;
+        p->next = nullptr;
+        p->prev = nullptr;
 
         for (int i = 0; i < MAX_OBJ_PER_PROCESS; i++) {
                 Object *ob = DeleteFromHandleTable(&p->handles, i);
@@ -357,12 +357,12 @@ void SetProcessCapabilities(Process *process, u32 flags) { process->flags |= fla
 
 [[gnu::pure]]
 Process *FindProcessByID(ProcessID id) {
-        if (unlikely(!process_list)) return NullPointer;
+        if (unlikely(!process_list)) return nullptr;
 
         Process *iter = process_list;
         while (iter) {
                 if (iter->pid == id) return iter;
                 iter = iter->next;
         }
-        return NullPointer;
+        return nullptr;
 }

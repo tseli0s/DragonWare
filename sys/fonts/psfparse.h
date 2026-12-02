@@ -29,4 +29,4 @@ Status ParsePSFData(const u8 *data);
 
 /* Returns whether the given memory-mapped data is a valid PSF (1) font */
 [[gnu::nonnull]]
-Bool FontISPSF(const u8 *data);
+bool FontISPSF(const u8 *data);

@@ -24,8 +24,6 @@ DW_BEGIN_DECLS
 #error You are trying to compile DragonWare as a Linux app. Thats not a good idea and probably not what you intended.
 #endif
 
-#define NullPointer nullptr /* I like the lowercase version better */
-
 #ifdef __i386__
 #include "arch/ia32/inttypes.h"
 #elifdef __AMD64__
@@ -58,8 +56,7 @@ typedef u32 DoubleWord;
 typedef u64 Quad;
 
 /* I like PascalCase. */
-typedef bool Bool;
-typedef u32  Size;
+typedef u32 Size;
 
 /* Process ID. Only available since v0.0.2 */
 typedef u32 ProcessID;

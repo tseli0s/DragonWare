@@ -28,6 +28,6 @@ Glyph GetGlyphFromDefaultFont(char c) {
         g.charsize = 16;
         g.offset   = GLYPH_OFFSET(c, 16);
 
-        if (unlikely(!FontISPSF(g.font))) g.font = NullPointer;
+        if (unlikely(!FontISPSF(g.font))) g.font = nullptr;
         return g;
 }

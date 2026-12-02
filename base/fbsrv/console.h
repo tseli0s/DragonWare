@@ -15,7 +15,7 @@
 
 /**
  * @brief Registers device information for the framebuffer in the internal server structures.
- * @param[in] dev Device descriptor to extract information from. Cannot be NullPointer.
+ * @param[in] dev Device descriptor to extract information from. Cannot be nullptr.
  */
 [[gnu::nonnull]]
 void RegisterDeviceInfo(DeviceMapDescriptor *dev);

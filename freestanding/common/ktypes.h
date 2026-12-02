@@ -20,7 +20,6 @@
 #ifndef NULL
 #define NULL nullptr
 #endif
-#define NullPointer NULL /* I like the lowercase version better */
 
 #ifdef __i386__
 #include "../arch/ia32/inttypes.h"
@@ -51,7 +50,6 @@ typedef u16 Word;
 typedef u32 DoubleWord;
 
 /* I like PascalCase. */
-typedef bool   Bool;
 typedef size_t Size;
 
 #define BITS_BYTE  8

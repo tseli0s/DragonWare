@@ -13,7 +13,7 @@
 #include <stdint.h>
 
 Handle RequestMemorySection(u32 n_pages, SectionPermissions permissions) {
-        Handle section_object = CreateObject(NullPointer, OBJ_SECTION, 0);
+        Handle section_object = CreateObject(nullptr, OBJ_SECTION, 0);
         if (section_object < 0) return section_object;
 
         UserSectionDescriptor descriptor = {.needed_pages = n_pages, .perms = permissions};

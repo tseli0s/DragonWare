@@ -22,9 +22,9 @@ typedef struct _File {
         Size  cursor;   /** < Where did the reading last stop. Next call to @ref ReadFromFile
                          *   will return data starting from this offset inside the file */
         Size  filesize; /** < Size of the file in bytes.  */
-        Bool loaded; /** < If true, the file has been succesfully loaded into memory and may be read
+        bool loaded; /** < If true, the file has been succesfully loaded into memory and may be read
                       */
-        Bool ended;  /** < If true, cursor can't advance and therefore we've reached EOF */
+        bool ended;  /** < If true, cursor can't advance and therefore we've reached EOF */
         PartitionType t; /** < Used to figure out which filesystem driver will perform the read */
 } File;
 
@@ -45,7 +45,7 @@ File OpenFile(const char *volume, const char *path);
 /**
  * @brief Reads @p n_bytes from @ref File @p f into @p output.
  * @param[in] f Pointer to the file that was opened before. See @ref OpenFile.
- * @param[out] output Where to copy the file's data. Must not be NullPointer.
+ * @param[out] output Where to copy the file's data. Must not be nullptr.
  * @param[in] n_bytes Amount of bytes to read. The bytes that will be actually read may be less.
  * @returns The amount of bytes read. There's no guarantee that n_bytes will match this number.
  */

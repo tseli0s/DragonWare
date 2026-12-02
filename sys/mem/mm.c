@@ -120,7 +120,7 @@ Status AddMemoryRegions(Multiboot *bootinfo) {
  * fixes bugs in machines with a lot of memory, until we add PAE or 64 bit support.
  */
 #if PROCESSOR_BITS == 32
-                Bool addressable = true;
+                bool addressable = true;
                 if (start >= PTR32_MAX_ADDRESSABLE) {
                         addressable = false;
                 } else if (end >= PTR32_MAX_ADDRESSABLE) {

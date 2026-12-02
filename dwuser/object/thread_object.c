@@ -16,7 +16,7 @@
 #define STACK_PAGES_NEEDED (4)
 
 Status SpawnThread(void (*__fn)(void *), void *data) {
-        const int pagesize = _DWSystemQuery(SQ_PAGE_SIZE, NullPointer);
+        const int pagesize = _DWSystemQuery(SQ_PAGE_SIZE, nullptr);
         void     *stack;
         Handle    stackobj =
                 RequestMemorySection(STACK_PAGES_NEEDED, SECTION_WRITEABLE | SECTION_SHAREABLE);
@@ -30,11 +30,11 @@ Status SpawnThread(void (*__fn)(void *), void *data) {
                 .stack      = (void *)(((uintptr_t)stack) + (pagesize * STACK_PAGES_NEEDED)),
                 .extra_data = data};
 
-        thread = CreateObject(NullPointer, OBJ_THREAD, 0);
+        thread = CreateObject(nullptr, OBJ_THREAD, 0);
         if (thread < 0) goto bad_oom;
 
         if (InvokeObject(thread, THREAD_CREATE, &thread_data) != STATUS_OK) goto bad_oom;
-        if (InvokeObject(thread, THREAD_RUN, NullPointer) != STATUS_OK) goto bad_sched;
+        if (InvokeObject(thread, THREAD_RUN, nullptr) != STATUS_OK) goto bad_sched;
         return STATUS_OK;
 
 bad_oom:

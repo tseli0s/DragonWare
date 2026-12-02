@@ -96,7 +96,7 @@ void SystemKernelInit(uintptr_t multiboot_addr_phys) {
         if (InitializePortTree() != STATUS_OK)
                 FatalError("InitializePortTree() did not return STATUS_OK");
 
-        SMBIOSData* smbios_data = NullPointer;
+        SMBIOSData* smbios_data = nullptr;
         /* WARNING: This is a lower memory pointer, don't access it directly. */
         uintptr_t   smbios_ptr  = FindSMBIOSDataArea();
         if (smbios_ptr) {
@@ -129,7 +129,7 @@ void SystemKernelInit(uintptr_t multiboot_addr_phys) {
         FlushAllLogs();
 
         /* Create an idle thread for the kernel, so that the scheduler always has a task to run */
-        Thread* idle_task = AllocateThread(__idle, NullPointer);
+        Thread* idle_task = AllocateThread(__idle, nullptr);
         AddThreadToScheduler(idle_task);
 
         if (!mbi->mods_count)
