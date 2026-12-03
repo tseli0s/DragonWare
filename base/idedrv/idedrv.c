@@ -47,7 +47,7 @@ static inline void die(const char *msg) {
 
 static void VolumeListener(void *data) {
         struct VolumeListenerData this = *(struct VolumeListenerData *)data;
-        Handle recv                    = CreatePort(NullPointer);
+        Handle recv                    = CreatePort(nullptr);
         if (recv < 0) {
                 Message error             = {0};
                 error.header.protocol     = BLOCKDRV_PROTOCOL_V0;
