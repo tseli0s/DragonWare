@@ -32,7 +32,7 @@ typedef struct _DiskDevice {
 typedef struct _ListenerData {
         int  ndisk;
         int  npart;
-        Bool active;
+        bool active;
         LBA  start, end;
         Byte type;
 } ListenerData;
@@ -54,7 +54,7 @@ static void ListenToPort(void *port) {
                 return;
         }
 
-        Bool claimed = false;
+        bool claimed = false;
         Handle claimer = -1;
         while (true) {
                 Message m;
@@ -144,7 +144,7 @@ static void ListenToPort(void *port) {
 }
 
 int main(void) {
-        int per_process_objects = _DWSystemQuery(SQ_N_OBJECTS_PER_PROCESS, NullPointer);
+        int per_process_objects = _DWSystemQuery(SQ_N_OBJECTS_PER_PROCESS, nullptr);
         for (int i = 0; i < per_process_objects; i++) {
                 char fmtbuf[12];
                 snprintf(fmtbuf, sizeof(fmtbuf), "HD%d", i);
@@ -200,7 +200,7 @@ int main(void) {
                         return -1;
                 }
 
-                Handle tmprecv = CreatePort(NullPointer);
+                Handle tmprecv = CreatePort(nullptr);
                 if (tmprecv < 0) return -1;
 
                 Message m               = {0};
