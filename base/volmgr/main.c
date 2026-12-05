@@ -54,11 +54,11 @@ static void ListenToPort(void *port) {
                 return;
         }
 
-        bool claimed = false;
-        Handle claimer = -1;
+        Message m;
+        bool    claimed = false;
+        Handle  claimer = -1;
         while (true) {
-                Message m;
-                ReceiveMessage(recv, &m);
+                if (ReceiveMessage(recv, &m) != STATUS_OK) continue;
                 if (m.header.reply_handle < 0) continue;
                 if (m.header.protocol != VOLMGR_PROTOCOL_V0) continue;
                 switch (m.header.type) {

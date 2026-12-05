@@ -69,7 +69,7 @@ static void VolumeListener(void *data) {
 
         Message m;
         while (true) {
-                ReceiveMessage(recv, &m);
+                if (ReceiveMessage(recv, &m) != STATUS_OK) continue;
                 if (m.header.protocol != BLOCKDRV_PROTOCOL_V0) continue;
 
                 switch (m.header.type) {
