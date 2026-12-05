@@ -307,9 +307,14 @@ static void listener(void *data) {
                                                         .volmgr = send,
                                                         .dev    = whoami,
                                         };
-                                        SpawnThread(VolumeListener,
-                                                    &volume_listener_data[vld_index]);
-                                        vld_index++;
+                                        if (SpawnThread(VolumeListener,
+                                                        &volume_listener_data[vld_index]) ==
+                                            STATUS_OK)
+                                                vld_index++;
+                                        else {
+                                                m.header.reply_handle = -1;
+                                                goto reply;
+                                        }
                                         break;
                                 } else
                                         m.header.reply_handle = -1;
