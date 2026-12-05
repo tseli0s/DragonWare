@@ -60,7 +60,9 @@ typedef struct [[gnu::packed]] BlockDriverRequest {
 /**
  * @brief A request packet for volume access.
  * @details A volume in block-based drivers such as @b idedrv is a range of sectors within the
- * physical media.
+ * physical media. Volumes accept regular @ref BLOCKDRV_READ_SECTOR and @ref BLOCKDRV_WRITE_SECTOR
+ * just like proper physical disk ports, but unlike the former, the LBA addresses sit relative to
+ * the base LBA of that volume.
  * @since v0.0.2
  */
 typedef struct [[gnu::packed]] _BlockDriverVolumeRequest {
