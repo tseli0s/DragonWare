@@ -16,6 +16,7 @@
 #include <object/port_object.h>
 #include <object/section_object.h>
 #include <object/thread_object.h>
+#include <stdckdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -93,8 +94,13 @@ static void VolumeListener(void *data) {
                                         goto sendmsg;
                                 }
 
+                                u32 targetlba = 0;
+                                if (ckd_add(&targetlba, req.lba, this.base)) {
+                                        reply_data.reply = BLOCKDRV_BAD_PARAMETER;
+                                        goto sendmsg;
+                                }
                                 reply_data.reply = ReadFromDisk(this.atabus, this.dev, req.master,
-                                                                (u32)req.lba + this.base, base);
+                                                                targetlba, base);
 
                                 DeleteObject(shmem);
                         sendmsg:
@@ -129,8 +135,13 @@ static void VolumeListener(void *data) {
                                         goto sendmsg;
                                 }
 
+                                u32 targetlba = 0;
+                                if (ckd_add(&targetlba, req.lba, this.base)) {
+                                        reply_data.reply = BLOCKDRV_BAD_PARAMETER;
+                                        goto sendmsg2;
+                                }
                                 reply_data.reply = WriteToDisk(this.atabus, this.dev, req.master,
-                                                               (u32)req.lba + this.base, ((void *)base));
+                                                               targetlba, ((void *)base));
 
                                 DeleteObject(shmem);
                         sendmsg2:
