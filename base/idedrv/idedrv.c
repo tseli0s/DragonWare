@@ -126,13 +126,13 @@ static void VolumeListener(void *data) {
                                 if (_DWTranslateHandle(m.header.sender, req.shared_section,
                                                        &shmem) != STATUS_OK) {
                                         reply_data.reply = BLOCKDRV_INVALID_HANDLE;
-                                        goto sendmsg;
+                                        goto sendmsg2;
                                 }
 
                                 void *base = nullptr;
                                 if (MapMemorySection(shmem, &base) != STATUS_OK) {
                                         reply_data.reply = BLOCKDRV_OUT_OF_MEMORY;
-                                        goto sendmsg;
+                                        goto sendmsg2;
                                 }
 
                                 u32 targetlba = 0;
