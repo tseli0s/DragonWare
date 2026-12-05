@@ -42,6 +42,7 @@ static struct VolumeListenerData {
         Handle volmgr;
         Handle atabus;
         int    master;
+        int    dev;
 } volume_listener_data[64];
 static Size vld_index = 0;
 
@@ -65,9 +66,89 @@ static void VolumeListener(void *data) {
         response.header.reply_handle = recv;
 
         SendMessage(this.volmgr, &response, SIZE_OF_MESSAGE(response));
+
+        Message m;
         while (true) {
-                /* TODO */
-                _DWYield();
+                ReceiveMessage(recv, &m);
+                if (m.header.protocol != BLOCKDRV_PROTOCOL_V0) continue;
+
+                switch (m.header.type) {
+                        case BLOCKDRV_READ_SECTOR: {
+                                BlockDriverRequest   req;
+                                BlockDriverReplyData reply_data = {
+                                        BLOCKDRV_SUCCESS,
+                                };
+                                Handle shmem;
+                                memcpy(&req, m.payload.raw, sizeof(BlockDriverRequest));
+                                if (_DWTranslateHandle(m.header.sender, req.shared_section,
+                                                       &shmem) != STATUS_OK) {
+                                        reply_data.reply = BLOCKDRV_INVALID_HANDLE;
+                                        goto sendmsg;
+                                }
+
+                                void *base;
+                                if (MapMemorySection(shmem, &base) != STATUS_OK) {
+                                        DeleteObject(shmem);
+                                        reply_data.reply = BLOCKDRV_OUT_OF_MEMORY;
+                                        goto sendmsg;
+                                }
+
+                                reply_data.reply = ReadFromDisk(this.atabus, this.dev, req.master,
+                                                                (u32)req.lba + this.base, base);
+
+                                DeleteObject(shmem);
+                        sendmsg:
+                                memcpy(m.payload.raw, &reply_data, sizeof(BlockDriverReplyData));
+                                m.header.payload_length = sizeof(BlockDriverReplyData);
+
+                                if (SendMessage(
+                                            m.header.reply_handle, &m,
+                                            sizeof(MessageHeader) + sizeof(BlockDriverReplyData)) !=
+                                    STATUS_OK) {
+                                        puts("idedrv: unable to send message reply");
+                                        continue;
+                                }
+                                break;
+                        }
+                        case BLOCKDRV_WRITE_SECTOR: {
+                                BlockDriverRequest   req;
+                                BlockDriverReplyData reply_data = {
+                                        BLOCKDRV_SUCCESS,
+                                };
+                                Handle shmem;
+                                memcpy(&req, m.payload.raw, sizeof(BlockDriverRequest));
+                                if (_DWTranslateHandle(m.header.sender, req.shared_section,
+                                                       &shmem) != STATUS_OK) {
+                                        reply_data.reply = BLOCKDRV_INVALID_HANDLE;
+                                        goto sendmsg;
+                                }
+
+                                void *base = nullptr;
+                                if (MapMemorySection(shmem, &base) != STATUS_OK) {
+                                        reply_data.reply = BLOCKDRV_OUT_OF_MEMORY;
+                                        goto sendmsg;
+                                }
+
+                                reply_data.reply = WriteToDisk(this.atabus, this.dev, req.master,
+                                                               (u32)req.lba + this.base, ((void *)base));
+
+                                DeleteObject(shmem);
+                        sendmsg2:
+                                memcpy(m.payload.raw, &reply_data, sizeof(BlockDriverReplyData));
+                                m.header.payload_length = sizeof(BlockDriverReplyData);
+
+                                if (SendMessage(
+                                            m.header.reply_handle, &m,
+                                            sizeof(MessageHeader) + sizeof(BlockDriverReplyData)) !=
+                                    STATUS_OK) {
+                                        puts("idedrv: unable to send message reply");
+                                        continue;
+                                }
+                                break;
+                        }
+                        default:
+                                break;
+                }
         }
 }
 
@@ -207,11 +288,14 @@ static void listener(void *data) {
                                         }
 
                                         volume_listener_data[vld_index] =
-                                                (struct VolumeListenerData){.base   = req.base,
-                                                                            .len    = req.len,
-                                                                            .atabus = irq,
-                                                                            .master = 0,
-                                                                            .volmgr = send};
+                                                (struct VolumeListenerData){
+                                                        .base   = req.base,
+                                                        .len    = req.len,
+                                                        .atabus = irq,
+                                                        .master = 0,
+                                                        .volmgr = send,
+                                                        .dev    = whoami,
+                                        };
                                         SpawnThread(VolumeListener,
                                                     &volume_listener_data[vld_index]);
                                         vld_index++;
