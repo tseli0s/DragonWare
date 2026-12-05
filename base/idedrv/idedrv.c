@@ -31,6 +31,11 @@ static struct __data {
         int whoami;
 } thread_data[2];
 
+typedef struct _ATADevice {
+        IdentifyData id;
+} ATADevice;
+static ATADevice devs[4];
+
 /* typedef feels confusing here also yes i gotta implement malloc immediately */
 static struct VolumeListenerData {
         LBA    base, len;
@@ -230,13 +235,13 @@ int main(void) {
         int n = 0;
         for (int bus = 0; bus <= 1; bus++) {
                 for (int master = 0; master <= 1; master++) {
-                        if (IdentifyDrive(bus, master) != STATUS_OK)
+                        int index = 2 * bus + master;
+                        if (IdentifyDrive(bus, master, &devs[index].id) != STATUS_OK)
                                 continue;
                         else {
                                 printf("idedrv: Detected connected ATA/IDE compatible medium on "
-                                       "bus %d "
-                                       "drive %d\n",
-                                       bus, master);
+                                       "bus %d drive %d, model %s, %u sectors\n",
+                                       bus, master, devs[index].id.name, devs[index].id.nsectors);
                                 n++;
                         }
                 }
