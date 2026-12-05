@@ -11,6 +11,8 @@
 
 #include <io.h>
 #include <kerneltypes.h>
+#include <macros.h>
+#include <string.h>
 
 #include "idedrv/ctrl.h"
 #include "portdef.h"
@@ -50,7 +52,15 @@ static void ATASelectDevicePorts(int bus, ATAPortList *list) {
         }
 }
 
-Status IdentifyDrive(int primary, int master) {
+static void ATASwapStringBytes(char *s, int len) {
+        for (int i = 0; i < len; i += 2) {
+                char t   = s[i];
+                s[i]     = s[i + 1];
+                s[i + 1] = t;
+        }
+}
+
+Status IdentifyDrive(int primary, int master, IdentifyData *out) {
         ATAPortList list;
         ATASelectDevicePorts(primary, &list);
 
@@ -103,10 +113,35 @@ Status IdentifyDrive(int primary, int master) {
                 status = inb(list.status);
         if (status & ATA_STATUS_ERROR) return STATUS_BAD;
 
-        /* Apparently, we need to drain the IDENTIFY data as well, otherwise the drive won't
-         * raise more interrupts. Seems to be emulator dependent (QEMU won't issue subsequent
-         * interrupts, Bochs doesn't care). Nonetheless, we need to drain the sink.
+        /* XXX maybe have this as a struct instead of raw bytes? */
+        u16 identify_data[256];
+        for (Size i = 0; i < 256; i++) identify_data[i] = inw(list.data);
+
+        const Size strsize = sizeof(out->name) - 1;
+        memcpy(out->name, identify_data + 27, strsize);
+        ATASwapStringBytes(out->name, strsize);
+        out->name[strsize] = '\0';
+
+        /*
+         * basically, we are guaranteed LBA28 mode in all compatible drives,
+         * and therefore we first query the length in LBA28.
+         * then, if LBA48 is supported, we compare it with
+         * the LBA48 reported length, and pick the biggest of the two.
+         *
+         * words 60 and 61 are the low and high bits of the 32 (28?) bit integer
+         * telling us the amount of sectors in the drive in LBA28 mode.
+         * bit 10 of word 83 tells us if lba48 is supported in the first place.
+         * if so, words 100 to 103 contain the least to most significant bits respectively
+         * of the amount of addressable sectors in the drive in LBA48 mode.
          */
-        for (Size i = 0; i < 256; i++) (void)inw(list.data);
+        bool supports_lba48 = (identify_data[83] & 0x400) != 0;
+        u32  lba28_len      = ((u32)identify_data[61] << 16) | identify_data[60];
+        u64  lba48_len      = 0;
+        if (supports_lba48) {
+                lba48_len = ((u64)identify_data[103] << 48) | ((u64)identify_data[102] << 32) |
+                            ((u64)identify_data[101] << 16) | identify_data[100];
+        }
+
+        out->nsectors = max(lba28_len, lba48_len);
         return STATUS_OK;
 }
