@@ -53,6 +53,7 @@
 - Fix a bug in `strncmp()` where a matching substring would assume both strings matched.
 - Add the `abs()` function and friends in the `freestanding` library.
 - Upgraded the keyboard protocol to use proper structs for event messages and have a cleaner API.
+- Dropped defines such as `NullPointer` and `Bool` and other DragonWare-specific types in favour of standard-based identifiers instead.
 
 ## Changelog: v0.0.1
 (nothing to show here)
