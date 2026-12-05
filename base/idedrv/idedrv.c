@@ -192,7 +192,20 @@ static void listener(void *data) {
                                         memcpy(&req, m.payload.raw,
                                                sizeof(BlockDriverVolumeRequest));
 
-                                        /* FIXME: bounds check here */
+                                        /* LBA 0 is strictly reserved even if you're the fucking
+                                         * president of the United States you cannot touch that */
+                                        if (req.base < 1) {
+                                                m.header.reply_handle = -1;
+                                                goto reply;
+                                        }
+
+                                        /* once again, FIXME, support slave drives too */
+                                        int dev = (whoami == 0) ? 0 : 2;
+                                        if (req.base + req.len > devs[dev].id.nsectors) {
+                                                m.header.reply_handle = -1;
+                                                goto reply;
+                                        }
+
                                         volume_listener_data[vld_index] =
                                                 (struct VolumeListenerData){.base   = req.base,
                                                                             .len    = req.len,
@@ -202,9 +215,10 @@ static void listener(void *data) {
                                         SpawnThread(VolumeListener,
                                                     &volume_listener_data[vld_index]);
                                         vld_index++;
+                                        break;
                                 } else
                                         m.header.reply_handle = -1;
-
+                        reply:
                                 SendMessage(send, &m, SIZE_OF_MESSAGE(m));
                                 break;
                         }
