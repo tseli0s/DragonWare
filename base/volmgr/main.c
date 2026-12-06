@@ -218,7 +218,12 @@ int main(void) {
                                            .__reserved     = 0};
                 memcpy(m.payload.raw, &req, sizeof(BlockDriverRequest));
 
-                if (IPCCall(&m, current.port, tmprecv) != STATUS_OK) return -1;
+                if (IPCCall(&m, current.port, tmprecv) != STATUS_OK) continue;
+                
+                BlockDriverReplyData replydata;
+                memcpy(&replydata, m.payload.raw, sizeof(replydata));
+                if (replydata.reply != BLOCKDRV_SUCCESS) continue;
+
                 DeleteObject(tmprecv);
 
                 MBRTable table;
