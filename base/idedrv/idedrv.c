@@ -107,7 +107,9 @@ static void VolumeListener(void *data) {
                                         reply_data.reply = BLOCKDRV_BAD_PARAMETER;
                                         goto sendmsg;
                                 }
-                                if (targetlba > devs[this.dev].id.nsectors) {
+                                int dev = (this.dev == 0) ? 0 : 2;
+                                if (targetlba >= devs[dev].id.nsectors ||
+                                    targetlba >= this.base + this.len) {
                                         reply_data.reply = BLOCKDRV_BAD_PARAMETER;
                                         goto sendmsg;
                                 }
@@ -152,14 +154,15 @@ static void VolumeListener(void *data) {
                                         reply_data.reply = BLOCKDRV_BAD_PARAMETER;
                                         goto sendmsg2;
                                 }
-                                if (targetlba > devs[this.dev].id.nsectors) {
+                                int dev = (this.dev == 0) ? 0 : 2;
+                                if (targetlba >= devs[dev].id.nsectors ||
+                                    targetlba >= this.base + this.len) {
                                         reply_data.reply = BLOCKDRV_BAD_PARAMETER;
                                         goto sendmsg2;
                                 }
 
-                                        reply_data.reply =
-                                                WriteToDisk(this.atabus, this.dev, this.master,
-                                                            targetlba, ((void *)base));
+                                reply_data.reply = WriteToDisk(this.atabus, this.dev, this.master,
+                                                               targetlba, ((void *)base));
                         sendmsg2:
                                 DeleteObject(shmem);
                                 memcpy(m.payload.raw, &reply_data, sizeof(BlockDriverReplyData));
