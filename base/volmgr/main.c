@@ -202,7 +202,10 @@ int main(void) {
                 }
 
                 Handle tmprecv = CreatePort(nullptr);
-                if (tmprecv < 0) return -1;
+                if (tmprecv < 0) {
+                        puts("volmgr: error: can't allocate temporary receive port");
+                        continue;
+                }
 
                 Message m               = {0};
                 m.header.protocol       = BLOCKDRV_PROTOCOL_V0;
