@@ -35,7 +35,6 @@ Object *AllocateObject(const char *name, ObjectType type, u32 permissions) {
 }
 
 void DeleteObject(Object *obj) {
-        kassert(obj != nullptr);
         /* trying to avoid integer underflows by accident */
         if (obj->refcnt > 1) {
                 obj->refcnt--;
