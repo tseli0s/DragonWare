@@ -96,9 +96,8 @@ static void VolumeListener(void *data) {
                                         goto sendmsg;
                                 }
 
-                                void *base;
+                                void *base = nullptr;
                                 if (MapMemorySection(shmem, &base) != STATUS_OK) {
-                                        DeleteObject(shmem);
                                         reply_data.reply = BLOCKDRV_OUT_OF_MEMORY;
                                         goto sendmsg;
                                 }
@@ -108,11 +107,15 @@ static void VolumeListener(void *data) {
                                         reply_data.reply = BLOCKDRV_BAD_PARAMETER;
                                         goto sendmsg;
                                 }
-                                reply_data.reply = ReadFromDisk(this.atabus, this.dev, req.master,
-                                                                targetlba, base);
+                                if (targetlba > devs[this.dev].id.nsectors) {
+                                        reply_data.reply = BLOCKDRV_BAD_PARAMETER;
+                                        goto sendmsg;
+                                }
 
-                                DeleteObject(shmem);
+                                reply_data.reply = ReadFromDisk(this.atabus, this.dev, this.master,
+                                                                targetlba, base);
                         sendmsg:
+                                DeleteObject(shmem);
                                 memcpy(m.payload.raw, &reply_data, sizeof(BlockDriverReplyData));
                                 m.header.payload_length = sizeof(BlockDriverReplyData);
 
@@ -149,11 +152,16 @@ static void VolumeListener(void *data) {
                                         reply_data.reply = BLOCKDRV_BAD_PARAMETER;
                                         goto sendmsg2;
                                 }
-                                reply_data.reply = WriteToDisk(this.atabus, this.dev, req.master,
-                                                               targetlba, ((void *)base));
+                                if (targetlba > devs[this.dev].id.nsectors) {
+                                        reply_data.reply = BLOCKDRV_BAD_PARAMETER;
+                                        goto sendmsg2;
+                                }
 
-                                DeleteObject(shmem);
+                                        reply_data.reply =
+                                                WriteToDisk(this.atabus, this.dev, this.master,
+                                                            targetlba, ((void *)base));
                         sendmsg2:
+                                DeleteObject(shmem);
                                 memcpy(m.payload.raw, &reply_data, sizeof(BlockDriverReplyData));
                                 m.header.payload_length = sizeof(BlockDriverReplyData);
 
