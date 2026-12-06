@@ -314,7 +314,13 @@ static void listener(void *data) {
 
                                         /* once again, FIXME, support slave drives too */
                                         int dev = (whoami == 0) ? 0 : 2;
-                                        if (req.base + req.len > devs[dev].id.nsectors) {
+                                        LBA rangeend;
+                                        if (ckd_add(&rangeend, req.base, req.len)) {
+                                                m.header.reply_handle = -1;
+                                                goto reply;
+                                        }
+
+                                        if (rangeend > devs[dev].id.nsectors) {
                                                 m.header.reply_handle = -1;
                                                 goto reply;
                                         }
