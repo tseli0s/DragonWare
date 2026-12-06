@@ -88,7 +88,7 @@ static void VolumeListener(void *data) {
                                 BlockDriverReplyData reply_data = {
                                         BLOCKDRV_SUCCESS,
                                 };
-                                Handle shmem;
+                                Handle shmem = -1;
                                 memcpy(&req, m.payload.raw, sizeof(BlockDriverRequest));
                                 if (_DWTranslateHandle(m.header.sender, req.shared_section,
                                                        &shmem) != STATUS_OK) {
@@ -133,7 +133,7 @@ static void VolumeListener(void *data) {
                                 BlockDriverReplyData reply_data = {
                                         BLOCKDRV_SUCCESS,
                                 };
-                                Handle shmem;
+                                Handle shmem = -1;
                                 memcpy(&req, m.payload.raw, sizeof(BlockDriverRequest));
                                 if (_DWTranslateHandle(m.header.sender, req.shared_section,
                                                        &shmem) != STATUS_OK) {
@@ -226,7 +226,7 @@ static void listener(void *data) {
                                 BlockDriverReplyData reply_data = {
                                         BLOCKDRV_SUCCESS,
                                 };
-                                Handle shmem;
+                                Handle shmem = -1;
                                 memcpy(&req, m.payload.raw, sizeof(BlockDriverRequest));
                                 if (_DWTranslateHandle(m.header.sender, req.shared_section,
                                                        &shmem) != STATUS_OK) {
@@ -263,7 +263,7 @@ static void listener(void *data) {
                                 BlockDriverReplyData reply_data = {
                                         BLOCKDRV_SUCCESS,
                                 };
-                                Handle shmem;
+                                Handle shmem = -1;
                                 memcpy(&req, m.payload.raw, sizeof(BlockDriverRequest));
                                 if (_DWTranslateHandle(m.header.sender, req.shared_section,
                                                        &shmem) != STATUS_OK) {
