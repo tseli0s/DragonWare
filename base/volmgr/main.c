@@ -15,6 +15,7 @@
 #include <object/port_object.h>
 #include <object/section_object.h>
 #include <object/thread_object.h>
+#include <stdckdint.h>
 #include <stdio.h>
 #include <string.h>
 
@@ -228,8 +229,14 @@ int main(void) {
                         for (int j = 0; j < MAX_MBR_ENTRIES; j++) {
                                 MBREntry this  = table[j];
                                 uint32_t start = this.lba_first_absolute_sector;
-                                uint32_t end =
-                                        this.lba_first_absolute_sector + this.n_sectors_partition;
+                                uint32_t end;
+                                if (ckd_add(&end, this.lba_first_absolute_sector,
+                                            this.n_sectors_partition)) {
+                                        puts("volmgr: partition parsing error: partition size "
+                                             "calculation overflowed, possibly buggy partitioner "
+                                             "or drive corruption");
+                                        continue;
+                                }
                                 if (!this.partition_type || !start) continue;
 
                                 printf("volmgr: Device %d:%d: LBAs 0x%x-0x%x, "
@@ -241,9 +248,8 @@ int main(void) {
                                 partdata[nparts].npart  = j;
                                 partdata[nparts].active = this.status == 0x80;
                                 partdata[nparts].start  = this.lba_first_absolute_sector;
-                                partdata[nparts].end =
-                                        this.lba_first_absolute_sector + this.n_sectors_partition;
-                                partdata[nparts].type = this.partition_type;
+                                partdata[nparts].end    = end;
+                                partdata[nparts].type   = this.partition_type;
 
                                 Status spawn = SpawnThread(ListenToPort, &partdata[nparts]);
                                 if (spawn != STATUS_OK) {
