@@ -107,10 +107,10 @@ static void ListenToPort(void *port) {
                                         .type           = BLOCKDRV_REQUEST_VOLUME};
                                 memcpy(slicemsg.payload.raw, &req,
                                        sizeof(BlockDriverVolumeRequest));
-                                IPCCall(&slicemsg, p, recv);
+                                Status result = IPCCall(&slicemsg, p, recv);
                                 DeleteObject(p);
                                 reply = slicemsg.header.reply_handle;
-                                if (reply < 0) {
+                                if (result != STATUS_OK || reply < 0) {
                                         claimed = false;
                                         goto too_late;
                                 }
