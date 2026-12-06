@@ -66,7 +66,16 @@ static void VolumeListener(void *data) {
         response.header.protocol     = BLOCKDRV_PROTOCOL_V0;
         response.header.reply_handle = recv;
 
+        LBA  lastlba;
+        bool fail = ckd_add(&lastlba, this.base, this.len);
+        if (fail) {
+                /* XXX what do we do here? do we try to find the upmost non overflowing bound or
+                 * just keep this behaviour forever? */
+                puts("idedrv: internal driver bug: upmost LBA calculation overflowed");
+                response.header.reply_handle = -1;
+        }
         SendMessage(this.volmgr, &response, SIZE_OF_MESSAGE(response));
+        if (fail) return;
 
         Message m;
         while (true) {
