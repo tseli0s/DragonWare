@@ -177,6 +177,7 @@ static void VolumeListener(void *data) {
                         default:
                                 break;
                 }
+                _DWYield();
         }
 }
 
