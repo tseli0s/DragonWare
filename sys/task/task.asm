@@ -38,7 +38,9 @@ _ThreadStartup:
         mov     dword   [ebx],  ecx
 
         ; This is just some technicality, the compiler expects the first argument at [esp+4]
-        ; so [esp] must technically point to the return address. If a thread 
+        ; so [esp] must technically point to the return address. If a thread attempts to return,
+        ; it will just jump to null and crash the entire process.
+        ; TODO: Maybe actually have a "self-deletion" trampoline here?
         sub     ebx,    4
         mov     dword   [ebx],  0x00000000
 
