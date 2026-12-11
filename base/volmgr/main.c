@@ -65,7 +65,6 @@ static void ListenToPort(void *port) {
                 switch (m.header.type) {
                         case VOLMGR_GET_VOLUME_INFO: {
                                 VolumeManagerVolumeInfo info = {
-                                        .active         = port_data->active,
                                         .volume_len     = port_data->end - port_data->start,
                                         .result         = STATUS_OK,
                                         .partition_type = port_data->type};
@@ -219,7 +218,7 @@ int main(void) {
                 memcpy(m.payload.raw, &req, sizeof(BlockDriverRequest));
 
                 if (IPCCall(&m, current.port, tmprecv) != STATUS_OK) continue;
-                
+
                 BlockDriverReplyData replydata;
                 memcpy(&replydata, m.payload.raw, sizeof(replydata));
                 if (replydata.reply != BLOCKDRV_SUCCESS) continue;

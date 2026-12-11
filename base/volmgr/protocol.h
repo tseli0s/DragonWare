@@ -22,12 +22,7 @@
 typedef struct [[gnu::packed]] _VolumeManagerVolumeInfo {
         u64    volume_len;     /** << Length of the volume in sectors */
         u32    partition_type; /** << MBR partition type */
-        bool   active;         /** If true, this volume is the active one in the system*/
         Status result;      /** << Must be @ref STATUS_OK for the rest of the data to be valid. */
-        Handle block_vol;   /** << Handle to the block device that handles the storage media access
-                               underneath. Read/write requests must be sent to it. LBA is @b relative,
-                               added to the starting LBA of the volume per request. */
-        Byte   padding[11]; /* Just to align it to a power of 2 :P */
 } VolumeManagerVolumeInfo;
 
 /**
