@@ -61,7 +61,7 @@ static void _ThreadBootstrapTrampoline(void) {
          * the first place and a valid stack as a whole. */
         uintptr_t esp = frame->useresp;
         if (esp >= KERNEL_VM_BASE) goto stop;
-        if (!ADDRESS_IS_MAPPED(esp) || !ADDRESS_IS_MAPPED(esp - 8)) goto stop;
+        if (!ADDRESS_IS_MAPPED(esp - 8)) goto stop;
 
         _ThreadStartup(curr->trapframe);
 
