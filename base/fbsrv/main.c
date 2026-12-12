@@ -51,7 +51,7 @@ int main(void) {
 
         Message claim_msg;
         memset(&claim_msg, 0, sizeof(Message));
-        claim_msg.header.protocol       = KBD_PROTOCOL_V0;
+        claim_msg.header.protocol       = KBD_PROTOCOL_V1;
         claim_msg.header.type           = KBD_LISTENER_REQUEST;
         claim_msg.header.payload_length = 0;
         claim_msg.header.reply_handle   = consoleport;
@@ -63,19 +63,24 @@ int main(void) {
                 if (ReceiveMessage(consoleport, &m) != STATUS_OK) continue;
 
                 switch (m.header.protocol) {
-                        case KBD_PROTOCOL_V0: {
-                                char c = (char)m.payload.raw[0];
+                        case KBD_PROTOCOL_V1: {
+                                if (m.header.type == KBD_KEY_DISPATCH) {
+                                        KbdKeyDispatchEvent ev;
+                                        memcpy(&ev, m.payload.raw, sizeof(ev));
 
-                                /* hackish way to avoid deleting stuff from the screen we shouldnt
-                                 * when there's a program running beneath
-                                 */
-                                if (c != '\b' || (c == '\b' && console_controller < 0)) {
-                                        WriteCharacterToConsole(c);
+                                        /* hackish way to avoid deleting stuff from the screen we
+                                         * shouldnt when there's a program running beneath
+                                         */
+                                        if (ev.ascii_key != '\b' ||
+                                            (ev.ascii_key == '\b' && console_controller < 0)) {
+                                                WriteCharacterToConsole(ev.ascii_key);
+                                        }
+
+                                        if (console_controller >= 0)
+                                                SendMessage(
+                                                        console_controller, &m,
+                                                        sizeof(m.header) + m.header.payload_length);
                                 }
-
-                                if (console_controller >= 0)
-                                        SendMessage(console_controller, &m,
-                                                    sizeof(m.header) + m.header.payload_length);
                                 break;
                         }
                         case VGACONS_PROTOCOL_V0:
