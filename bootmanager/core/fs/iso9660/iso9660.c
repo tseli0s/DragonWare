@@ -16,6 +16,7 @@
 
 #include "error.h"
 #include "kmalloc.h"
+#include "frame.h"
 #include "storage/diskread.h"
 #include "storage/partition.h"
 #include "textmode/dbgprint.h"
@@ -120,19 +121,28 @@ static Status FindDirectoryEntry(const Partition p, const char *path, File *outp
         ISO9660DirectoryRecord *root = (ISO9660DirectoryRecord *)pvd->root_directory;
         u32                     lba  = root->lba.le;
 
-        /* FIXME: This assumes the entire directory will fit in one sector. This works while we're
-         * still minimal, but if we put too much data in the boot CD, we're doomed. */
-        Byte buf[CD_SECTOR_SIZE];
-        ZeroMemory(buf);
+        /* 
+         * FIXME: This assumes the entire directory will fit in two sectors. This works while we're
+         * still minimal, but if we put too much data in the boot CD, we're doomed.
+         * UPDATE (12/12/2026): Turns out we did hit that exact limit (it was one sector before),
+         * so I've temporarily expanded it to two sectors, which is still delaying the inevitable
+         * but at least it works again.
+         */
+        Byte *buf = (Byte*) AllocateFrame();
+        if (unlikely(!buf)) return STATUS_OUT_OF_MEMORY;
+        kzeromem(buf, FRAME_SIZE);
 
         bool read_success = false;
         for (int retry = 0; retry < MAX_READ_RETRIES && !read_success; retry++) {
-                if (ReadFromDisk(p.drive_index, lba, 1, buf) == STATUS_OK) {
+                if (ReadFromDisk(p.drive_index, lba, 2, buf) == STATUS_OK) {
                         read_success = true;
                         break;
                 }
         }
-        if (!read_success) return STATUS_RETRY;
+        if (!read_success) {
+                FreeFrame((uintptr_t)buf);
+                return STATUS_RETRY;
+        }
 
         Size offset = 0;
         while (offset < root->data_length.le) {
@@ -174,7 +184,10 @@ static Status FindDirectoryEntry(const Partition p, const char *path, File *outp
                 }
 
                 DriverFileData *internal = kmalloc(sizeof(DriverFileData));
-                if (unlikely(!internal)) return STATUS_OUT_OF_MEMORY;
+                if (unlikely(!internal)) {
+                        FreeFrame((uintptr_t)buf);
+                        return STATUS_OUT_OF_MEMORY;
+                }
 
                 internal->starting_lba = entry->lba.le;
                 internal->size         = entry->data_length.le;
@@ -187,6 +200,8 @@ static Status FindDirectoryEntry(const Partition p, const char *path, File *outp
 
                 return STATUS_OK;
         }
+
+        FreeFrame((uintptr_t)buf);
         return STATUS_NOT_FOUND;
 }
 
