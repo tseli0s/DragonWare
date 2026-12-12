@@ -19,7 +19,6 @@ DW_BEGIN_DECLS
 #ifdef __GNUC__
 #define _cdecl    __attribute__((cdecl))
 #define _fastcall __attribute__((fastcall))
-#define noreturn  __attribute__((noreturn))
 #endif /* __GNUC__ */
 
 DW_END_DECLS

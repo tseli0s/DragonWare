@@ -15,7 +15,8 @@ void _DWSystemIdentify(SystemIdentify *saveptr) {
         __make_syscall_ia32_1param(SYSCALL_IDENTIFY, (u32)saveptr);
 }
 
-void _cdecl noreturn _DWExit(void) {
+[[noreturn]]
+void _cdecl _DWExit(void) {
         __make_syscall_ia32_0param(SYSCALL_EXIT);
         __builtin_unreachable();
 }

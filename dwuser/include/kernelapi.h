@@ -188,7 +188,8 @@ void _cdecl _DWSystemIdentify(SystemIdentify *saveptr);
  * the program has finished its tasks and has nothing left to do.
  * @returns Never, as the kernel will immediately terminate the calling process.
  */
-void _cdecl noreturn _DWExit(void);
+[[noreturn]]
+void _cdecl _DWExit(void);
 
 /**
  * @brief _DWYield system call (#2) wrapper.
