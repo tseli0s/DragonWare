@@ -87,6 +87,21 @@ int strncmp(const char *s1, const char *s2, size_t n) {
         return (unsigned char)*s1 - (unsigned char)*s2;
 }
 
+char *strstr(const char *str, const char *substr) {
+        size_t lenstr = strlen(str);
+        size_t lensub = strlen(substr);
+
+        if (lensub == 0) return str;
+        if (lensub > lenstr) return NULL;
+
+        size_t max = lenstr - lensub;
+        for (size_t i = 0; i <= max; i++) {
+                const char *now = str + i;
+                if (strncmp(now, substr, lensub) == 0) return (char *)now;
+        }
+        return NULL;
+}
+
 char *strchr(const char *s, int c) {
         char ch = (char)c;
         while (*s) {

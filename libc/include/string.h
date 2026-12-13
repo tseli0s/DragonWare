@@ -135,6 +135,19 @@ int strcasecmp(const char *s1, const char *s2);
 char *strchr(const char *s, int c);
 
 /**
+ * @brief Searches for the first occurence of the string @p substring within @p str and returns a
+ * pointer to its starting byte, or nullptr if it could not be found within @p str.
+ * @param[in] str The string to search @p substr within.
+ * @param[in] substr The string to search for inside @p str.
+ * @note Both @p str and @p substr must be NULL terminated C strings.
+ * @returns A pointer to the @b first occurence of @p substr within @p str, or @p str if the length
+ * of @p substr is 0, or NULL if @p substr was not found within @p str.
+ * @since v0.0.2
+ *
+ */
+char *strstr(const char *str, const char *substr);
+
+/**
  * @brief Returns the length of the NULL terminated string given.
  * @param[in] s String to get the length of.
  * @returns Length of @p s without including the NULL terminator.

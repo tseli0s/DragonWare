@@ -56,6 +56,7 @@
 - Dropped defines such as `NullPointer` and `Bool` and other DragonWare-specific types in favour of standard-based identifiers instead.
 - Implement the `stdckdint.h` header introduced by the C23 standard. (**WARNING: Implementation uses `gcc`/`clang` compiler intrinsics at the moment**)
 - **Implement the volume manager**, the component that abstracts communication between the underlying hardware and the filesystem.
+- Add the `strstr()` function in the userland `libc`.
 
 ## Changelog: v0.0.1
 (nothing to show here)
