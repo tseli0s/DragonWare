@@ -20,8 +20,10 @@
  * not be nullptr.
  * @param[in] data Extra data to be given to @p __fn upon call. Ignored entirely by this function
  * otherwise.
+ * @param[out] thread Nonnull pointer to store the returned handle to the thread to
  * @returns STATUS_OK if the thread was spawned and scheduled for execution successfully.
  * STATUS_OUT_OF_MEMORY if allocating the object or the thread's stack failed. STATUS_RETRY if the
  * thread couldn't be scheduled.
  */
-Status SpawnThread(void (*__fn)(void *), void *data);
+[[gnu::nonnull(1, 3)]]
+Status SpawnThread(void (*__fn)(void *), void *data, Handle *thread);

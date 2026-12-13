@@ -334,8 +334,9 @@ static void listener(void *data) {
                                                         .volmgr = send,
                                                         .dev    = whoami,
                                         };
+                                        Handle thread;
                                         if (SpawnThread(VolumeListener,
-                                                        &volume_listener_data[vld_index]) ==
+                                                        &volume_listener_data[vld_index], &thread) ==
                                             STATUS_OK)
                                                 vld_index++;
                                         else {
@@ -392,7 +393,8 @@ int main(void) {
         /* yes. i REALLY need to implement malloc here. */
         for (int i = 0; i <= 1; i++) {
                 thread_data[i] = (struct __data){.whoami = i};
-                Status s       = SpawnThread(listener, &thread_data[i]);
+                Handle thread;
+                Status s       = SpawnThread(listener, &thread_data[i], &thread);
                 if (s != STATUS_OK) {
                         printf("idedrv: Failed to spawn listener thread for bus %d: Error reported "
                                "from SpawnThread() is \"%s\"\n",

@@ -16,6 +16,7 @@
 #include <object/section_object.h>
 #include <object/thread_object.h>
 #include <stdckdint.h>
+#include <stddef.h>
 #include <stdio.h>
 #include <string.h>
 
@@ -31,11 +32,12 @@ typedef struct _DiskDevice {
 } DiskDevice;
 
 typedef struct _ListenerData {
-        int  ndisk;
-        int  npart;
-        bool active;
-        LBA  start, end;
-        Byte type;
+        int    ndisk;
+        int    npart;
+        bool   active;
+        LBA    start, end;
+        Byte   type;
+        Handle listener_thread;
 } ListenerData;
 
 static DiskDevice devs[32] = {0};
@@ -44,6 +46,7 @@ static int        ndevs    = 0;
 static ListenerData partdata[128];
 static int          nparts = 0;
 
+[[noreturn]]
 static void ListenToPort(void *port) {
         ListenerData *port_data = port;
         char          portname[32];
@@ -52,7 +55,7 @@ static void ListenToPort(void *port) {
         Handle recv = CreatePort(portname);
         if (recv < 0) {
                 puts("volmgr: can't create global listener endpoint");
-                return;
+                goto die;
         }
 
         Message m;
@@ -141,6 +144,9 @@ static void ListenToPort(void *port) {
                 }
                 _DWYield();
         }
+die:
+        DeleteObject(port_data->listener_thread);
+        unreachable();
 }
 
 int main(void) {
@@ -258,7 +264,7 @@ int main(void) {
                                 partdata[nparts].end    = end;
                                 partdata[nparts].type   = this.partition_type;
 
-                                Status spawn = SpawnThread(ListenToPort, &partdata[nparts]);
+                                Status spawn = SpawnThread(ListenToPort, &partdata[nparts], &partdata[nparts].listener_thread);
                                 if (spawn != STATUS_OK) {
                                         printf("volmgr: can't spawn listener thread: %s\n",
                                                StringifyStatus(spawn));
