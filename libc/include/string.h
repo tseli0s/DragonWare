@@ -12,6 +12,8 @@
 #include "dlibc_common.h"
 #include "stddef.h"
 
+#define __STDC_VERSION_STRING_H__ 202311L
+
 DLC_BEGIN_DECLS
 
 /**
