@@ -33,6 +33,18 @@ typedef struct _CachedSector {
         Byte data[ATA_SECTOR_SIZE];
 } CachedSector;
 
+typedef enum _ATAError : u16 {
+        ATA_ERROR_NONE  = 0x00,
+        ATA_ERROR_AMNF  = 0x01, /* Address mark not found */
+        ATA_ERROR_TK0NF = 0x02, /* Track zero not found */
+        ATA_ERROR_ABRT  = 0x04, /* Command aborted */
+        ATA_ERROR_MCR   = 0x08, /* Media change request */
+        ATA_ERROR_IDNF  = 0x10, /* ID mark not found */
+        ATA_ERROR_MC    = 0x20, /* Media changed */
+        ATA_ERROR_UNC   = 0x40, /* Uncorrectable data */
+        ATA_ERROR_BBK   = 0x80, /* Bad block */
+} ATAError;
+
 static Spinlock     cache_spinlock;
 static CachedSector cache[16]      = {0};
 static int          n_cache_stored = 0;
@@ -96,6 +108,17 @@ static inline bool CheckForError(int bus) {
         u16  port   = (bus == 0) ? ATA_STATUS_PRIMARY : ATA_STATUS_SECONDARY;
         Byte status = inb(port);
         return status & (ATA_STATUS_ERROR | ATA_STATUS_DF);
+}
+
+/* Maybe export this to the rest of the driver? */
+static ATAError GetATAError(int bus) {
+        u16 port = (bus == 0) ? ATA_ERROR_PRIMARY : ATA_ERROR_SECONDARY;
+
+        /* I believe in a later revision to the spec, the register was expanded to 16 bits. In any
+         * case, it is backwards compatible and this driver won't need to change for the foreseeable
+         * future. */
+        Byte err = inb(port);
+        return (ATAError)err;
 }
 
 static inline void WaitBSYClear(int bus) {
@@ -190,7 +213,9 @@ BlockDriverStatusReply ReadFromDisk(Handle irq_handle, int bus, int master, u32 
                 AcknowledgeIRQ(irq_handle, (bus == 0) ? 14 : 15);
 
                 if (CheckForError(bus)) {
-                        printf("idedrv: drive error after READ command\n");
+                        printf("idedrv: drive error after READ command on device %d:%d (Code 0x%x "
+                               "read from ERR register)\n",
+                               bus, master, GetATAError(bus));
                         return BLOCKDRV_BUG_CHECK;
                 }
                 u16  port = (bus == 0) ? ATA_DATA_PRIMARY : ATA_DATA_SECONDARY;
