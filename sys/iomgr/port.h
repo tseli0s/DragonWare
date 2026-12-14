@@ -43,8 +43,9 @@ Status InitializePortTree(void);
  * @param[in] name Name of the port. If nullptr, this cannot be shared globally.
  * @param[in] owner Thread that will receive messages from this port.
  * @param[out] save_port Where to place the allocated @ref Port, must not be a nullptr.
+ * @warning Only privileged processes may create global ports.
  * @return STATUS_OK if the port was allocated succesfully, STATUS_OUT_OF_MEMORY if @ref kmalloc
- * failed.
+ * failed, STATUS_BAD if the process is not allowed to create a global port.
  */
 [[gnu::nonnull(2, 3)]]
 Status CreatePort(const char *name, Thread *owner, Port **save_port);

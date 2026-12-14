@@ -16,6 +16,8 @@
 #include <macros.h>
 #include <mmutils.h>
 
+#include "task/process.h"
+
 typedef struct _PortNode {
         Port             *port;
         struct _PortNode *next;
@@ -31,6 +33,8 @@ Status InitializePortTree(void) {
 Status CreatePort(const char *name, Thread *owner, Port **portsave) {
         bool is_global_port = true;
         if (!name) is_global_port = false;
+
+        if (is_global_port && !(owner->owner->flags & PROC_C_SERVER)) return STATUS_BAD;
 
         /* Quick and dirty way to avoid duplicates, but because a linked list traversal takes time,
          * this has the disadvantage of slowing down the system a little bit more every time a new

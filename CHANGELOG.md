@@ -57,6 +57,7 @@
 - Implement the `stdckdint.h` header introduced by the C23 standard. (**WARNING: Implementation uses `gcc`/`clang` compiler intrinsics at the moment**)
 - **Implement the volume manager**, the component that abstracts communication between the underlying hardware and the filesystem.
 - Add the `strstr()` function in the userland `libc`.
+- Globally reachable IPC ports can now only be created by privileged clients loaded alongside the kernel.
 
 ## Changelog: v0.0.1
 (nothing to show here)
