@@ -91,7 +91,7 @@ char *strstr(const char *str, const char *substr) {
         size_t lenstr = strlen(str);
         size_t lensub = strlen(substr);
 
-        if (lensub == 0) return str;
+        if (lensub == 0) return (char*) str;
         if (lensub > lenstr) return NULL;
 
         size_t max = lenstr - lensub;
