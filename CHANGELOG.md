@@ -58,6 +58,7 @@
 - **Implement the volume manager**, the component that abstracts communication between the underlying hardware and the filesystem.
 - Add the `strstr()` function in the userland `libc`.
 - Globally reachable IPC ports can now only be created by privileged clients loaded alongside the kernel.
+- Implement support for modifier keys in the **ps2kbd** keyboard driver (May be incomplete).
 
 ## Changelog: v0.0.1
 (nothing to show here)

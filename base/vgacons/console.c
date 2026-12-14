@@ -7,6 +7,7 @@
  * LICENSE: GPL-3.0-or-later (https://spdx.org/licenses/GPL-3.0-or-later.html)
  **********************************************************************/
 
+#include <ctype.h>
 #include <ipc86.h>
 #include <kernelapi.h>
 #include <kerneltypes.h>
@@ -29,6 +30,58 @@ static inline void VGAEnableCursor(u8 cursor_start, u8 cursor_end) {
 
         outb(0x3D4, 0x0B);
         outb(0x3D5, (inb(0x3D5) & 0xE0) | cursor_end);
+}
+
+static bool caps  = false;
+static bool shift = false;
+
+static inline char ShiftedKey(char c) {
+        switch (c) {
+                case '`':
+                        return '~';
+                case '1':
+                        return '!';
+                case '2':
+                        return '@';
+                case '3':
+                        return '#';
+                case '4':
+                        return '$';
+                case '5':
+                        return '%';
+                case '6':
+                        return '^';
+                case '7':
+                        return '&';
+                case '8':
+                        return '*';
+                case '9':
+                        return '(';
+                case '0':
+                        return ')';
+                case '-':
+                        return '_';
+                case '=':
+                        return '+';
+                case '[':
+                        return '{';
+                case ']':
+                        return '}';
+                case '\\':
+                        return '|';
+                case ';':
+                        return ':';
+                case '\'':
+                        return '"';
+                case ',':
+                        return '<';
+                case '.':
+                        return '>';
+                case '/':
+                        return '?';
+                default:
+                        return c;
+        }
 }
 
 int main(void) {
@@ -84,7 +137,10 @@ int main(void) {
                 switch (m.header.protocol) {
                         case KBD_PROTOCOL_V1: {
                                 if (m.header.type == KBD_KEY_DISPATCH) {
-                                        KbdKeyDispatchEvent ev;
+                                        KbdKeyDispatchEvent  ev;
+                                        KbdKeyDispatchEvent* ptr =
+                                                (KbdKeyDispatchEvent*)m.payload.raw;
+                                        if (shift) ptr->ascii_key = ShiftedKey(ptr->ascii_key);
                                         memcpy(&ev, m.payload.raw, sizeof(ev));
 
                                         /* hackish way to avoid deleting stuff from the screen we
@@ -92,16 +148,43 @@ int main(void) {
                                          */
                                         if (ev.ascii_key != '\b' ||
                                             (ev.ascii_key == '\b' && console_controller < 0)) {
+                                                /* look this check appears to work maybe its broken
+                                                 * like every other time i thought i was a genius im
+                                                 * writing this with four hours of sleep */
+                                                if (shift != caps)
+                                                        ev.ascii_key = (char)toupper(ev.ascii_key);
                                                 VGAPrintCharacter(ev.ascii_key,
                                                                   VGAGetColorAttribute(
                                                                           VGATEXT_COLOR_LIGHT_GREY,
                                                                           VGATEXT_COLOR_BLACK));
                                         }
 
+                                contact_controller:
                                         if (console_controller >= 0)
                                                 SendMessage(
                                                         console_controller, &m,
                                                         sizeof(m.header) + m.header.payload_length);
+                                }
+
+                                if (m.header.type == KBD_MODIFIER_DISPATCH) {
+                                        ModifierKey mod;
+                                        memcpy(&mod, m.payload.raw, sizeof(mod));
+                                        switch (mod) {
+                                                case MODKEY_CAPSLOCK: {
+                                                        /* XXX who decides to toggle the LEDs here
+                                                         * to say that caps is enabled or disabled?
+                                                         * us or the driver? */
+                                                        caps = !caps;
+                                                        break;
+                                                }
+                                                case MODKEY_SHIFT: {
+                                                        shift = !shift;
+                                                        break;
+                                                }
+                                                default:
+                                                        goto contact_controller;
+                                                        break;
+                                        }
                                 }
                                 break;
                         }

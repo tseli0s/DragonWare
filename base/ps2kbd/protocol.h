@@ -102,8 +102,6 @@ typedef struct [[gnu::packed]] _KbdRequestListener {
  * @details Whenever a client is connected to a driver and the driver receives a keyboard event of
  * which the character is nonprintable or a control character, a message of this type will be
  * dispatched to the client application registered as the listener.
- * @warning This interface is not fully stabilized and may change in the future.
- * @todo Unimplemented in the @b ps2kbd driver as of now. Implement it (easy beginner task).
  * @since v0.0.1
  */
 #define KBD_MODIFIER_DISPATCH (0x02)
