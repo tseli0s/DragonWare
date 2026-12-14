@@ -60,8 +60,13 @@ static void _ThreadBootstrapTrampoline(void) {
         /* Because the kernel must write to useresp, we must validate that the stack is writeable in
          * the first place and a valid stack as a whole. */
         uintptr_t esp = frame->useresp;
+
+        /* 0x20 is already extremely tiny, but technically allowed (maybe we'll run some extremely
+         * old programs one day that ran in word-addressable 5 bit computers or whatever). It just
+         * needs to be more than 8 and preferably aligned to a power of two.*/
+        if (esp < 0x20) goto stop;
         if (esp >= KERNEL_VM_BASE) goto stop;
-        if (!ADDRESS_IS_MAPPED(esp - 8)) goto stop;
+        if (!ADDRESS_IS_MAPPED(esp - 8) || !ADDRESS_IS_MAPPED(esp - 1)) goto stop;
 
         _ThreadStartup(curr->trapframe);
 
