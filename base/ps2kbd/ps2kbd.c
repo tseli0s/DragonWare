@@ -200,7 +200,7 @@ int main(void) {
                                 Message             keymsg;
                                 KbdKeyDispatchEvent ev = {
                                         .ascii_key = c,
-                                        .released  = false, /* FIXME */
+                                        .released  = (scancode & 0x80) != 0,
                                 };
 
                                 keymsg.header.protocol       = KBD_PROTOCOL_V1;
