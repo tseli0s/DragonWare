@@ -52,8 +52,8 @@ static void ATASelectDevicePorts(int bus, ATAPortList *list) {
         }
 }
 
-static void ATASwapStringBytes(char *s, int len) {
-        for (int i = 0; i < len; i += 2) {
+static void ATASwapStringBytes(char *s, Size len) {
+        for (Size i = 0; i < len; i += 2) {
                 char t   = s[i];
                 s[i]     = s[i + 1];
                 s[i + 1] = t;
