@@ -37,6 +37,19 @@
 #include "protocol.h"
 #include "scantochar.h"
 
+#define SCANCODE_CTRL       ((Byte)0x1D) /* Left Ctrl */
+#define SCANCODE_SHIFT_L    ((Byte)0x2A) /* Left Shift */
+#define SCANCODE_SHIFT_R    ((Byte)0x36) /* Right Shift */
+#define SCANCODE_ALT        ((Byte)0x38) /* Left Alt */
+#define SCANCODE_CAPSLOCK   ((Byte)0x3A)
+#define SCANCODE_F1         ((Byte)0x3B)
+#define SCANCODE_F2         ((Byte)0x3C)
+#define SCANCODE_F3         ((Byte)0x3D)
+#define SCANCODE_F4         ((Byte)0x3E)
+#define SCANCODE_F5         ((Byte)0x3F)
+#define SCANCODE_NUMLOCK    ((Byte)0x45)
+#define SCANCODE_SCROLLLOCK ((Byte)0x46)
+
 static const char ascii_table[128] = {
         [0x00] = 0,    [0x01] = 27,   [0x02] = '1',  [0x03] = '2',  [0x04] = '3',  [0x05] = '4',
         [0x06] = '5',  [0x07] = '6',  [0x08] = '7',  [0x09] = '8',  [0x0A] = '9',  [0x0B] = '0',
@@ -163,6 +176,57 @@ static Status Probe8042Controller(void) {
         return STATUS_OK;
 }
 
+static inline bool IsModifier(Byte scancode) {
+        switch (scancode) {
+                case SCANCODE_CTRL:
+                case SCANCODE_SHIFT_L:
+                case SCANCODE_SHIFT_R:
+                case SCANCODE_ALT:
+                case SCANCODE_CAPSLOCK:
+                case SCANCODE_F1:
+                case SCANCODE_F2:
+                case SCANCODE_F3:
+                case SCANCODE_F4:
+                case SCANCODE_F5:
+                case SCANCODE_NUMLOCK:
+                case SCANCODE_SCROLLLOCK:
+                        return true;
+                default:
+                        return false;
+        }
+}
+
+static inline ModifierKey ScancodeToModifierKey(Byte scancode) {
+        switch (scancode) {
+                case SCANCODE_CAPSLOCK:
+                        return MODKEY_CAPSLOCK;
+                case SCANCODE_CTRL:
+                        return MODKEY_CTRL;
+                case SCANCODE_ALT:
+                        return MODKEY_ALT;
+                case SCANCODE_SHIFT_L:
+                        return MODKEY_SHIFT;
+                case SCANCODE_SHIFT_R:
+                        return (ModifierKey)((uint32_t)MODKEY_SHIFT | (1U << 31));
+                case SCANCODE_F1:
+                        return MODKEY_F1;
+                case SCANCODE_F2:
+                        return MODKEY_F2;
+                case SCANCODE_F3:
+                        return MODKEY_F3;
+                case SCANCODE_F4:
+                        return MODKEY_F4;
+                case SCANCODE_F5:
+                        return MODKEY_F5;
+                case SCANCODE_NUMLOCK:
+                        return MODKEY_NUMLOCK;
+                case SCANCODE_SCROLLLOCK:
+                        return MODKEY_SCROLLLOCK;
+                default:
+                        return MODKEY_INVALID;
+        }
+}
+
 int main(void) {
         /* We need IO port access from the kernel to read the bytes from the controller. Note that
          * PS2_PORT_COMMAND is the same as PS2_PORT_STATUS in this case so no reason to also specify
@@ -194,8 +258,24 @@ int main(void) {
                         while (inb(PS2_PORT_STATUS) & 0x01) {
                                 scancode = inb(PS2_PORT_DATA);
                                 c        = ScancodeToCharacter(ascii_table, scancode);
-                                if (!c) continue;
                                 if (listener_handle < 0) continue;
+                                if (!c) {
+                                        if (IsModifier(scancode)) {
+                                                Message     modmsg = {0};
+                                                ModifierKey mod = ScancodeToModifierKey(scancode);
+                                                modmsg.header   = (MessageHeader){
+                                                        .payload_length = sizeof(ModifierKey),
+                                                        .protocol       = KBD_PROTOCOL_V1,
+                                                        .type           = KBD_MODIFIER_DISPATCH,
+                                                        .reply_handle   = -1,
+                                                };
+                                                memcpy(modmsg.payload.raw, &mod,
+                                                       modmsg.header.payload_length);
+                                                SendMessage(listener_handle, &modmsg,
+                                                            SIZE_OF_MESSAGE(modmsg));
+                                        }
+                                        continue;
+                                }
 
                                 Message             keymsg;
                                 KbdKeyDispatchEvent ev = {
