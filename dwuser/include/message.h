@@ -29,12 +29,11 @@
  * received.
  * @param[in] handle The handle to submit the message to. See @ref _DWCreateObject
  * @param[in] m The message to copy. Cannot be a nullptr.
- * @param[in] message_size Message size to copy. Must be at least the size of the header.
  * @returns @ref STATUS_OK if the message was succesfully sent, @ref STATUS_NO_ENDPOINT if the
  * target @p pid is not present, other @ref Status codes for other kinds of failures.
  */
 [[gnu::nonnull]]
-Status SendMessage(Handle handle, Message *m, Size message_size);
+Status SendMessage(Handle handle, Message *m);
 
 /**
  * @brief _DWIPCReceive system call (#6) wrapper.

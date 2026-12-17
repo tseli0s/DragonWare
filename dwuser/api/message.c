@@ -10,13 +10,12 @@
 #include <kerneltypes.h>
 #include <message.h>
 
-Status SendMessage(Handle handle, Message *m, Size message_size) {
+Status SendMessage(Handle handle, Message *m) {
         if (handle < 0 || handle >= 64)
                 return STATUS_OUT_OF_BOUNDS; /* 64 is the maximum supported by the kernel so far in
                                                 some configurations. */
-        if (message_size < sizeof(m->header)) return STATUS_BAD_ARGUMENT;
 
-        return _DWIPCSend(handle, m, message_size);
+        return _DWIPCSend(handle, m);
 }
 
 Status ReceiveMessage(Handle handle, Message *msave) {

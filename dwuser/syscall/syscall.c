@@ -33,8 +33,8 @@ Status _cdecl _DWRequestPorts(const u16 *port_list, Size port_list_size) {
                                                          (uint32_t)port_list_size);
 }
 
-Status _cdecl _DWIPCSend(int handle, Message *m, Size message_size) {
-        return __make_syscall_ia32_3param_reti32(SYSCALL_SEND, handle, (u32)m, (u32)message_size);
+Status _cdecl _DWIPCSend(int handle, Message *m) {
+        return __make_syscall_ia32_2param_reti32(SYSCALL_SEND, handle, (u32)m);
 }
 
 Status _cdecl _DWIPCReceive(int handle, Message *msave) {

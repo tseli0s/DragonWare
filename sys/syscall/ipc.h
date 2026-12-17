@@ -14,6 +14,6 @@
 #include "task/message.h"
 
 /* message_size is not used yet */
-Status _DWIPCSend(int handle, Message *m, u32 message_size);
+Status _DWIPCSend(int handle, Message *m);
 
 Status _DWIPCReceive(int handle, Message *msave);
