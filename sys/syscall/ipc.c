@@ -54,7 +54,7 @@ Status _DWIPCSend(int handle, Message *m) {
         if (kmsg->header.payload_length > MESSAGE_BUFFER_SIZE) return STATUS_BAD_ARGUMENT;
         if (kmsg->header.payload_length > 0) {
                 if (unlikely(CopyFromUser(kmsg->payload.raw, m->payload.raw,
-                                          kmsg->header.payload_length)) != STATUS_OK)
+                                          kmsg->header.payload_length) != STATUS_OK))
                         return STATUS_BAD_ARGUMENT;
         }
 
