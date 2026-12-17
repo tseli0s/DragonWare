@@ -14,27 +14,17 @@
 #include "object.h"
 
 /**
- * @brief Calculates the size of a single IPC message by adding together the message header size and
- * the payload size specified.
- * @param[in] m The message to calculate the size of.
- * @note @p m must not be a pointer to a message, but the message itself.
- * @since v0.0.2
- */
-#define SIZE_OF_MESSAGE(m) ((sizeof((m).header)) + (m).header.payload_length)
-
-/**
  * @brief _DWIPCSend system call (#5) wrapper
  * @details This routine is going to store a message and wake the owner of the target handle to
  * handle it. It is explicitly asynchronous and does not guarantee that the message will be
  * received.
  * @param[in] handle The handle to submit the message to. See @ref _DWCreateObject
  * @param[in] m The message to copy. Cannot be a nullptr.
- * @param[in] message_size Message size to copy. Must be at least the size of the header.
  * @returns @ref STATUS_OK if the message was succesfully sent, @ref STATUS_NO_ENDPOINT if the
  * target @p pid is not present, other @ref Status codes for other kinds of failures.
  */
 [[gnu::nonnull]]
-Status SendMessage(Handle handle, Message *m, Size message_size);
+Status SendMessage(Handle handle, Message *m);
 
 /**
  * @brief _DWIPCReceive system call (#6) wrapper.

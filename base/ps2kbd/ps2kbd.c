@@ -256,8 +256,7 @@ int main(void) {
                                                 };
                                                 memcpy(modmsg.payload.raw, &mod,
                                                        modmsg.header.payload_length);
-                                                SendMessage(listener_handle, &modmsg,
-                                                            SIZE_OF_MESSAGE(modmsg));
+                                                SendMessage(listener_handle, &modmsg);
                                         }
                                         continue;
                                 }
@@ -275,8 +274,7 @@ int main(void) {
                                 memset(keymsg.payload.raw, 0, sizeof(keymsg.payload.raw));
                                 memcpy(keymsg.payload.raw, &ev, sizeof(ev));
 
-                                SendMessage(listener_handle, &keymsg,
-                                            sizeof(keymsg.header) + keymsg.header.payload_length);
+                                SendMessage(listener_handle, &keymsg);
                         }
                         AcknowledgeIRQ(irqline, 1);
                 } else {
@@ -301,8 +299,7 @@ int main(void) {
                                                 req.result = STATUS_BAD;
 
                                         memcpy(reply.payload.raw, &req, sizeof(req));
-                                        SendMessage(m.header.reply_handle, &reply,
-                                                    SIZE_OF_MESSAGE(reply));
+                                        SendMessage(m.header.reply_handle, &reply);
                                         break;
                                 }
                                 default:

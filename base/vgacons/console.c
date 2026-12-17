@@ -123,7 +123,7 @@ int main(void) {
         claim_msg.header.type         = KBD_LISTENER_REQUEST;
         claim_msg.header.reply_handle = replyport;
 
-        SendMessage(kbdport, &claim_msg, sizeof(claim_msg.header));
+        SendMessage(kbdport, &claim_msg);
 
         Handle console_controller = -1;
         LogStatus("Waiting for child connections, please wait...");
@@ -164,9 +164,7 @@ int main(void) {
 
                                 contact_controller:
                                         if (console_controller >= 0)
-                                                SendMessage(
-                                                        console_controller, &m,
-                                                        sizeof(m.header) + m.header.payload_length);
+                                                SendMessage(console_controller, &m);
                                 }
 
                                 if (m.header.type == KBD_MODIFIER_DISPATCH) {
@@ -209,8 +207,7 @@ int main(void) {
                                                 replymsg.header.protocol     = VGACONS_PROTOCOL_V0;
                                                 replymsg.header.reply_handle = -1;
                                                 replymsg.payload.raw[0]      = (Byte)reply;
-                                                SendMessage(m.header.reply_handle, &replymsg,
-                                                            sizeof(replymsg.header) + sizeof(Byte));
+                                                SendMessage(m.header.reply_handle, &replymsg);
 
                                                 LogStatus("Client connected.");
                                                 break;

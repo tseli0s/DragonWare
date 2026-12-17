@@ -29,13 +29,7 @@
 /* XXX This is probably the backbone of all of DragonWare so it must be optimized down to the
  * tiniest performance gains.  */
 [[gnu::hot]]
-Status _DWIPCSend(int handle, Message *m, u32 message_size) {
-        /* Truncate the message if a malicious process tried to copy more than the size of the
-         * message */
-        if (message_size > sizeof(Message)) message_size = sizeof(Message);
-        /* Refuse to send the message if it doesn't include the header. */
-        if (message_size < sizeof(MessageHeader)) return STATUS_BAD_ARGUMENT;
-
+Status _DWIPCSend(int handle, Message *m) {
         if (handle < 0 || handle >= MAX_OBJ_PER_PROCESS) return STATUS_OUT_OF_BOUNDS;
 
         Process *curr_proc = GetCurrentExecutionThread()->owner;
@@ -48,12 +42,21 @@ Status _DWIPCSend(int handle, Message *m, u32 message_size) {
         if (port->count >= MAX_MESSAGES_IN_PORT) return STATUS_MSGQUEUE_FULL;
 
         Message *kmsg = &port->msgbuf[port->tail];
-        if (unlikely(CopyFromUser(kmsg, m, message_size) != STATUS_OK)) return STATUS_BAD_ARGUMENT;
+        /*
+         * We copy the message in two stages: First, the header, which is of constant size and
+         * we need to access some parameters about the payload.
+         * If the header is valid, we proceed to copy over the payload as well. Otherwise, we stop
+         * delivery right there.
+         */
+        if (unlikely(CopyFromUser(&kmsg->header, &m->header, sizeof(MessageHeader)) != STATUS_OK))
+                return STATUS_BAD_ARGUMENT;
 
-        /* Mismatch between message_size and payload_length. Need to abort, the message can't be
-         * trusted. */
-        u32 payload_size = message_size - sizeof(MessageHeader);
-        if (kmsg->header.payload_length > payload_size) return STATUS_BAD_ARGUMENT;
+        if (kmsg->header.payload_length > MESSAGE_BUFFER_SIZE) return STATUS_BAD_ARGUMENT;
+        if (kmsg->header.payload_length > 0) {
+                if (unlikely(CopyFromUser(kmsg->payload.raw, m->payload.raw,
+                                          kmsg->header.payload_length) != STATUS_OK))
+                        return STATUS_BAD_ARGUMENT;
+        }
 
         kmsg->header.sender   = curr_proc->pid;
         kmsg->header.reserved = 0;

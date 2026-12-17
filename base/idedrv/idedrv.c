@@ -59,7 +59,7 @@ static void VolumeListener(void *data) {
                 Message error             = {0};
                 error.header.protocol     = BLOCKDRV_PROTOCOL_V0;
                 error.header.reply_handle = -1;
-                SendMessage(this.volmgr, &error, SIZE_OF_MESSAGE(error));
+                SendMessage(this.volmgr, &error);
                 return;
         }
         Message response             = {0};
@@ -74,7 +74,7 @@ static void VolumeListener(void *data) {
                 puts("idedrv: internal driver bug: upmost LBA calculation overflowed");
                 response.header.reply_handle = -1;
         }
-        SendMessage(this.volmgr, &response, SIZE_OF_MESSAGE(response));
+        SendMessage(this.volmgr, &response);
         if (fail) return;
 
         Message m;
@@ -121,10 +121,7 @@ static void VolumeListener(void *data) {
                                 memcpy(m.payload.raw, &reply_data, sizeof(BlockDriverReplyData));
                                 m.header.payload_length = sizeof(BlockDriverReplyData);
 
-                                if (SendMessage(
-                                            m.header.reply_handle, &m,
-                                            sizeof(MessageHeader) + sizeof(BlockDriverReplyData)) !=
-                                    STATUS_OK) {
+                                if (SendMessage(m.header.reply_handle, &m) != STATUS_OK) {
                                         puts("idedrv: unable to send message reply");
                                         continue;
                                 }
@@ -168,10 +165,7 @@ static void VolumeListener(void *data) {
                                 memcpy(m.payload.raw, &reply_data, sizeof(BlockDriverReplyData));
                                 m.header.payload_length = sizeof(BlockDriverReplyData);
 
-                                if (SendMessage(
-                                            m.header.reply_handle, &m,
-                                            sizeof(MessageHeader) + sizeof(BlockDriverReplyData)) !=
-                                    STATUS_OK) {
+                                if (SendMessage(m.header.reply_handle, &m) != STATUS_OK) {
                                         puts("idedrv: unable to send message reply");
                                         continue;
                                 }
@@ -252,10 +246,7 @@ static void listener(void *data) {
                                 memcpy(m.payload.raw, &reply_data, sizeof(BlockDriverReplyData));
                                 m.header.payload_length = sizeof(BlockDriverReplyData);
 
-                                if (SendMessage(
-                                            m.header.reply_handle, &m,
-                                            sizeof(MessageHeader) + sizeof(BlockDriverReplyData)) !=
-                                    STATUS_OK) {
+                                if (SendMessage(m.header.reply_handle, &m) != STATUS_OK) {
                                         puts("idedrv: unable to send message reply");
                                         continue;
                                 }
@@ -288,10 +279,7 @@ static void listener(void *data) {
                                 memcpy(m.payload.raw, &reply_data, sizeof(BlockDriverReplyData));
                                 m.header.payload_length = sizeof(BlockDriverReplyData);
 
-                                if (SendMessage(
-                                            m.header.reply_handle, &m,
-                                            sizeof(MessageHeader) + sizeof(BlockDriverReplyData)) !=
-                                    STATUS_OK) {
+                                if (SendMessage(m.header.reply_handle, &m) != STATUS_OK) {
                                         puts("idedrv: unable to send message reply");
                                         continue;
                                 }
@@ -336,8 +324,8 @@ static void listener(void *data) {
                                         };
                                         Handle thread;
                                         if (SpawnThread(VolumeListener,
-                                                        &volume_listener_data[vld_index], &thread) ==
-                                            STATUS_OK)
+                                                        &volume_listener_data[vld_index],
+                                                        &thread) == STATUS_OK)
                                                 vld_index++;
                                         else {
                                                 m.header.reply_handle = -1;
@@ -347,7 +335,7 @@ static void listener(void *data) {
                                 } else
                                         m.header.reply_handle = -1;
                         reply:
-                                SendMessage(send, &m, SIZE_OF_MESSAGE(m));
+                                SendMessage(send, &m);
                                 break;
                         }
                         default:
@@ -394,7 +382,7 @@ int main(void) {
         for (int i = 0; i <= 1; i++) {
                 thread_data[i] = (struct __data){.whoami = i};
                 Handle thread;
-                Status s       = SpawnThread(listener, &thread_data[i], &thread);
+                Status s = SpawnThread(listener, &thread_data[i], &thread);
                 if (s != STATUS_OK) {
                         printf("idedrv: Failed to spawn listener thread for bus %d: Error reported "
                                "from SpawnThread() is \"%s\"\n",

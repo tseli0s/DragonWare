@@ -107,8 +107,7 @@ void DragonWareSyscall(SystemCallFrame *regs) {
                         break;
                 }
                 case SYSCALL_SEND:
-                        ReturnFromSystemCall(regs, _DWIPCSend, (int)regs->ebx, (Message *)regs->esi,
-                                             regs->edi);
+                        ReturnFromSystemCall(regs, _DWIPCSend, (int)regs->ebx, (Message *)regs->esi);
                         break;
                 case SYSCALL_RECEIVE:
                         ReturnFromSystemCall(regs, _DWIPCReceive, (int)regs->ebx,

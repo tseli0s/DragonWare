@@ -235,12 +235,11 @@ Status _cdecl _DWRequestPorts(const u16 *port_list, Size port_list_size);
  * received.
  * @param[in] handle The handle to submit the message to. See @ref _DWCreateObject
  * @param[in] m The message to copy. Cannot be a nullptr.
- * @param[in] message_size Message size to copy. Currently ignored.
  * @returns @ref STATUS_OK if the message was succesfully sent, @ref STATUS_NO_ENDPOINT if the
  * target @p pid is not present, other @ref Status codes for other kinds of failures.
  */
 [[gnu::nonnull(2)]]
-Status _cdecl _DWIPCSend(int handle, Message *m, Size message_size);
+Status _cdecl _DWIPCSend(int handle, Message *m);
 
 /**
  * @brief _DWIPCReceive system call (#6) wrapper.

@@ -56,7 +56,7 @@ int main(void) {
         claim_msg.header.payload_length = 0;
         claim_msg.header.reply_handle   = consoleport;
 
-        SendMessage(kbdport, &claim_msg, sizeof(claim_msg.header));
+        SendMessage(kbdport, &claim_msg);
         while (true) {
                 Message m;
                 /* If not STATUS_OK, the message was malformed, so we can't trust it */
@@ -77,9 +77,7 @@ int main(void) {
                                         }
 
                                         if (console_controller >= 0)
-                                                SendMessage(
-                                                        console_controller, &m,
-                                                        sizeof(m.header) + m.header.payload_length);
+                                                SendMessage(console_controller, &m);
                                 }
                                 break;
                         }
@@ -101,8 +99,7 @@ int main(void) {
                                                 replymsg.header.protocol     = VGACONS_PROTOCOL_V0;
                                                 replymsg.header.reply_handle = -1;
                                                 replymsg.payload.raw[0]      = (Byte)reply;
-                                                SendMessage(m.header.reply_handle, &replymsg,
-                                                            sizeof(replymsg.header) + sizeof(Byte));
+                                                SendMessage(m.header.reply_handle, &replymsg);
                                                 break;
                                         }
                                         case VGACONS_REQUEST_STRING_DRAW: {

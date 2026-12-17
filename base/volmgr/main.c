@@ -75,7 +75,7 @@ static void ListenToPort(void *port) {
                                 memcpy(m.payload.raw, &info, sizeof(VolumeManagerVolumeInfo));
 
                                 m.header.payload_length = sizeof(VolumeManagerVolumeInfo);
-                                SendMessage(m.header.reply_handle, &m, SIZE_OF_MESSAGE(m));
+                                SendMessage(m.header.reply_handle, &m);
                                 break;
                         }
                         case VOLMGR_CLAIM_VOLUME: {
@@ -134,7 +134,7 @@ static void ListenToPort(void *port) {
                         send_reply:
                                 Handle send = m.header.reply_handle;
                                 if (reply >= 0) m.header.reply_handle = reply;
-                                SendMessage(send, &m, SIZE_OF_MESSAGE(m));
+                                SendMessage(send, &m);
 
                                 /* the volume maanger doesnt need to track the slice at all, its
                                  * just for the driver */
