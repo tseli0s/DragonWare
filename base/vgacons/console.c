@@ -151,8 +151,11 @@ int main(void) {
                                                 /* look this check appears to work maybe its broken
                                                  * like every other time i thought i was a genius im
                                                  * writing this with four hours of sleep */
-                                                if (shift != caps)
+                                                if (shift != caps) {
                                                         ev.ascii_key = (char)toupper(ev.ascii_key);
+                                                        ptr->ascii_key =
+                                                                (char)toupper(ptr->ascii_key);
+                                                }
                                                 VGAPrintCharacter(ev.ascii_key,
                                                                   VGAGetColorAttribute(
                                                                           VGATEXT_COLOR_LIGHT_GREY,
