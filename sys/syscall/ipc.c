@@ -52,10 +52,11 @@ Status _DWIPCSend(int handle, Message *m) {
                 return STATUS_BAD_ARGUMENT;
 
         if (kmsg->header.payload_length > MESSAGE_BUFFER_SIZE) return STATUS_BAD_ARGUMENT;
-
-        if (unlikely(CopyFromUser(kmsg->payload.raw, m->payload.raw,
-                                  kmsg->header.payload_length)) != STATUS_OK)
-                return STATUS_BAD_ARGUMENT;
+        if (kmsg->header.payload_length > 0) {
+                if (unlikely(CopyFromUser(kmsg->payload.raw, m->payload.raw,
+                                          kmsg->header.payload_length)) != STATUS_OK)
+                        return STATUS_BAD_ARGUMENT;
+        }
 
         kmsg->header.sender   = curr_proc->pid;
         kmsg->header.reserved = 0;
