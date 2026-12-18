@@ -60,6 +60,7 @@
 - Globally reachable IPC ports can now only be created by privileged clients loaded alongside the kernel.
 - Implement support for modifier keys in the **ps2kbd** keyboard driver (May be incomplete).
 - Dropped the `message_size` parameter in the `_DWIPCSend()` system call. Bytes to copy are now calculated dynamically.
+- Added **Doxygen** documentation generation support (Soon available on the website!)
 
 ## Changelog: v0.0.1
 (nothing to show here)
