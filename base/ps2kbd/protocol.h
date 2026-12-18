@@ -79,6 +79,15 @@ typedef struct [[gnu::packed]] _KbdKeyDispatchEvent {
 } KbdKeyDispatchEvent;
 
 /**
+ * @brief Payload contents of a @ref KBD_MODIFIER_DISPATCH message coming from the keyboard server.
+ * @since v0.0.2
+ */
+typedef struct _KbdModifierDispatchEvent {
+        ModifierKey key;
+        bool release;
+} KbdModifierDispatchEvent;
+
+/**
  * @brief Payload contents of a reply to a @ref KBD_LISTENER_REQUEST operation.
  * @since v0.0.2
  */

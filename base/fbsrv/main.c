@@ -12,10 +12,63 @@
 #include <message.h>
 #include <object.h>
 #include <string.h>
+#include <ctype.h>
 
 #include "fbsrv/console.h"
 #include "protocol.h" /* This also defines the vgacons-related protocol data */
 #include "ps2kbd/protocol.h"
+
+static bool shift = false;
+static bool caps = false;
+
+static inline char ShiftedKey(char c) {
+        switch (c) {
+                case '`':
+                        return '~';
+                case '1':
+                        return '!';
+                case '2':
+                        return '@';
+                case '3':
+                        return '#';
+                case '4':
+                        return '$';
+                case '5':
+                        return '%';
+                case '6':
+                        return '^';
+                case '7':
+                        return '&';
+                case '8':
+                        return '*';
+                case '9':
+                        return '(';
+                case '0':
+                        return ')';
+                case '-':
+                        return '_';
+                case '=':
+                        return '+';
+                case '[':
+                        return '{';
+                case ']':
+                        return '}';
+                case '\\':
+                        return '|';
+                case ';':
+                        return ':';
+                case '\'':
+                        return '"';
+                case ',':
+                        return '<';
+                case '.':
+                        return '>';
+                case '/':
+                        return '?';
+                default:
+                        return c;
+        }
+}
 
 int main(void) {
         /* The framebuffer server also provides the system console. It may become optional in the
@@ -65,19 +118,52 @@ int main(void) {
                 switch (m.header.protocol) {
                         case KBD_PROTOCOL_V1: {
                                 if (m.header.type == KBD_KEY_DISPATCH) {
-                                        KbdKeyDispatchEvent ev;
-                                        memcpy(&ev, m.payload.raw, sizeof(ev));
+                                        KbdKeyDispatchEvent* ptr =
+                                                (KbdKeyDispatchEvent*)m.payload.raw;
+
+                                        /* we only care about releases on modifiers */
+                                        if (ptr->released) continue;
+                                        if (shift) ptr->ascii_key = ShiftedKey(ptr->ascii_key);
 
                                         /* hackish way to avoid deleting stuff from the screen we
                                          * shouldnt when there's a program running beneath
                                          */
-                                        if (ev.ascii_key != '\b' ||
-                                            (ev.ascii_key == '\b' && console_controller < 0)) {
-                                                WriteCharacterToConsole(ev.ascii_key);
+                                        if (ptr->ascii_key != '\b' ||
+                                            (ptr->ascii_key == '\b' && console_controller < 0)) {
+                                                /* look this check appears to work maybe its broken
+                                                 * like every other time i thought i was a genius im
+                                                 * writing this with four hours of sleep */
+                                                if (shift != caps) {
+                                                        ptr->ascii_key =
+                                                                (char)toupper(ptr->ascii_key);
+                                                        ptr->ascii_key =
+                                                                (char)toupper(ptr->ascii_key);
+                                                }
+                                                WriteCharacterToConsole(ptr->ascii_key);
                                         }
 
                                         if (console_controller >= 0)
                                                 SendMessage(console_controller, &m);
+                                }
+
+                                if (m.header.type == KBD_MODIFIER_DISPATCH) {
+                                        KbdModifierDispatchEvent mod;
+                                        memcpy(&mod, m.payload.raw, sizeof(mod));
+                                        switch (mod.key) {
+                                                case MODKEY_CAPSLOCK: {
+                                                        /* XXX who decides to toggle the LEDs here
+                                                         * to say that caps is enabled or disabled?
+                                                         * us or the driver? */
+                                                        if (!mod.release) caps = !caps;
+                                                        break;
+                                                }
+                                                case MODKEY_SHIFT: {
+                                                        shift = !mod.release;
+                                                        break;
+                                                }
+                                                default:
+                                                        break;
+                                        }
                                 }
                                 break;
                         }
@@ -104,7 +190,7 @@ int main(void) {
                                         }
                                         case VGACONS_REQUEST_STRING_DRAW: {
                                                 char string[MESSAGE_BUFFER_SIZE];
-                                                strncpy(string, (const char *)m.payload.raw,
+                                                strncpy(string, (const char*)m.payload.raw,
                                                         m.header.payload_length);
                                                 string[m.header.payload_length] = '\0';
                                                 WriteStringToConsole(string);
