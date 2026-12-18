@@ -247,9 +247,12 @@ int main(void) {
                                 if (!c) {
                                         if (IsModifier(scancode)) {
                                                 Message     modmsg = {0};
-                                                ModifierKey mod = ScancodeToModifierKey(scancode);
+                                                KbdModifierDispatchEvent mod = {
+                                                        .key = ScancodeToModifierKey(scancode),
+                                                        .release = release
+                                                };
                                                 modmsg.header   = (MessageHeader){
-                                                        .payload_length = sizeof(ModifierKey),
+                                                        .payload_length = sizeof(mod),
                                                         .protocol       = KBD_PROTOCOL_V1,
                                                         .type           = KBD_MODIFIER_DISPATCH,
                                                         .reply_handle   = -1,

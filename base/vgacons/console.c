@@ -137,53 +137,52 @@ int main(void) {
                 switch (m.header.protocol) {
                         case KBD_PROTOCOL_V1: {
                                 if (m.header.type == KBD_KEY_DISPATCH) {
-                                        KbdKeyDispatchEvent  ev;
                                         KbdKeyDispatchEvent* ptr =
                                                 (KbdKeyDispatchEvent*)m.payload.raw;
-                                        if (shift) ptr->ascii_key = ShiftedKey(ptr->ascii_key);
-                                        memcpy(&ev, m.payload.raw, sizeof(ev));
 
+                                        /* we only care about releases on modifiers */
+                                        if (ptr->released) continue;
+                                        if (shift) ptr->ascii_key = ShiftedKey(ptr->ascii_key);
+                                        
                                         /* hackish way to avoid deleting stuff from the screen we
                                          * shouldnt when there's a program running beneath
                                          */
-                                        if (ev.ascii_key != '\b' ||
-                                            (ev.ascii_key == '\b' && console_controller < 0)) {
+                                        if (ptr->ascii_key != '\b' ||
+                                            (ptr->ascii_key == '\b' && console_controller < 0)) {
                                                 /* look this check appears to work maybe its broken
                                                  * like every other time i thought i was a genius im
                                                  * writing this with four hours of sleep */
                                                 if (shift != caps) {
-                                                        ev.ascii_key = (char)toupper(ev.ascii_key);
+                                                        ptr->ascii_key = (char)toupper(ptr->ascii_key);
                                                         ptr->ascii_key =
                                                                 (char)toupper(ptr->ascii_key);
                                                 }
-                                                VGAPrintCharacter(ev.ascii_key,
+                                                VGAPrintCharacter(ptr->ascii_key,
                                                                   VGAGetColorAttribute(
                                                                           VGATEXT_COLOR_LIGHT_GREY,
                                                                           VGATEXT_COLOR_BLACK));
                                         }
 
-                                contact_controller:
                                         if (console_controller >= 0)
                                                 SendMessage(console_controller, &m);
                                 }
 
                                 if (m.header.type == KBD_MODIFIER_DISPATCH) {
-                                        ModifierKey mod;
+                                        KbdModifierDispatchEvent mod;
                                         memcpy(&mod, m.payload.raw, sizeof(mod));
-                                        switch (mod) {
+                                        switch (mod.key) {
                                                 case MODKEY_CAPSLOCK: {
                                                         /* XXX who decides to toggle the LEDs here
                                                          * to say that caps is enabled or disabled?
                                                          * us or the driver? */
-                                                        caps = !caps;
+                                                        if (!mod.release) caps = !caps;
                                                         break;
                                                 }
                                                 case MODKEY_SHIFT: {
-                                                        shift = !shift;
+                                                        shift = !mod.release;
                                                         break;
                                                 }
                                                 default:
-                                                        goto contact_controller;
                                                         break;
                                         }
                                 }
