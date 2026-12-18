@@ -241,8 +241,16 @@ int main(void) {
                          * controller is weird, it won't send more interrupts if the port is not
                          * drained for some reason. Or so does a bug I spent hours fixing says. */
                         while (inb(PS2_PORT_STATUS) & 0x01) {
-                                scancode = inb(PS2_PORT_DATA);
-                                c        = ScancodeToCharacter(ascii_table, scancode);
+                                bool release = false;
+                                scancode     = inb(PS2_PORT_DATA);
+                                if (scancode & 0x80) {
+                                        /* this was a key release, and ScancodeToCharacter() will
+                                         * fail. We need to clear bit 7 first before calling
+                                         * ScancodeToCharacter() */
+                                        release = true;
+                                        scancode ^= 0x80;
+                                }
+                                c = ScancodeToCharacter(ascii_table, scancode);
                                 if (listener_handle < 0) continue;
                                 if (!c) {
                                         if (IsModifier(scancode)) {
@@ -267,7 +275,7 @@ int main(void) {
                                 Message             keymsg;
                                 KbdKeyDispatchEvent ev = {
                                         .ascii_key = c,
-                                        .released  = (scancode & 0x80) != 0,
+                                        .released  = release,
                                 };
 
                                 keymsg.header.protocol       = KBD_PROTOCOL_V1;
