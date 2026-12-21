@@ -16,6 +16,14 @@
 #define VOLMGR_PROTOCOL_V0 ((u16)0xD4DA)
 
 /**
+ * @brief Maximum length of a single path in a filesystem supported by the volume manager.
+ * @note This limit is hardcoded due to the limitations of a single @ref Message 's payload size. It
+ * will be lifted later.
+ * @since v0.0.2
+ */
+#define VOLMGR_MAX_PATH    ((Size)226)
+
+/**
  * @brief Data returned by the @ref VOLMGR_GET_VOLUME_INFO call.
  * @since v0.0.2
  */
