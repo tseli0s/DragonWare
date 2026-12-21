@@ -10,8 +10,12 @@
 #pragma once
 
 #define __STDC_VERSION_STDIO_H__ 202311L
+
+#include "volmgr/protocol.h"
+
 #define EOF                      (-1)
 #define FOPEN_MAX                (28)
+#define FILENAME_MAX		 (VOLMGR_MAX_PATH)
 
 #include "stdarg.h"
 #include "stddef.h"
