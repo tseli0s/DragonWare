@@ -175,7 +175,7 @@ static void LoadAndBootKernel(const char *volume, bool fbmode) {
         const char *modules_needed[] = {
                 "ps2kbd.run", "vgacons.run", "idedrv.run", "volmgr.run", "dcp.run",
         };
-        off_t multiboot_addr = FindMultibootHeader(buffer);
+        ssize_t multiboot_addr = FindMultibootHeader(buffer);
         if (multiboot_addr < 0) FatalError("Unable to find Multiboot checksum!");
         DebugPrint("Multiboot header at %d offset within %p", multiboot_addr, buffer);
 

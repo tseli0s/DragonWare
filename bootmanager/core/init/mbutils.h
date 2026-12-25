@@ -17,5 +17,5 @@
  * @param multiboot_file A file read into memory that will be searched for the multiboot header.
  * @return The offset within @p multiboot_file if found (starting from 0), -1 otherwise.
  */
-[[gnu::nonnull(1)]]
-off_t FindMultibootHeader(u8 *multiboot_file);
+[[gnu::nonnull]]
+ssize_t FindMultibootHeader(u8 *multiboot_file);

@@ -13,8 +13,8 @@
 #include "proto/multiboot.h"
 #include "textmode/dbgprint.h"
 
-off_t FindMultibootHeader(u8 *multiboot_file) {
-        off_t result = -1;
+ssize_t FindMultibootHeader(u8 *multiboot_file) {
+        ssize_t result = -1;
 
         /* Per multiboot spec, the header MUST be aligned to four bytes. Otherwise this code won't
          * work. */

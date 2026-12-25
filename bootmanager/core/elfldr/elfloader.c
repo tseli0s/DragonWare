@@ -42,26 +42,26 @@ typedef enum _ELFSegmentFlag {
 } ELFSegmentFlag;
 
 typedef struct [[gnu::packed]] _ELFHeader {
-        Byte  magic_0x7f;
-        char  magic_ascii[3]; /* Must be 'ELF' */
-        Byte  bits;           /* 1 for 32 bit, 2 for 64 bit */
-        Byte  endianness;     /* 1 for little endian, 2 for big endian */
-        Byte  version;
-        Byte  abi; /* Must be 0 for System V ABI */
-        Byte  padding[8];
-        u16   type;
-        u16   isa;     /* Instruction set, must be 0x03 for x86 */
-        u32   elfver;  /* Must be 1 */
-        u32   entry;   /* Entry point of the program */
-        off_t pht_off; /* PHT offset */
-        u32   sec_off; /* Section offset, unused by us */
-        u32   flags;   /* Ignored on x86 */
-        u16   header_size;
-        u16   pht_entry_size; /* Size of an entry in the program header table */
-        u16   pht_n_entries;  /* Number of entries in >> */
-        u16   sec_entry_size; /* Size of an entry in the section header table */
-        u16   sec_n_entries;  /* Number of entries >> */
-        u16   sec_index;      /* Section index */
+        Byte    magic_0x7f;
+        char    magic_ascii[3]; /* Must be 'ELF' */
+        Byte    bits;           /* 1 for 32 bit, 2 for 64 bit */
+        Byte    endianness;     /* 1 for little endian, 2 for big endian */
+        Byte    version;
+        Byte    abi; /* Must be 0 for System V ABI */
+        Byte    padding[8];
+        u16     type;
+        u16     isa;     /* Instruction set, must be 0x03 for x86 */
+        u32     elfver;  /* Must be 1 */
+        u32     entry;   /* Entry point of the program */
+        ssize_t pht_off; /* PHT offset */
+        u32     sec_off; /* Section offset, unused by us */
+        u32     flags;   /* Ignored on x86 */
+        u16     header_size;
+        u16     pht_entry_size; /* Size of an entry in the program header table */
+        u16     pht_n_entries;  /* Number of entries in >> */
+        u16     sec_entry_size; /* Size of an entry in the section header table */
+        u16     sec_n_entries;  /* Number of entries >> */
+        u16     sec_index;      /* Section index */
 } ELFHeader;
 
 typedef struct [[gnu::packed]] _ELFProgramSegment {

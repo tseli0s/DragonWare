@@ -41,12 +41,6 @@ typedef int32_t  ssize_t;
 typedef uint32_t uintptr_t;
 typedef int32_t  intptr_t;
 
-/* About off_t: After defining it for months as a signed 32 bit integer,
- * I tried "upgrading" it to a 64 bit integer, and everything broke down.
- * We're stuck with the 32 bits for file offsets for now.
- */
-typedef int32_t off_t;
-
 typedef volatile u32 VirtualAddress;
 typedef volatile u32 PhysicalAddress;
 
