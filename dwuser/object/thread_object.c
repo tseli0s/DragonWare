@@ -16,11 +16,11 @@
 #define STACK_PAGES_NEEDED (4)
 
 Status SpawnThread(void (*__fn)(void *), void *data, Handle *thread) {
-        *thread = -1;
+        *thread            = -1;
         const int pagesize = _DWSystemQuery(SQ_PAGE_SIZE, nullptr);
         void     *stack;
         Handle    stackobj =
-                RequestMemorySection(STACK_PAGES_NEEDED, SECTION_WRITEABLE | SECTION_SHAREABLE);
+                RequestMemorySection(STACK_PAGES_NEEDED, SECTION_CACHEABLE | SECTION_WRITEABLE);
         Handle this_thread = -1;
         if (stackobj < 0) return STATUS_OUT_OF_MEMORY;
 
