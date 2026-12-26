@@ -67,6 +67,7 @@ static void _ThreadBootstrapTrampoline(void) {
         if (esp < 0x20) goto stop;
         if (esp >= KERNEL_VM_BASE) goto stop;
         if (!ADDRESS_IS_MAPPED(esp - 8) || !ADDRESS_IS_MAPPED(esp - 1)) goto stop;
+        if (!ADDRESS_IS_WRITEABLE((esp - 8)) || !ADDRESS_IS_WRITEABLE(esp - 1)) goto stop;
 
         _ThreadStartup(curr->trapframe);
 
