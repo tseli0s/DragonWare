@@ -63,6 +63,7 @@
 - Added **Doxygen** documentation generation support (Soon available on the website!)
 - Dropped the `off_t` define from the freestanding library.
 - Added the `likely()` and `unlikely()` macro helpers to `dwuser`. Already used extensively within the kernel, they can now be used by drivers in userland too.
+- Fixed a bug in the `_DWDeleteObject()` system call where large integers passed as handles to objects (eg. INT32_MAX) were considered valid, causing kernel panics or security errors.
 
 ## Changelog: v0.0.1
 (nothing to show here)

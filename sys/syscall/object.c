@@ -305,6 +305,7 @@ void _DWDeleteObject(int handle) {
         /* Intentionally ignore negative (invalid) handles. See base/vgacons/console.c near the
          * cleanup label. */
         if (handle < 0) return;
+        if (handle >= MAX_OBJ_PER_PROCESS) return;
 
         Process *current = GetCurrentExecutionThread()->owner;
         Object  *target  = current->handles.objlist[handle];
