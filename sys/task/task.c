@@ -44,6 +44,7 @@ extern volatile int NeedsResched;
 extern void _ThreadStalled(void);
 
 /* Also defined in task.asm */
+[[noreturn]]
 extern void _ThreadStartup(u32 trapframe);
 
 /* Incremented every new thread */
