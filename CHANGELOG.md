@@ -62,6 +62,7 @@
 - Dropped the `message_size` parameter in the `_DWIPCSend()` system call. Bytes to copy are now calculated dynamically.
 - Added **Doxygen** documentation generation support (Soon available on the website!)
 - Dropped the `off_t` define from the freestanding library.
+- Added the `likely()` and `unlikely()` macro helpers to `dwuser`. Already used extensively within the kernel, they can now be used by drivers in userland too.
 
 ## Changelog: v0.0.1
 (nothing to show here)
