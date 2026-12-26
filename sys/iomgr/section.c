@@ -69,14 +69,28 @@ uintptr_t MapSection(Section *section, bool copy_on_write) {
                                 frames_allocated++;
                 }
 
-                if (MapSinglePage(section->physframes[i], pageaddr, flags) != STATUS_OK)
+                /* temporarily forcing it to be writeable, so we can zero it out even if the user
+                 * requested a read only section. */
+                if (MapSinglePage(section->physframes[i], pageaddr, flags | PAGE_RW) != STATUS_OK)
                         goto fail;
                 else {
-                        if (!previously_allocated) kzeromem((void *)pageaddr, PAGE_SIZE);
-                        pages_mapped++;
+                        if (!previously_allocated) {
+                                kzeromem((void *)pageaddr, PAGE_SIZE);
+                                /*
+                                 * now that we zeroed it out, we can remap it as read only.
+                                 * unlikely() is used here because if the first mapping succeeded,
+                                 * its almost impossible for the second one to fail.
+                                 */
+                                UnmapSinglePage(pageaddr);
+                                if (unlikely(MapSinglePage(section->physframes[i], pageaddr,
+                                                           flags) != STATUS_OK))
+                                        goto fail;
+                                pages_mapped++;
+                        }
                 }
+                goto success;
         }
-        goto success;
+
 fail:
         DEREF(section, {
                 for (Size i = 0; i < frames_allocated; i++) FreeFrame(section->physframes[i]);
