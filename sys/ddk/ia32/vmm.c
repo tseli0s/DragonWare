@@ -211,6 +211,20 @@ bool IsVirtualPageMapped(uintptr_t addr) {
         return (pt[ptindex] & PAGE_PRESENT);
 }
 
+bool IsVirtualPageWriteable(uintptr_t addr) {
+        kassert((isaligned(addr, PAGE_SIZE)));
+        kassert(addr > 0);
+
+        if (!IsVirtualPageMapped(addr)) return false;
+
+        Size pdindex = PD_INDEX(addr);
+        Size ptindex = PT_INDEX(addr);
+
+        PageTableEntry *pt = GetPageTableAt(pdindex);
+
+        return ((CURRENT_PAGE_DIRECTORY[pdindex] & PAGE_RW) != 0) && ((pt[ptindex] & PAGE_RW) != 0);
+}
+
 uintptr_t FindFreePageRange(VirtualAddress start_scan, VirtualAddress stop_scan, Size n_pages) {
         if (!start_scan) return 0;
         if (!n_pages) return 0;

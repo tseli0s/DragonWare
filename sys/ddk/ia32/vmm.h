@@ -73,6 +73,13 @@
 #define ADDRESS_IS_MAPPED(addr) (IsVirtualPageMapped(aligndown(((uintptr_t)addr), PAGE_SIZE)))
 
 /**
+ * @brief Returns whether @p addr is writeable or not in the current paging configuration.
+ * @param[in] addr The address to check. Must be greater than 0.
+ * @since v0.0.2
+ */
+#define ADDRESS_IS_WRITEABLE(addr) (IsVirtualPageWriteable(aligndown(((uintptr_t)addr), PAGE_SIZE)))
+
+/**
  * @brief Type alias for a page directory entry.
  * @details The page directory is stored as 32-bit entries on x86 with 4KiB pages.
  */
@@ -169,6 +176,13 @@ void UnmapSinglePage(uintptr_t virt);
  * @return true if the address is mapped, false if the address is not mapped
  */
 bool IsVirtualPageMapped(uintptr_t addr);
+
+/**
+ * @brief Returns whether the page pointed to by @p addr is writeable or not.
+ * @param addr The address to check. Must be page aligned, and greater than 0.
+ * @returns true if the page can be written to, false otherwise.
+ */
+bool IsVirtualPageWriteable(uintptr_t addr);
 
 /**
  * @brief Scans the current address space for an available region of virtual memory of at least
