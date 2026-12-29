@@ -20,6 +20,7 @@
 #include <stdio.h>
 #include <string.h>
 
+#include "fat32fs/protocol.h"
 #include "idedrv/protocol.h"
 #include "mbr.h"
 #include "protocol.h"
@@ -139,6 +140,38 @@ static void ListenToPort(void *port) {
                                 /* the volume maanger doesnt need to track the slice at all, its
                                  * just for the driver */
                                 if (reply >= 0) DeleteObject(reply);
+                                break;
+                        }
+                        case VOLMGR_OPEN_FILE: {
+                                if (!claimed || claimer < 0) {
+                                        goto nofs;
+                                }
+                                /* The kernel automatically fills the sender field during
+                                 * _DWIPCSend(), so we have to store the client's PID in that
+                                 * message payload. */
+                                FileRequest req  = {
+                                        .owner = m.header.sender,
+                                };
+                                memcpy(&req.request, m.payload.raw, sizeof(VolumeManagerFileReq));
+                                memcpy(m.payload.raw, &req, sizeof(req));
+                                m.header.payload_length = sizeof(FileRequest);
+                                
+                                if (SendMessage(claimer, &m) != STATUS_OK) goto nofs;
+                                break;
+                        nofs:
+                                Message bad = { 0 };
+                                VolumeManagerFileData result = {
+                                        .result = STATUS_NO_ENDPOINT,
+                                        .fileid = 0,
+                                };
+                                bad.header = (MessageHeader) {
+                                        .payload_length = sizeof(result),
+                                        .protocol = VOLMGR_PROTOCOL_V0,
+                                        .type = VOLMGR_OPEN_FILE,
+                                        .reply_handle = -1,
+                                };
+                                memcpy(bad.payload.raw, &result, sizeof(result));
+                                SendMessage(m.header.reply_handle, &bad);
                                 break;
                         }
                 }
@@ -264,7 +297,8 @@ int main(void) {
                                 partdata[nparts].end    = end;
                                 partdata[nparts].type   = this.partition_type;
 
-                                Status spawn = SpawnThread(ListenToPort, &partdata[nparts], &partdata[nparts].listener_thread);
+                                Status spawn = SpawnThread(ListenToPort, &partdata[nparts],
+                                                           &partdata[nparts].listener_thread);
                                 if (spawn != STATUS_OK) {
                                         printf("volmgr: can't spawn listener thread: %s\n",
                                                StringifyStatus(spawn));
