@@ -143,8 +143,16 @@ static void ListenToPort(void *port) {
                                 break;
                         }
                         case VOLMGR_OPEN_FILE: {
+                                Status resultstatus = STATUS_OK;
                                 if (!claimed || claimer < 0) {
-                                        goto nofs;
+                                        resultstatus = STATUS_NO_ENDPOINT;
+                                        goto badreq;
+                                }
+
+                                VolumeManagerFileReq *filereq = (VolumeManagerFileReq*) m.payload.raw;
+                                if (!memchr(filereq->path, '\0', VOLMGR_MAX_PATH)) {
+                                        resultstatus = STATUS_BAD_ARGUMENT;
+                                        goto badreq;
                                 }
                                 /* The kernel automatically fills the sender field during
                                  * _DWIPCSend(), so we have to store the client's PID in that
@@ -156,12 +164,12 @@ static void ListenToPort(void *port) {
                                 memcpy(m.payload.raw, &req, sizeof(req));
                                 m.header.payload_length = sizeof(FileRequest);
                                 
-                                if (SendMessage(claimer, &m) != STATUS_OK) goto nofs;
+                                if (SendMessage(claimer, &m) != STATUS_OK) goto badreq;
                                 break;
-                        nofs:
+                        badreq:
                                 Message bad = { 0 };
                                 VolumeManagerFileData result = {
-                                        .result = STATUS_NO_ENDPOINT,
+                                        .result = resultstatus,
                                         .fileid = 0,
                                 };
                                 bad.header = (MessageHeader) {
