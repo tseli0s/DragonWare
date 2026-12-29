@@ -88,9 +88,8 @@ uintptr_t MapSection(Section *section, bool copy_on_write) {
                                 pages_mapped++;
                         }
                 }
-                goto success;
         }
-
+        goto success;
 fail:
         DEREF(section, {
                 for (Size i = 0; i < frames_allocated; i++) FreeFrame(section->physframes[i]);
