@@ -56,7 +56,7 @@
 - Dropped defines such as `NullPointer` and `Bool` and other DragonWare-specific types in favour of standard-based identifiers instead.
 - Implement the `stdckdint.h` header introduced by the C23 standard. (**WARNING: Implementation uses `gcc`/`clang` compiler intrinsics at the moment**)
 - **Implement the volume manager**, the component that abstracts communication between the underlying hardware and the filesystem.
-- Add the `strstr()` function in the userland `libc`.
+- Add the `strstr()` and `memchr()` functions in the userland `libc`.
 - Globally reachable IPC ports can now only be created by privileged clients loaded alongside the kernel.
 - Implement support for modifier keys in the **ps2kbd** keyboard driver (May be incomplete).
 - Dropped the `message_size` parameter in the `_DWIPCSend()` system call. Bytes to copy are now calculated dynamically.

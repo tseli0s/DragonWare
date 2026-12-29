@@ -13,6 +13,7 @@ global  memset
 global  strcpy
 global  strlen
 global  memcmp
+global  memchr
 
 memcpy:
         push    ebp
@@ -95,6 +96,34 @@ memcmp:
 .done:
         pop     edi
         pop     esi
+        pop     ebp
+        ret
+
+memchr:
+        push    ebp
+        mov     ebp,    esp
+        push    edi
+
+        mov     edi,    [ebp+8]
+        mov     eax,    [ebp+12]
+        mov     ecx,    [ebp+16]
+
+        test    ecx,    ecx
+        jz      .notfound
+
+        repne   scasb
+        jz      .found
+        
+.notfound:
+        ; pop doesn't affect #ZF, so to avoid duplication,
+        ; we can just restore %edi here before the jump
+        pop     edi
+        pop     ebp
+        xor     eax,    eax
+        ret
+.found:
+        lea     eax,    [edi-1]
+        pop     edi
         pop     ebp
         ret
 

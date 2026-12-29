@@ -53,6 +53,19 @@ void *memmove(void *dest, const void *src, size_t size);
 void *memset(void *dest, int value, size_t size);
 
 /**
+ * @brief Searches the first @p size bytes of memory starting at the address pointed to by @p ptr
+ * for the byte of @p c (automatically converted into an unsigned char) and returns a pointer to it.
+ * @note Characters are guaranteed to be read sequentially in memory.
+ * @param[in] ptr The pointer to the address to search to.
+ * @param c The character to search for. Internally, @p c is converted into an @b unsigned @b char.
+ * @param size The count of bytes to search for @p c before stopping starting at the address pointed
+ * to by @p ptr.
+ * @returns A pointer to the @b first occurence of @p c in the memory range specified, or @ref NULL
+ * on failure.
+ */
+void *memchr(const void *ptr, int c, size_t size);
+
+/**
  * @brief Compares @p n bytes and returns the result
  * @param[in] p1 Pointer to the first object to compare.
  * @param[in] p2 Pointer to the second object to compare.
