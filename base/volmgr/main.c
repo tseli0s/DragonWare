@@ -77,6 +77,7 @@ static void ListenToPort(void *port) {
 
                                 m.header.payload_length = sizeof(VolumeManagerVolumeInfo);
                                 SendMessage(m.header.reply_handle, &m);
+                                DeleteObject(m.header.reply_handle);
                                 break;
                         }
                         case VOLMGR_CLAIM_VOLUME: {
@@ -164,7 +165,11 @@ static void ListenToPort(void *port) {
                                 memcpy(m.payload.raw, &req, sizeof(req));
                                 m.header.payload_length = sizeof(FileRequest);
                                 
-                                if (SendMessage(claimer, &m) != STATUS_OK) goto badreq;
+                                if (SendMessage(claimer, &m) != STATUS_OK) {
+                                        resultstatus = STATUS_NO_ENDPOINT;
+                                        goto badreq;
+                                }
+                                DeleteObject(m.header.reply_handle);
                                 break;
                         badreq:
                                 Message bad = { 0 };
@@ -180,6 +185,7 @@ static void ListenToPort(void *port) {
                                 };
                                 memcpy(bad.payload.raw, &result, sizeof(result));
                                 SendMessage(m.header.reply_handle, &bad);
+                                DeleteObject(m.header.reply_handle);
                                 break;
                         }
                 }
