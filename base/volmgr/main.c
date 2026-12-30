@@ -20,6 +20,7 @@
 #include <stdio.h>
 #include <string.h>
 
+#include "fat32fs/protocol.h"
 #include "idedrv/protocol.h"
 #include "mbr.h"
 #include "protocol.h"
@@ -76,6 +77,7 @@ static void ListenToPort(void *port) {
 
                                 m.header.payload_length = sizeof(VolumeManagerVolumeInfo);
                                 SendMessage(m.header.reply_handle, &m);
+                                DeleteObject(m.header.reply_handle);
                                 break;
                         }
                         case VOLMGR_CLAIM_VOLUME: {
@@ -139,6 +141,51 @@ static void ListenToPort(void *port) {
                                 /* the volume maanger doesnt need to track the slice at all, its
                                  * just for the driver */
                                 if (reply >= 0) DeleteObject(reply);
+                                break;
+                        }
+                        case VOLMGR_OPEN_FILE: {
+                                Status resultstatus = STATUS_OK;
+                                if (!claimed || claimer < 0) {
+                                        resultstatus = STATUS_NO_ENDPOINT;
+                                        goto badreq;
+                                }
+
+                                VolumeManagerFileReq *filereq = (VolumeManagerFileReq*) m.payload.raw;
+                                if (!memchr(filereq->path, '\0', VOLMGR_MAX_PATH)) {
+                                        resultstatus = STATUS_BAD_ARGUMENT;
+                                        goto badreq;
+                                }
+                                /* The kernel automatically fills the sender field during
+                                 * _DWIPCSend(), so we have to store the client's PID in that
+                                 * message payload. */
+                                FileRequest req  = {
+                                        .owner = m.header.sender,
+                                };
+                                memcpy(&req.request, m.payload.raw, sizeof(VolumeManagerFileReq));
+                                memcpy(m.payload.raw, &req, sizeof(req));
+                                m.header.payload_length = sizeof(FileRequest);
+                                
+                                if (SendMessage(claimer, &m) != STATUS_OK) {
+                                        resultstatus = STATUS_NO_ENDPOINT;
+                                        goto badreq;
+                                }
+                                DeleteObject(m.header.reply_handle);
+                                break;
+                        badreq:
+                                Message bad = { 0 };
+                                VolumeManagerFileData result = {
+                                        .result = resultstatus,
+                                        .fileid = 0,
+                                };
+                                bad.header = (MessageHeader) {
+                                        .payload_length = sizeof(result),
+                                        .protocol = VOLMGR_PROTOCOL_V0,
+                                        .type = VOLMGR_OPEN_FILE,
+                                        .reply_handle = -1,
+                                };
+                                memcpy(bad.payload.raw, &result, sizeof(result));
+                                SendMessage(m.header.reply_handle, &bad);
+                                DeleteObject(m.header.reply_handle);
                                 break;
                         }
                 }
@@ -264,7 +311,8 @@ int main(void) {
                                 partdata[nparts].end    = end;
                                 partdata[nparts].type   = this.partition_type;
 
-                                Status spawn = SpawnThread(ListenToPort, &partdata[nparts], &partdata[nparts].listener_thread);
+                                Status spawn = SpawnThread(ListenToPort, &partdata[nparts],
+                                                           &partdata[nparts].listener_thread);
                                 if (spawn != STATUS_OK) {
                                         printf("volmgr: can't spawn listener thread: %s\n",
                                                StringifyStatus(spawn));
